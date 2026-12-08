@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612081745">
+<meta name="app-version" content="202612081800">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -322,14 +322,16 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const list=(k==='c'?p[3]:p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
   if(k==='p'||k==='m'){const pr=list.map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),x.slice(i+1).trim()]});const ans=pr.map(x=>x[1]);
    const free=/sinònim|sinónimo|antònim|antónimo|contrari|hiperònim|significa/i.test(ins);
-   if(k==='m'||free){for(const c of chunks(shuf(pr),5))add('mt',ins,c.map(x=>x[0]+' → '+x[1]).join(' · '),null,{pairs:c})}
+   if(k==='m'||free||pr.every(x=>x[0].length<=40&&x[1].length<=30)){for(const c of chunks(shuf(pr),5))add('mt',ins,c.map(x=>x[0]+' → '+x[1]).join(' · '),null,{pairs:c})}
    if(k==='m')continue;
    for(const [q,a] of pr){const short=a.length<=28&&!/,/.test(a)&&!/tradu|translate/i.test(ins);
     if(short&&!free){add('w',q,alts(a)[0],null,{alts:alts(a)})}else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}}}
   else if(k==='c'){const cats=p[2].split(',');const pr=list.map(x=>{const i=x.lastIndexOf(':');return [x.slice(0,i),x.slice(i+1)]});
    for(const c of chunks(shuf(pr),6))add('cl',ins,c.map(x=>x[0]+' → '+x[1]).join(' · '),null,{pairs:c,cats})}
   else if(k==='f'){for(const x of list){const b=x.match(/\[(.+?)\]/g)||[];if(!b.length)continue;const as=b.map(y=>y.slice(1,-1));
-    add('w',x.replace(/\[.+?\]/g,'___'),as.join(' … '),null,{alts:[as.join(' … ')],blanks:as})}}
+    add('w',x.replace(/\[.+?\]/g,'___'),as.join(' … '),null,{alts:[as.join(' … ')],blanks:as});
+    const full=x.replace(/\[(.+?)\]/g,'$1').replace(/\s*\([^)]*\)\s*$/,'').trim();const nw=full.split(' ').length;
+    if(!/[()→=]/.test(full)&&nw>=4&&nw<=10&&/[.?!]$/.test(full))add('o','Ordena les paraules per a formar la frase.',full.replace(/[.?!]$/,''))}}
   else if(k==='l'){const ans=list.map(x=>(x.match(/\[(.+?)\]/)||[])[1]);list.forEach((x,j)=>{const b=x.match(/\[(.+?)\]/g)||[];if(b.length!==1)return;const a=b[0].slice(1,-1);
     const word=x.replace(/\[(.+?)\]/,'$1');const q=x.replace(/\[.+?\]/,'___');
     if(j%2===0)add('w',q,word.replace(/\s*\(.*\)$/,''),null,{alts:[word.replace(/\s*\(.*\)$/,''),a],ins:ins+' Escriu la paraula sencera.'});else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}})}
@@ -351,6 +353,8 @@ const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d
 const levels=()=>{const f=PROF[S.who];return S.plus[S.who]?[f.base,f.plus]:[f.base]};
 const myTopics=l=>T.filter(t=>levels().includes(t.lv)&&(!l||t.lang===l));
 const GAP=[1,1,2,4,7,15,30];
+const KINDS={'':'Tots els tipus',m:'Test',f:'Emplenar buits',w:'Escriure',cl:'Classificar',mt:'Relacionar',o:'Ordenar frases'};
+const kindOf=i=>i.blanks?'f':i.k;
 const GOAL=5;const weekNo=()=>Math.floor((today()+3)/7);
 const weekN=p=>p.wk&&p.wk.w===weekNo()?p.wk.n:0;
 const curUnit=l=>S.unit[S.who+'|'+l]||'';
@@ -397,13 +401,14 @@ function renderHome(){
  $('#secTitle').textContent=`Temes de ${L.n}`;
  $('#secSub').textContent=`${S.who} · ${levels().map(l=>LV[l]).join(' + ')}. Cada tema té una regla breu i exercicis. La barra mostra quantes preguntes ja domines.`;
  const base=PROF[S.who].base;const ul=myTopics(S.lang).filter(t=>t.lv===base);const cu=curUnit(S.lang);
- $('#unitRow').innerHTML=`<label for="unitSel">Unitat que fem ara a classe:</label><select id="unitSel"><option value="">Cap en concret (es barreja tot)</option>${ul.map(t=>`<option value="${t.id}"${t.id===cu?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+ const kd=S.kind||'';
+ $('#unitRow').innerHTML=`<label for="kindSel">Tipus d'exercici en Practica:</label><select id="kindSel">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${k===kd?' selected':''}>${v}</option>`).join('')}</select><span style="flex-basis:100%;height:0"></span><label for="unitSel">Unitat que fem ara a classe:</label><select id="unitSel"><option value="">Cap en concret (es barreja tot)</option>${ul.map(t=>`<option value="${t.id}"${t.id===cu?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
  const tps=myTopics(S.lang);let h='';
  for(const sk of Object.keys(SK)){const ts=tps.filter(t=>t.sk===sk);if(!ts.length)continue;
   h+=`<h3 class="grp">${SK[sk]}</h3><div class="topics">`+ts.map(t=>{const m=Math.round(mastery(t)*100);const plus=t.lv===PROF[S.who].plus;
    const med=t.items.length&&mastery(t)>=.8;
    return `<article class="tp${t.id===cu?' cur':''}"><h3>${esc(t.name)}${plus?`<span class="badge p">Plus</span>`:''}${t.id===cu?`<span class="badge cur">A classe</span>`:''}${med?`<span class="badge m" title="Medalla: dominat al 80%">🏅 Medalla</span>`:''}</h3>
-   <div class="bar" title="${m}% dominat"><i style="width:${m}%"></i></div><p class="meta">${m}% dominat · ${t.items.length} preguntes</p>
+   <div class="bar" title="${m}% dominat"><i style="width:${m}%"></i></div><p class="meta">${m}% dominat · ${t.items.length} preguntes${S.kind?` · ${t.items.filter(i=>kindOf(i)===S.kind).length} de «${KINDS[S.kind].toLowerCase()}»`:''}</p>
    ${t.rule?`<details class="rule"><summary>Regla</summary><p>${esc(t.rule)}</p></details>`:''}
    <div class="row"><button class="btn" data-t="${t.id}">Practica</button>${TH[t.id]?`<button class="btn alt" data-th="${t.id}">Teoria</button>`:''}</div></article>`}).join('')+'</div>'}
  const dw=dicPool(S.lang,'w').length,ds=dicPool(S.lang,'s').length,hv=hasV(S.lang);
@@ -441,7 +446,9 @@ function start(kind,arg){
   list=shuf(due.concat(nw));if(list.length<10){const extra=shuf(myTopics().flatMap(t=>t.items).filter(i=>!list.includes(i)));list=list.concat(extra.slice(0,10-list.length))}
   label="Sessió d'avui"}
  else if(kind==='err'){list=shuf(errItems()).slice(0,10);label='Les meues errades'}
- else if(kind==='topic'){const t=T.find(x=>x.id===arg);list=t.text?t.items.slice():shuf(t.items).slice(0,8);label=t.name}
+ else if(kind==='topic'){const t=T.find(x=>x.id===arg);let its=t.items;const kd=S.kind||'';let note='';
+  if(kd){const f=its.filter(i=>kindOf(i)===kd);if(f.length){its=f;note=' · '+KINDS[kd]}else note=' · (sense '+KINDS[kd].toLowerCase()+': tots els tipus)'}
+  list=t.text&&!kd?its.slice():shuf(its).slice(0,8);label=t.name+note}
  else if(kind==='dic'){list=shuf(dicPool(S.lang,arg)).slice(0,8);label=LANG[S.lang].dic+(arg==='s'?' (frases)':'')}
  if(!list.length)return;
  Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
@@ -532,7 +539,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(
 $('#goDaily').addEventListener('click',()=>start('daily'));
 $('#goErr').addEventListener('click',()=>start('err'));
 $('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
-$('#unitRow').addEventListener('change',e=>{if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
+$('#unitRow').addEventListener('change',e=>{if(e.target.id==='kindSel'){S.kind=e.target.value;save();return renderHome()}if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
 $('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
 $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
