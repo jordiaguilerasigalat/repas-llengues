@@ -388,7 +388,7 @@ window.TEORIA = {
  '**Vocabulari nou:** dedueix pel context abans de mirar el diccionari.']
 };
 
-/* ===== Temes per unitats dels llibres (Construïm mons 5é i 1r ESO, Vicens Vives 1r ESO, Active Minds) ===== */
+/* ===== Temes per unitats (5é primària i 1r ESO) ===== */
 Object.assign(window.TEORIA,{
 /* ---------- Valencià 5é (Marc) ---------- */
 'val5-u1':[
@@ -506,7 +506,7 @@ Object.assign(window.TEORIA,{
  "**Familia de palabras:** misma raíz (pan, panadero, panera). **Campo semántico:** mismo tema (cocina: horno, cazuela, cuchara).",
  "**Coma:** en enumeraciones y para separar el vocativo (Marc, ven). **Dos puntos:** antes de una enumeración o de palabras textuales.",
  "**Lenguas de España:** castellano (oficial en todo el país), catalán/valenciano, gallego y euskera (cooficiales en sus comunidades)."],
-/* ---------- Valencià 1r ESO (Emma, Construïm mons) ---------- */
+/* ---------- Valencià 1r ESO (Emma) ---------- */
 'valE1-u1':[
  "**Substantiu:** comú o propi; concret (taula) o abstracte (amistat). Gènere i nombre: actor/actriu, poeta/poetessa, gos/gossos, braç/braços.",
  "**Alfabet i dígrafs:** dígraf = dues lletres, un so: ny, ll, ix, rr, ss, qu, gu, l·l, tg, tj.",
@@ -552,7 +552,7 @@ Object.assign(window.TEORIA,{
  "**Punts suspensius (...):** deixar una frase oberta o en suspens. **Parèntesis:** aclariments dins d'un text.",
  "**Família de paraules:** comparteixen lexema (terra, enterrar, terrestre, terratrémol).",
  "**Tòpics literaris:** carpe diem (aprofita el moment), locus amoenus (lloc ideal), tempus fugit (el temps fuig)."],
-/* ---------- Castellano 1.º ESO (Emma, Vicens Vives) ---------- */
+/* ---------- Castellano 1.º ESO (Emma) ---------- */
 'casE1-u1':[
  "**Relato:** narrador (1.ª o 3.ª persona), personajes, tiempo y espacio. Estructura: planteamiento, nudo y desenlace.",
  "**Noticia:** titular, entradilla y cuerpo. Responde a qué, quién, cuándo, dónde, cómo y por qué.",
@@ -596,7 +596,7 @@ Object.assign(window.TEORIA,{
  "**LL/Y:** -illo, -illa con ll; y al final tras vocal (rey, hoy).",
  "**G/J:** -ger, -gir con g (coger, elegir); -aje con j (viaje); pretéritos en j (dije, trajeron). **X:** examen, extranjero, excursión.",
  "**Tilde:** agudas, llanas y esdrújulas; en el hiato, i y u tónicas llevan tilde (país, río)."],
-/* ---------- English 1r ESO (Emma, Active Minds) ---------- */
+/* ---------- English 1r ESO (Emma) ---------- */
 'engE1-intro':[
  "**Subject pronouns:** I, you, he, she, it, we, you, they. They are always needed: **It** is red.",
  "**Possessive adjectives** (+ noun): my, your, his, her, its, our, their. **Possessive pronouns** (alone): mine, yours, his, hers, ours, theirs.",

@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612081840">
+<meta name="app-version" content="202612082000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -148,6 +148,46 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 @media print{header,footer,.qtop,#thLabel,.row{display:none!important}.sheet{border:0;background:none;padding:0}body{background:#fff;color:#000}}
 [hidden]{display:none!important}
 /* millores */
+.kchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-top:6px;scrollbar-width:thin}
+.kchips button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:800;font-size:15px;color:var(--ink)}
+.kchips button.on{background:var(--c);border-color:var(--c);color:#fff}
+.kchips button small{opacity:.75;margin-left:4px;font-weight:700}
+body.qm header .top,body.qm header .plusrow{display:none}
+body.qm header .tabs{margin-top:8px}body.qm main{padding-top:14px}
+.qtop .ib{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px}
+.ib svg{width:20px;height:20px;flex:none}
+@media(max-width:600px){.qtop .ib .t{display:none}.qtop .ib{padding:6px 10px;min-width:44px;justify-content:center}.qlabel{font-size:14px}}
+main{padding-bottom:96px!important}
+@media(max-width:600px){.backf{padding:0;width:52px;height:52px;justify-content:center;left:10px;bottom:10px}.backf .t{display:none}}
+details.more{margin-top:22px;border-top:2px solid var(--line);padding-top:6px}
+details.more>summary,details.grpd>summary{cursor:pointer;font-weight:900;color:var(--c);min-height:48px;display:flex;align-items:center;gap:8px;font-size:17px}
+details.grpd>summary{font-size:15px;min-height:44px}
+details.rule summary{min-height:44px;display:flex;align-items:center}
+.plus input{width:28px!important;height:28px!important}
+.lenrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px;font-weight:700;color:var(--mute);font-size:15px}
+.lenrow button{border:2px solid var(--line);background:var(--paper);border-radius:10px;min-height:40px;min-width:44px;font-weight:800;color:var(--ink)}
+.lenrow button.on{background:var(--c);border-color:var(--c);color:#fff}
+.fsrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.fsrow button{border:2px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:4px 14px;font-weight:800;color:var(--ink)}
+.fsrow button.on{background:var(--c);border-color:var(--c);color:#fff}
+dialog.th{border:0;border-radius:20px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.th::backdrop{background:rgba(10,12,30,.45)}
+dialog.th .in{padding:20px 22px;max-height:80vh;overflow:auto}dialog.th h3{margin:0 0 8px}
+dialog.th .x{position:sticky;bottom:0;background:var(--paper);padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.kbd{font-size:13px;color:var(--mute);margin-top:10px}
+@media(pointer:coarse){.kbd{display:none}}
+.wd .n,.seg .n{font-size:11px;color:var(--mute);margin-right:4px}
+@media(pointer:coarse){.wd .n,.seg .n{display:none}}
+.clrow.curk{background:var(--soft);border-radius:10px}
+.exam .opt.ok,.exam .opt.ko,.exam .clrow.ok .seg .on,.exam .clrow.ko .seg .on,.exam .mtrow.ok select,.exam .mtrow.ko select,.exam .bl.ok,.exam .bl.ko{background:var(--soft)!important;border-color:var(--c)!important;color:var(--ink)!important}
+.exam .cmark{display:none}
+.nota{font-size:64px;font-weight:900;color:var(--c);line-height:1}
+textarea.wr{width:100%;min-height:220px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);line-height:1.6}
+textarea.wr:focus{border-color:var(--c);outline:0}
+.chk{list-style:none;padding:0;margin:10px 0}.chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:700}
+.chk input{width:24px;height:24px;flex:none;accent-color:var(--c)}
+.model{border-left:4px solid var(--c);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;white-space:pre-wrap}
+.tp .row .btn{flex:1 1 auto}
 .backf{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 18px 10px 14px;min-height:48px;font:inherit;font-weight:900;font-size:17px;background:var(--c);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .backf[hidden]{display:none}.backf svg{width:20px;height:20px}
 @media(prefers-color-scheme:dark){.backf{color:#14162a}}
@@ -179,7 +219,7 @@ footer{padding-bottom:80px}
    <div><h1>Repàs de llengües</h1><p class="sub">Valencià · Castellano · English</p></div>
    <div class="who" id="who"></div>
   </div>
-  <div class="row" style="margin-top:10px"><label class="plus"><input type="checkbox" id="plus"> <span id="plusTxt">Nivell Plus</span></label></div>
+  <div class="row plusrow" style="margin-top:10px"><label class="plus"><input type="checkbox" id="plus"> <span id="plusTxt">Nivell Plus</span></label></div>
   <nav class="tabs" id="tabs" aria-label="Llengua">
    <button class="tab" data-l="val">Valencià</button><button class="tab" data-l="cas">Castellano</button><button class="tab" data-l="eng">English</button>
   </nav>
@@ -194,6 +234,7 @@ footer{padding-bottom:80px}
     <div>
      <h2>Sessió d'avui</h2>
      <p id="todayTxt">10 preguntes de les tres llengües, uns 5 minuts.</p>
+     <div class="lenrow" id="lenRow"></div>
      <div class="row"><button class="btn" id="goDaily">Comença</button><button class="btn alt" id="goErr">Les meues errades</button></div>
     </div>
     <svg viewBox="0 0 150 130" aria-hidden="true">
@@ -220,7 +261,7 @@ footer{padding-bottom:80px}
   <div id="topics"></div>
 
   <h2 class="sec">Fitxes per imprimir</h2>
-  <p class="secp" id="fxSub">50 fitxes per llengua, ordenades per les unitats del llibre i amb solucionari al final.</p>
+  <p class="secp" id="fxSub">50 fitxes per llengua, ordenades per unitats i amb solucionari al final.</p>
   <div class="row"><a class="btn" id="fxLink" href="fitxes.html" style="text-decoration:none;display:inline-flex;align-items:center">Obri les fitxes</a></div>
 
   <h2 class="sec">Progrés</h2>
@@ -230,6 +271,7 @@ footer{padding-bottom:80px}
    <h3 style="margin:0">Últimes sessions</h3>
    <ul class="log" id="log"></ul>
    <div class="row" style="margin-top:12px"><button class="btn alt" id="goRep">Informe per a pares</button></div>
+   <div class="fsrow" id="fsRow"></div>
    <div class="row" style="margin-top:12px" id="resetRow"><button class="btn alt" id="resetBtn">Esborra el progrés</button></div>
   </div>
  </section>
@@ -238,6 +280,21 @@ footer{padding-bottom:80px}
   <div class="sheet rep">
    <div class="qtop"><span class="qlabel">Informe per a pares</span><span class="row" id="repBtns"><button class="btn alt" id="repPrint" style="min-height:44px;padding:6px 14px">Imprimeix</button><button class="btn alt" id="repBack" style="min-height:44px;padding:6px 14px">Torna</button></span></div>
    <div id="repOut"></div>
+  </div>
+ </section>
+
+ <section id="write" hidden>
+  <div class="sheet">
+   <div class="qtop"><span class="qlabel" id="wLabel"></span></div>
+   <p class="ins" id="wIns">Escriu</p>
+   <p class="q" id="wQ" style="font-size:clamp(20px,3vw,26px)"></p>
+   <div class="row" id="wPick" style="margin:-6px 0 12px"></div>
+   <textarea class="wr" id="wTxt" aria-label="La teua redacció" spellcheck="true"></textarea>
+   <p class="note" id="wCount"></p>
+   <h3 style="margin:16px 0 0">Abans d'acabar, comprova:</h3>
+   <ul class="chk" id="wChk"></ul>
+   <div class="row"><button class="btn" id="wModel">Mostra un model</button><button class="btn alt" id="wDone">He acabat</button></div>
+   <div id="wOut" style="margin-top:14px"></div>
   </div>
  </section>
 
@@ -252,9 +309,10 @@ footer{padding-bottom:80px}
 
  <section id="quiz" hidden>
   <div class="sheet">
-   <div class="qtop"><span class="qlabel" id="qLabel"></span><span class="row"><button class="btn alt" id="pause" style="min-height:44px;padding:6px 14px">Guarda i continua després</button><button class="btn alt" id="quit" style="min-height:44px;padding:6px 14px">Eixir</button></span></div>
+   <div class="qtop"><span class="qlabel" id="qLabel"></span><span class="row"><button class="btn alt ib" id="qTh" title="Teoria de la unitat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><span class="t">Teoria</span></button><button class="btn alt ib" id="pause" title="Guarda i continua després"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="t">Guarda i continua després</span></button><button class="btn alt ib" id="quit" title="Eixir sense guardar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="t">Eixir</span></button></span></div>
    <div class="prog"><i id="qProg"></i></div>
-   <details class="rule" id="qRule" hidden><summary>Recorda la regla</summary><p></p></details>
+   <div class="kchips" id="qKinds" hidden></div>
+   <details class="rule" id="qRule" hidden><summary>Regla</summary><p></p></details>
    <div class="text" id="qText" hidden><h4></h4><p></p><button class="listen" id="sayText" hidden>Escolta el text</button></div>
    <p class="ins" id="qIns"></p>
    <div class="q" id="qQ"></div>
@@ -274,8 +332,9 @@ footer{padding-bottom:80px}
   </div>
  </section>
 </main>
-<button class="backf" id="backF" hidden aria-label="Torna a la pàgina anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</button>
+<button class="backf" id="backF" hidden aria-label="Torna a la pàgina anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="t">Torna</span></button>
 <div class="upd" id="upd" hidden role="status"><span>Hi ha una versió nova de la web.</span><button class="btn" id="updGo">Actualitza</button></div>
+<dialog class="th" id="thDlg"><div class="in"><h3 id="thDT"></h3><ul class="th" id="thDL"></ul></div><div class="x"><button class="btn" id="thDX">Tanca</button></div></dialog>
 <footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span></footer>
 
 <script src="data.js"></script>
@@ -291,7 +350,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escrita',esc:'Escriu en valencià:',dic:'Escolta i escriu en valencià'},
  cas:{n:'Castellano',tts:'es-ES',v:'es',ort:'Elige la palabra bien escrita',esc:'Escribe en castellano:',dic:'Escucha y escribe'},
  eng:{n:'English',tts:'en-GB',v:'en',ort:'Choose the correct spelling',esc:'Escriu en anglés:',dic:'Listen and write'}};
-const SK={uni:'Unitats del llibre',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
+const SK={uni:'Unitats',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
 const LV={'5':'5é','6':'6é','E1':'1r ESO','E2':'2n ESO'};
 const PROF={Marc:{curs:'5é',base:'5',plus:'6'},Emma:{curs:'1r ESO',base:'E1',plus:'E2'}};
 const T=[];const TH=window.TEORIA||{};
@@ -308,7 +367,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   else if(k==='w'){it.alts=it.a.split(';');it.a=it.alts[0];it.e=p[3]||''}
   else if(k==='o'){it.e=p[3]||''}
   cur.items.push(it)}}
-/* temes del llibre: es deriven de fitxes-data.js (temes marcats amb "web"). Tipus variats:
+/* temes per unitats: es deriven de fitxes-data.js (temes marcats amb "web"). Tipus variats:
    w = escriure (emplenar, lletres, accents, corregir), m = test, o = ordenar, mt = relacionar, cl = classificar */
 {const KID={Marc:'5',Emma:'E1'};let lv=null,lang=null;
  const accVar=w=>{const plain={à:'a',è:'e',é:'e',í:'i',ò:'o',ó:'o',ú:'u',á:'a'};const base=w.replace(/[àèéíòóúá]/g,c=>plain[c]);const out=new Set([base]);
@@ -364,7 +423,9 @@ const myTopics=l=>T.filter(t=>levels().includes(t.lv)&&(!l||t.lang===l));
 const GAP=[1,1,2,4,7,15,30];
 const KINDS={'':'Tots els tipus',m:'Test',f:'Emplenar buits',w:'Escriure',cl:'Classificar',mt:'Relacionar',o:'Ordenar frases'};
 const kindOf=i=>i.blanks?'f':i.k;
-const GOAL=5;const weekNo=()=>Math.floor((today()+3)/7);
+const GOAL=5;
+const FS={1:'Normal',1.15:'Gran',1.3:'Molt gran'};
+const applyFS=()=>{const z=S.fs||1;document.querySelector('main').style.zoom=z;document.querySelector('header').style.zoom=z>1?Math.min(z,1.15):1};const weekNo=()=>Math.floor((today()+3)/7);
 const weekN=p=>p.wk&&p.wk.w===weekNo()?p.wk.n:0;
 const curUnit=l=>S.unit[S.who+'|'+l]||'';
 const medals=(lang)=>myTopics(lang).filter(t=>t.items.length&&mastery(t)>=.8).length;
@@ -402,25 +463,30 @@ function renderHome(){
  renderHead();
  {const z=P().paused;const rc=$('#resume');rc.hidden=!z;if(z){const d=new Date(z.when);rc.innerHTML=`<p>Tens una sessió a mitges: <b>${esc(z.label)}</b>, pregunta ${z.i+1} de ${z.ids.length} (guardada el ${d.getDate()}/${d.getMonth()+1} a les ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}).</p><button class="btn" id="resGo">Continua</button><button class="btn alt" id="resDel">Descarta-la</button>`}}
  const p=P(),due=dueItems().length,errs=errItems().length;
- $('#todayTxt').textContent=due?`${Math.min(due,7)} per repassar i ${10-Math.min(due,7)} de noves, de les tres llengües. Uns 5 minuts.`:'10 preguntes de les tres llengües, uns 5 minuts.';
+ {const N=S.len||10,dc=Math.min(due,Math.round(N*.7));$('#todayTxt').textContent=dc?`${dc} per repassar i ${N-dc} de noves, de les tres llengües. Uns ${Math.max(3,Math.round(N/2))} minuts.`:`${N} preguntes de les tres llengües, uns ${Math.max(3,Math.round(N/2))} minuts.`}
  $('#goErr').textContent=`Les meues errades (${errs})`;$('#goErr').disabled=!errs;
  {const wn=weekN(p);$('#week').innerHTML=`Objectiu de la setmana: ${Array.from({length:GOAL},(_,i)=>`<i class="${i<wn?'on':''}"></i>`).join('')} <span>${Math.min(wn,GOAL)} de ${GOAL} sessions${wn>=GOAL?' · aconseguit!':''}</span> <span>· 🏅 ${['val','cas','eng'].reduce((a,l)=>a+medals(l),0)} medalles</span>`}
  $('#stStreak').textContent=streak();$('#stDone').textContent=p.n;$('#stAcc').textContent=p.n?Math.round(p.ok/p.n*100)+'%':'–';
  $('#errTxt').textContent=errs?`Tens ${errs} preguntes fallades per a repassar. Quan les encertes, desapareixen de la llista.`:'Cap errada pendent. Les preguntes que falles tornaran a eixir fins que les domines.';
+ const n0=S.len||10;$('#lenRow').innerHTML='Preguntes: '+[5,10,20].map(n=>`<button data-len="${n}" class="${n===n0?'on':''}" aria-pressed="${n===n0}">${n}</button>`).join('');
+ $('#fsRow').innerHTML='Mida de la lletra: '+Object.entries(FS).map(([k,v])=>`<button data-fs="${k}" class="${(+k)===(S.fs||1)?'on':''}">${v}</button>`).join('');
  const L=LANG[S.lang];
  $('#secTitle').textContent=`Temes de ${L.n}`;
  $('#secSub').textContent=`${S.who} · ${levels().map(l=>LV[l]).join(' + ')}. Cada tema té una regla breu i exercicis. La barra mostra quantes preguntes ja domines.`;
  const base=PROF[S.who].base;const ul=myTopics(S.lang).filter(t=>t.lv===base);const cu=curUnit(S.lang);
  const kd=S.kind||'';
- $('#unitRow').innerHTML=`<label for="kindSel">Tipus d'exercici en Practica:</label><select id="kindSel">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${k===kd?' selected':''}>${v}</option>`).join('')}</select><span style="flex-basis:100%;height:0"></span><label for="unitSel">Unitat que fem ara a classe:</label><select id="unitSel"><option value="">Cap en concret (es barreja tot)</option>${ul.map(t=>`<option value="${t.id}"${t.id===cu?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+ $('#unitRow').innerHTML=`<label for="unitSel">Unitat que fem ara a classe:</label><select id="unitSel"><option value="">Cap en concret (es barreja tot)</option>${ul.map(t=>`<option value="${t.id}"${t.id===cu?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
  const tps=myTopics(S.lang);let h='';
- for(const sk of Object.keys(SK)){const ts=tps.filter(t=>t.sk===sk);if(!ts.length)continue;
-  h+=`<h3 class="grp">${SK[sk]}</h3><div class="topics">`+ts.map(t=>{const m=Math.round(mastery(t)*100);const plus=t.lv===PROF[S.who].plus;
-   const med=t.items.length&&mastery(t)>=.8;
+ const card=t=>{const m=Math.round(mastery(t)*100);const plus=t.lv===PROF[S.who].plus;const med=t.items.length&&mastery(t)>=.8;
    return `<article class="tp${t.id===cu?' cur':''}"><h3>${esc(t.name)}${plus?`<span class="badge p">Plus</span>`:''}${t.id===cu?`<span class="badge cur">A classe</span>`:''}${med?`<span class="badge m" title="Medalla: dominat al 80%">🏅 Medalla</span>`:''}</h3>
-   <div class="bar" title="${m}% dominat"><i style="width:${m}%"></i></div><p class="meta">${m}% dominat · ${t.items.length} preguntes${S.kind?` · ${t.items.filter(i=>kindOf(i)===S.kind).length} de «${KINDS[S.kind].toLowerCase()}»`:''}</p>
-   ${t.rule?`<details class="rule"><summary>Regla</summary><p>${esc(t.rule)}</p></details>`:''}
-   <div class="row"><button class="btn" data-t="${t.id}">Practica</button>${TH[t.id]?`<button class="btn alt" data-th="${t.id}">Teoria</button>`:''}</div></article>`}).join('')+'</div>'}
+   <div class="bar" title="${m}% dominat"><i style="width:${m}%"></i></div><p class="meta">${m}% dominat · ${t.items.length} preguntes</p>
+   ${t.rule&&!TH[t.id]?`<details class="rule"><summary>Regla</summary><p>${esc(t.rule)}</p></details>`:''}
+   <div class="row"><button class="btn" data-t="${t.id}">Practica</button>${TH[t.id]?`<button class="btn alt" data-th="${t.id}">Teoria</button>`:''}${t.book&&t.items.length>=8?`<button class="btn alt" data-ex="${t.id}">Examen</button>`:''}${t.read?`<button class="btn alt" data-rd="${t.id}">Lectura</button>`:''}${t.wr&&t.wr.length?`<button class="btn alt" data-wr="${t.id}">Escriu</button>`:''}</div></article>`};
+ const book=tps.filter(t=>t.sk==='uni').sort((a,b)=>(b.id===cu)-(a.id===cu));
+ const grp=(sk,ts,open)=>`<details class="grpd"${open?' open':''}><summary>${SK[sk]} (${ts.length})</summary><div class="topics">${ts.map(card).join('')}</div></details>`;
+ if(book.length)h+=`<h3 class="grp">${SK.uni}</h3><div class="topics">${book.map(card).join('')}</div>`;
+ let rest='';for(const sk of Object.keys(SK)){if(sk==='uni')continue;const ts=tps.filter(t=>t.sk===sk);if(ts.length)rest+=grp(sk,ts,!book.length)}
+ if(book.length&&rest)h+=`<details class="more"><summary>Altres temes (repàs per habilitats i nivell Plus)</summary>${rest}</details>`;else h+=rest;
  const dw=dicPool(S.lang,'w').length,ds=dicPool(S.lang,'s').length,hv=hasV(S.lang);
  const noV=`Este aparell no té veu en ${L.n.toLowerCase()}, així que el dictat es fa de memòria: veus la paraula o la frase uns segons, s'amaga i l'escrius. Per a tindre veu: en Windows, Configuració › Hora i idioma › Veu › Afig veus; en Android, Configuració › Idioma › Text a veu; o usa Chrome o Edge.`;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">${hv?`L'ordinador diu una paraula o una frase i l'has d'escriure. ${dw} paraules i ${ds} frases dels teus temes.`:noV}</p>
@@ -447,24 +513,26 @@ function dicPool(l,mode){const seen=new Set();const out=[];mode=mode||'w';
   else if(i.k==='w'&&(t.sk==='esc'||l==='eng'||t.sk==='uni')&&i.a.length<=24&&!/\s.*\s.*\s/.test(i.a))a=clean(i.a);else if(i.k==='m'&&!i.q&&(t.sk==='ort'||t.sk==='uni'))a=i.a;
   if(a&&!seen.has(a)){seen.add(a);out.push({id:'dic.'+l+'.'+a,k:'d',a,alts:[a],e:'',q:'',tp:{lang:l,sk:'dic',name:LANG[l].dic,rule:''},text:null})}}
  return out}
-function start(kind,arg){
+function start(kind,arg,kd){
  let list=[],label='';
- if(kind==='daily'){const st=P().it;const due=shuf(dueItems()).sort((a,b)=>st[a.id].b-st[b.id].b).slice(0,7);
+ if(kind==='daily'){const st=P().it;const N=S.len||10;const due=shuf(dueItems()).sort((a,b)=>st[a.id].b-st[b.id].b).slice(0,Math.round(N*.7));
   const base=PROF[S.who].base;const rank=i=>(i.tp.id===curUnit(i.tp.lang)?0:i.tp.lv===base?1:2);
   const fresh=['val','cas','eng'].map(l=>shuf(myTopics(l).flatMap(t=>t.items).filter(i=>!st[i.id])).sort((a,b)=>rank(a)-rank(b)));
-  const nw=[];let k=0;while(nw.length<10-due.length&&fresh.some(f=>f.length)){const f=fresh[k++%3];if(f.length)nw.push(f.shift())}
-  list=shuf(due.concat(nw));if(list.length<10){const extra=shuf(myTopics().flatMap(t=>t.items).filter(i=>!list.includes(i)));list=list.concat(extra.slice(0,10-list.length))}
+  const nw=[];let k=0;while(nw.length<N-due.length&&fresh.some(f=>f.length)){const f=fresh[k++%3];if(f.length)nw.push(f.shift())}
+  list=shuf(due.concat(nw));if(list.length<N){const extra=shuf(myTopics().flatMap(t=>t.items).filter(i=>!list.includes(i)));list=list.concat(extra.slice(0,N-list.length))}
   label="Sessió d'avui"}
- else if(kind==='err'){list=shuf(errItems()).slice(0,10);label='Les meues errades'}
- else if(kind==='topic'){const t=T.find(x=>x.id===arg);let its=t.items;const kd=S.kind||'';let note='';
+ else if(kind==='err'){list=shuf(errItems()).slice(0,S.len||10);label='Les meues errades'}
+ else if(kind==='topic'){const t=T.find(x=>x.id===arg);let its=t.items.filter(i=>!i.text||!t.read||i.text!==t.read);kd=kd||'';let note='';
   if(kd){const f=its.filter(i=>kindOf(i)===kd);if(f.length){its=f;note=' · '+KINDS[kd]}else note=' · (sense '+KINDS[kd].toLowerCase()+': tots els tipus)'}
-  list=t.text&&!kd?its.slice():shuf(its).slice(0,8);label=t.name+note}
+  list=t.text&&!kd?its.slice():shuf(its).slice(0,S.len&&S.len>10?12:8);label=t.name+note}
+ else if(kind==='exam'){const t=T.find(x=>x.id===arg);list=shuf(t.items.filter(i=>!i.text)).slice(0,15);label='Examen · '+t.name}
+ else if(kind==='read'){const t=T.find(x=>x.id===arg);list=t.items.filter(i=>i.text&&i.text===t.read);label='Lectura · '+t.name}
  else if(kind==='dic'){list=shuf(dicPool(S.lang,arg)).slice(0,8);label=LANG[S.lang].dic+(arg==='s'?' (frases)':'')}
  if(!list.length)return;
- Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
+ Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,exam:kind==='exam',kd:kd||'',med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  show('quiz');renderQ()}
 let VIEW='home';
-function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','end','theory','report'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);
+function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','end','theory','report','write'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write');
  $('#backF').hidden=v==='home';
  if(!fromPop){try{if(v==='home'){if(history.state&&history.state.v)history.replaceState({v:'home'},'')}else if(prev==='home')history.pushState({v},'');else history.replaceState({v},'')}catch(e){}}}
 /* sessió a mitges: es guarda en local per a reprendre-la */
@@ -475,13 +543,16 @@ function pauseQ(){if(!Q||Q.i>=Q.list.length)return;const i=Q.i+(Q.done?1:0);if(i
 function resume(){const z=P().paused;if(!z)return;const list=z.ids.map(byId).filter(Boolean);if(!list.length){delete P().paused;save();return renderHome()}
  Q={kind:z.kind,arg:z.arg,list,i:Math.min(z.i,list.length-1),ok:z.ok,miss:z.miss.map(byId).filter(Boolean),label:z.label,done:false,topic:z.kind==='topic'?T.find(x=>x.id===z.arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  delete P().paused;save();show('quiz');renderQ()}
-function goBack(){if(VIEW==='quiz'&&Q){pauseQ();Q=null}show('home',true);renderHome()}
+function goBack(){if(VIEW==='quiz'&&Q){if(!Q.exam)pauseQ();Q=null}show('home',true);renderHome()}
+function markRow(){const it=Q.list[Q.i];const r=it.pairs.findIndex((x,j)=>Q.sel[j]===undefined);document.querySelectorAll('.clrow').forEach((x,j)=>x.classList.toggle('curk',j===r))}
 function renderQ(){
  const it=Q.list[Q.i],l=it.tp.lang,L=LANG[l];Q.done=false;Q.built=[];
  document.body.dataset.l=l;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  $('#qLabel').textContent=`${Q.label} · ${Q.i+1} de ${Q.list.length}`;
  $('#qProg').style.width=(Q.i/Q.list.length*100)+'%';
- const r=$('#qRule');r.hidden=!it.tp.rule;if(it.tp.rule){r.querySelector('p').textContent=it.tp.rule;r.open=Q.kind==='topic'&&Q.i===0}
+ const r=$('#qRule');r.hidden=!it.tp.rule;if(it.tp.rule){r.querySelector('p').textContent=it.tp.rule;r.open=false}if(Q.exam)r.hidden=true;$('#qTh').hidden=!!Q.exam||!TH[it.tp.id];$('#qA').classList.toggle('exam',!!Q.exam);
+ {const kc=$('#qKinds');kc.hidden=Q.kind!=='topic';if(Q.kind==='topic'&&Q.i===0){const t=Q.topic;const cnt=k=>t.items.filter(i=>!k||kindOf(i)===k).length;
+  kc.innerHTML=Object.entries(KINDS).filter(([k])=>cnt(k)).map(([k,v])=>`<button data-kd="${k}" class="${k===Q.kd?'on':''}" aria-pressed="${k===Q.kd}">${k?v:'Tots'}<small>${cnt(k)}</small></button>`).join('')}}
  const tx=$('#qText');tx.hidden=!it.text;if(it.text){tx.querySelector('h4').textContent=it.text.title;tx.querySelector('p').textContent=it.text.body;$('#sayText').hidden=!hasV(l);$('#sayText').innerHTML=SPK+' Escolta el text'}
  let ins='',q=it.q;
  if(it.k==='m'&&!q){q=L.ort}
@@ -496,7 +567,7 @@ function renderQ(){
  if(it.blanks){$('#qQ').hidden=true;const parts=esc(it.q).split('___');
   A.innerHTML=`<form id="ff"><p class="fillq">${parts.map((x,j)=>x+(j<parts.length-1?`<input class="bl" data-b="${j}" style="width:${Math.max(4,it.blanks[j].length+2)}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Buit ${j+1}">`:'')).join('')}</p><button class="btn">Comprova</button></form>`;
   setTimeout(()=>{const i=document.querySelector('.bl');if(i)i.focus()},50)}
- else if(it.k==='cl'){Q.sel={};A.innerHTML=it.pairs.map((x,j)=>`<div class="clrow" data-r="${j}"><span>${esc(x[0])}</span><div class="seg">${it.cats.map((c,k)=>`<button data-r="${j}" data-c="${k}">${esc(c)}</button>`).join('')}</div></div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn" id="clCheck">Comprova</button></div>`}
+ else if(it.k==='cl'){Q.sel={};A.innerHTML=it.pairs.map((x,j)=>`<div class="clrow" data-r="${j}"><span>${esc(x[0])}</span><div class="seg">${it.cats.map((c,k)=>`<button data-r="${j}" data-c="${k}"><span class="n">${k+1}</span>${esc(c)}</button>`).join('')}</div></div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn" id="clCheck">Comprova</button></div>`}
  else if(it.k==='mt'){const rs=shuf(it.pairs.map(x=>x[1]));A.innerHTML=it.pairs.map((x,j)=>`<div class="mtrow" data-r="${j}"><span>${esc(x[0])}</span><select data-r="${j}" aria-label="${esc(x[0])}"><option value="">Tria…</option>${rs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn" id="mtCheck">Comprova</button></div>`}
  else if(it.k==='m'){const o=shuf([it.a,...it.w]);Q.opts=o;A.innerHTML=`<div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${j+1}</b><span>${esc(x)}</span></button>`).join('')}</div>`}
  else if(it.k==='w'||it.k==='d'){A.innerHTML=`${it.k==='d'?`<p><button class="listen big-listen" id="sayBtn">${SPK} Escolta</button></p>`:''}<form class="wform" id="wf"><input id="wi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Resposta"><button class="btn">Comprova</button></form>`;
@@ -506,6 +577,8 @@ function renderQ(){
   else setTimeout(()=>{const i=$('#wi');if(i)i.focus()},50)}
  else if(it.k==='o'){Q.words=shuf(it.a.split(' '));if(Q.words.join(' ')===it.a&&Q.words.length>2)Q.words.reverse();
   A.innerHTML=`<div class="chips built" id="built" aria-label="La teua frase"></div><div class="chips" id="pool">${Q.words.map((w,j)=>`<button class="wd" data-w="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" id="oCheck">Comprova</button><button class="btn alt" id="oClear">Esborra</button></div>`}
+ const KH={m:'Teclat: 1-4 per a triar, Intro per a continuar.',cl:'Teclat: 1-'+((it.cats||[]).length)+' classifica la paraula marcada, Retrocés desfà, Intro comprova.',o:'Teclat: els números trien les paraules en l\'ordre en què apareixen, Retrocés desfà, Intro comprova.',mt:'Teclat: Tab per a passar d\'una a altra, fletxes per a triar, Intro comprova.',w:'Teclat: escriu i prem Intro.'};
+ if(KH[it.k])A.insertAdjacentHTML('beforeend',`<p class="kbd">${KH[it.k]}</p>`);if(it.k==='cl')markRow();
  const fb=$('#fb');fb.className='fb';fb.innerHTML='';$('#next').hidden=true;
 }
 const norm=s=>s.toLowerCase().replace(/[’´`]/g,"'").replace(/[.,!?¡¿;:"«»]/g,'').replace(/\s+/g,' ').trim();
@@ -515,7 +588,9 @@ const PRAISE=['Molt bé!','Perfecte!','Genial!','Correcte!','Així es fa!'];
 function answer(ok,near){
  if(Q.done)return;Q.done=true;const it=Q.list[Q.i],l=it.tp.lang;
  record(it,ok);if(ok)Q.ok++;else Q.miss.push(it);
- const fb=$('#fb');fb.className='fb show '+(ok?'good':'bad');
+ const fb=$('#fb');
+ if(Q.exam){fb.className='fb show';fb.innerHTML='<strong class="t">Resposta guardada.</strong>';if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba i mira la nota';n.focus();return}
+ fb.className='fb show '+(ok?'good':'bad');
  const sol=it.k==='m'?it.a:it.a;
  fb.innerHTML=`<strong class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:near?'Gairebé! Revisa els accents.':'No és correcte.'}</strong>
  ${ok?'':`<p>La resposta és: <b>${esc(sol)}</b></p>`}${it.e?`<p>${esc(it.e)}</p>`:''}
@@ -527,6 +602,11 @@ function finish(){
  const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label,ok:Q.ok,n:Q.list.length});if(p.log.length>60)p.log.shift();
  const w0=weekN(p);if(Q.list.length>=5){p.wk={w:weekNo(),n:w0+1}}save();
  const r=Q.ok/Q.list.length;
+ if(Q.exam){const nota=Math.round(r*100)/10;(p.exams=p.exams||[]).push({t:Q.arg,n:nota,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.exams.length>80)p.exams.shift();save();
+  $('#eLabel').textContent=Q.label;$('#eScore').innerHTML=`<span class="nota">${String(nota).replace('.',',')}</span><br><small>${Q.ok} de ${Q.list.length} correctes</small>`;
+  $('#eMsg').textContent=nota>=9?'Excel·lent!':nota>=7?'Notable. Molt bé!':nota>=5?'Aprovat. Repassa les errades.':'Encara cal repassar esta unitat.';
+  $('#eMiss').innerHTML=Q.miss.length?'<li><b>Errades</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b></li>`).join(''):'';
+  return show('end')}
  $('#eLabel').textContent=Q.label;$('#eScore').textContent=`${Q.ok}/${Q.list.length}`;
  const extra=[];if(w0<GOAL&&weekN(p)>=GOAL)extra.push('Objectiu de la setmana aconseguit! 🎉');
  const newMed=[...new Set(Q.list.map(i=>i.tp))].filter(t=>t.items&&Q.med0&&!Q.med0.has(t.id)&&mastery(t)>=.8);if(newMed.length)extra.push('Nova medalla 🏅: '+newMed.map(t=>t.name).join(', '));
@@ -534,6 +614,17 @@ function finish(){
  $('#eMiss').innerHTML=Q.miss.length?'<li><b>Per a repassar</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='d'?'Dictat':i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b>${i.e?`<br><small>${esc(i.e)}</small>`:''}</li>`).join(''):'';
  show('end')}
 
+let WR=null;
+const CHK={val:['Comence amb majúscula i acabe cada oració amb punt.','He revisat els accents i els apòstrofs.','He usat connectors (i, però, perquè, després, finalment...).','He respost tot el que demana el tema.','He rellegit el text en veu alta.'],
+ cas:['Empiezo con mayúscula y acabo cada oración con punto.','He revisado las tildes, la b/v, la g/j y la h.','He usado conectores (y, pero, porque, después, finalmente...).','He respondido a todo lo que pide el tema.','He releído el texto en voz alta.'],
+ eng:['Every sentence starts with a capital letter and ends with a full stop.','I have checked the verb forms (he plays, she has got, I went...).','I have used linkers (and, but, because, then, finally).','I have answered everything the task asks.','I have read my text again.']};
+function openWrite(id,j){const t=T.find(x=>x.id===id);if(!t||!t.wr)return;j=j||0;WR={t,j};document.body.dataset.l=t.lang;
+ $('#wLabel').textContent='Escriu · '+t.name;$('#wQ').textContent=t.wr[j];
+ $('#wPick').innerHTML=t.wr.length>1?t.wr.map((x,k)=>`<button class="btn ${k===j?'':'alt'}" data-wj="${k}" style="min-height:40px;padding:6px 14px">Tema ${k+1}</button>`).join(''):'';
+ const key='wr|'+S.who+'|'+id+'|'+j;let d='';try{d=localStorage.getItem(key)||''}catch(e){}$('#wTxt').value=d;WR.key=key;
+ $('#wChk').innerHTML=CHK[t.lang].map((x,k)=>`<li><input type="checkbox" id="ck${k}"><label for="ck${k}">${esc(x)}</label></li>`).join('');
+ $('#wOut').innerHTML='';$('#wModel').hidden=!(t.model&&j===0);wCount();show('write')}
+function wCount(){const n=($('#wTxt').value.match(/\S+/g)||[]).length;$('#wCount').textContent=`${n} paraules${n<40?' · intenta arribar almenys a 40':''}`}
 function renderReport(){const cur=S.who;let h='';const wk=weekNo();
  for(const who of Object.keys(PROF)){S.who=who;const p=P(),st=p.it;
   h+=`<h2>${who} · ${PROF[who].curs}</h2><p>${p.n} respostes, ${p.n?Math.round(p.ok/p.n*100):0}% d'encerts · ${streak()} dies seguits · ${weekN(p)} de ${GOAL} sessions esta setmana.</p>`;
@@ -541,6 +632,8 @@ function renderReport(){const cur=S.who;let h='';const wk=weekNo();
    h+=`<h3 class="lh">${LANG[l].n}${curUnit(l)?` · a classe: ${esc((T.find(t=>t.id===curUnit(l))||{}).name||'')}`:''}</h3>`;
    if(!ts.length){h+='<p class="note">Encara no ha practicat esta llengua.</p>';continue}
    h+=`<table><tr><th>Tema</th><th class="n">Dominat</th><th class="n">Encerts</th><th class="n">Errades</th></tr>${ts.map(t=>{let ok=0,ko=0;t.items.forEach(i=>{const s=st[i.id];if(s){ok+=s.ok;ko+=s.ko}});return `<tr><td>${esc(t.name)}${mastery(t)>=.8?' 🏅':''}</td><td class="n">${Math.round(mastery(t)*100)}%</td><td class="n">${ok}</td><td class="n">${ko}</td></tr>`}).join('')}</table>`;
+   const ex=(p.exams||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});
+   if(ex.length)h+=`<p><b>Exàmens:</b> ${ex.slice(-10).map(x=>`${esc((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0]} ${String(x.n).replace('.',',')} (${esc(x.d)})`).join(' · ')}</p>`;
    const worst=myTopics(l).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].ko).sort((a,b)=>st[b.id].ko-st[a.id].ko||st[a.id].b-st[b.id].b).slice(0,8);
    if(worst.length)h+=`<p><b>Li costa més:</b></p><ul>${worst.map(i=>`<li>${esc(i.q||i.ins||LANG[l].ort)} → <b>${esc(i.a)}</b> <span class="note">(${st[i.id].ko} errades)</span></li>`).join('')}</ul>`}}
  S.who=cur;$('#repOut').innerHTML=h;show('report')}
@@ -549,6 +642,13 @@ function showTheory(id){const t=T.find(x=>x.id===id);if(!t)return;document.body.
  $('#thList').innerHTML=(TH[id]||[]).map(x=>`<li>${md(x)}</li>`).join('');$('#thGo').dataset.t=id;show('theory')}
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
+$('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.key,$('#wTxt').value)}catch(e){}});
+$('#wPick').addEventListener('click',e=>{const b=e.target.closest('[data-wj]');if(b)openWrite(WR.t.id,+b.dataset.wj)});
+$('#wModel').addEventListener('click',()=>{$('#wOut').innerHTML=`<h3 style="margin:0 0 6px">Un model possible</h3><div class="model">${esc(WR.t.model)}</div><p class="note">No cal que el teu siga igual: compara'l i mira què pots millorar.</p>`});
+$('#wDone').addEventListener('click',()=>{const n=($('#wTxt').value.match(/\S+/g)||[]).length;if(n<10){$('#wOut').innerHTML='<p class="note">Escriu una mica més abans d\'acabar.</p>';return}
+ const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:'Redacció · '+WR.t.name,ok:n,n:n});const w0=weekN(p);p.wk={w:weekNo(),n:w0+1};save();
+ const ok=[...document.querySelectorAll('#wChk input')].filter(x=>x.checked).length;
+ $('#wOut').innerHTML=`<p class="fb show good" style="display:block"><strong class="t">Molt bé!</strong> Has escrit ${n} paraules i has comprovat ${ok} de ${CHK[WR.t.lang].length} punts. El text queda guardat en este aparell.</p>`});
 $('#repBack').addEventListener('click',()=>$('#backF').click());
 $('#repPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 $('#updGo').addEventListener('click',()=>location.reload());
@@ -560,10 +660,16 @@ $('#plus').addEventListener('change',e=>{S.plus[S.who]=e.target.checked;save();r
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();show('home');renderHome()});
 $('#goDaily').addEventListener('click',()=>start('daily'));
 $('#goErr').addEventListener('click',()=>start('err'));
-$('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
+$('#lenRow').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(b){S.len=+b.dataset.len;save();renderHome()}});
+$('#fsRow').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){S.fs=+b.dataset.fs;save();applyFS();renderHome()}});
+$('#qKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b&&Q)start('topic',Q.arg,b.dataset.kd)});
+$('#qTh').addEventListener('click',()=>{const it=Q&&Q.list[Q.i];if(!it)return;$('#thDT').textContent=it.tp.name;$('#thDL').innerHTML=(TH[it.tp.id]||[]).map(x=>`<li>${md(x)}</li>`).join('');try{$('#thDlg').showModal()}catch(e){$('#thDlg').setAttribute('open','')}});
+$('#thDX').addEventListener('click',()=>{try{$('#thDlg').close()}catch(e){$('#thDlg').removeAttribute('open')}});
+$('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);
+ const ex=e.target.closest('[data-ex]');if(ex)return start('exam',ex.dataset.ex);const rd=e.target.closest('[data-rd]');if(rd)return start('read',rd.dataset.rd);const wr=e.target.closest('[data-wr]');if(wr)return openWrite(wr.dataset.wr);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
 $('#unitRow').addEventListener('change',e=>{if(e.target.id==='kindSel'){S.kind=e.target.value;save();return renderHome()}if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
 $('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
-$('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];
+$('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];setTimeout(()=>{if(it.k==='cl'&&!Q.done)markRow()},0);
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
  if(e.target.closest('#sayBtn'))return say(it.a,it.tp.lang);
  const sg=e.target.closest('.seg button');if(sg){const r=sg.dataset.r;Q.sel[r]=+sg.dataset.c;sg.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sg));return}
@@ -590,15 +696,24 @@ $('#backF').addEventListener('click',()=>{if(history.state&&history.state.v&&his
 window.addEventListener('popstate',()=>{if(VIEW!=='home')goBack()});
 $('#resume').addEventListener('click',e=>{if(e.target.id==='resGo')resume();else if(e.target.id==='resDel'){delete P().paused;save();renderHome()}});
 $('#quit').addEventListener('click',()=>{if(Q&&Q.i>0){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label+' (sense acabar)',ok:Q.ok,n:Q.i+(Q.done?1:0)});save()}Q=null;show('home');renderHome()});
-$('#again').addEventListener('click',()=>start(Q.kind,Q.arg));
+$('#again').addEventListener('click',()=>start(Q.kind,Q.arg,Q.kd));
 $('#home2').addEventListener('click',()=>{show('home');renderHome()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&VIEW==='quiz'&&Q&&Q.i<Q.list.length){pauseQ()}else if(!document.hidden&&VIEW==='quiz'&&Q&&P().paused){delete P().paused;save()}});
 document.addEventListener('keydown',e=>{if($('#quiz').hidden||!Q)return;
+ if(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ const it=Q.list[Q.i];
+ if(!Q.done&&it&&it.k==='cl'){if(/^[1-9]$/.test(e.key)){const r=it.pairs.findIndex((x,j)=>Q.sel[j]===undefined);const row=r<0?it.pairs.length-1:r;const b=document.querySelector(`.seg button[data-r="${row}"][data-c="${+e.key-1}"]`);if(b){b.click();markRow()}return}
+  if(e.key==='Backspace'){const ks=Object.keys(Q.sel).map(Number);if(ks.length){const r=Math.max(...ks);delete Q.sel[r];document.querySelectorAll(`.seg button[data-r="${r}"]`).forEach(b=>b.classList.remove('on'));markRow()}e.preventDefault();return}
+  if(e.key==='Enter'){e.preventDefault();$('#clCheck').click();return}}
+ if(!Q.done&&it&&it.k==='o'){if(/^[1-9]$/.test(e.key)){const b=[...document.querySelectorAll('#pool .wd:not(.used)')][+e.key-1];if(b)b.click();return}
+  if(e.key==='Backspace'){const bs=document.querySelectorAll('#built .wd');if(bs.length)bs[bs.length-1].click();e.preventDefault();return}
+  if(e.key==='Enter'){e.preventDefault();$('#oCheck').click();return}}
+ if(!Q.done&&it&&it.k==='mt'&&e.key==='Enter'){e.preventDefault();$('#mtCheck').click();return}
  if(!Q.done&&/^[1-4]$/.test(e.key)&&document.activeElement.tagName!=='INPUT'){const b=document.querySelector(`.opt[data-o="${+e.key-1}"]`);if(b)b.click()}
  else if(Q.done&&e.key==='Enter'&&document.activeElement!==$('#next')){e.preventDefault();$('#next').click()}});
 if(!canTTS)$('#voiceNote').textContent='Este navegador no pot llegir en veu alta: el listening no estarà disponible.';
 if(location.hash==='#prova')window.__t={Q:()=>Q,T,start,S};
-renderHome();
+applyFS();renderHome();
 const APPV=document.querySelector('meta[name=app-version]').content;
 async function checkV(){try{const r=await fetch('index.html',{cache:'no-store'});const t=await r.text();const m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APPV)$('#upd').hidden=false}catch(e){}}
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>{r.update().catch(()=>{});checkV()},30*60e3)}).catch(()=>{});

@@ -172,7 +172,7 @@ function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+la
  let from=1,to=P.length;if(rg!=='all'){[from,to]=rg.split('-').map(Number)}
  const pages=[],sols=[];P.forEach((sh,i)=>{if(i+1<from||i+1>to)return;const x=sheet(sh,i+1,key,L,lang,who);pages.push(x.page);sols.push(x.sol)});
  const units=[...new Set(P.map(x=>x.t.title))].length;
- $('#info').innerHTML=`<b>${who}</b> · ${LN[lang]}: ${P.length} fitxes repartides entre ${units} temes, en l'ordre del llibre. Mostrant de la ${from} a la ${to}.${$('#sol').checked?' El solucionari va al final.':''}`;
+ $('#info').innerHTML=`<b>${who}</b> · ${LN[lang]}: ${P.length} fitxes repartides entre ${units} temes, en ordre d'unitats. Mostrant de la ${from} a la ${to}.${$('#sol').checked?' El solucionari va al final.':''}`;
  $('#out').innerHTML=pages.join('')+($('#sol').checked?`<section class="page solp sol"><h2>${L.sol} · ${esc(who)} · ${LN[lang]}</h2><div class="cols">${sols.join('')}</div></section>`:'');
  fit();
  history.replaceState(null,'',`?n=${who}&l=${lang}${rg!=='all'?'&r='+rg:''}`)}
