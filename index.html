@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612082230">
+<meta name="app-version" content="202612082300">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -163,6 +163,8 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 .tp{cursor:pointer}.tp:hover{border-color:var(--c)}
 .dtext{font-size:19px;line-height:1.7}.dtext .ok{color:var(--ok)}.dtext .ko{color:var(--bad);text-decoration:line-through}.dtext .fix{color:var(--ok);font-weight:800;margin:0 2px}.dtext .mis{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:4px;padding:0 3px}.dtext .acc{color:#c77c00;text-decoration:underline wavy}
 .dseg{font-size:clamp(20px,3vw,26px);font-weight:700;background:var(--soft);border-radius:12px;padding:14px 16px;margin:10px 0}
+#dSize,#dDif{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
+.klab{align-self:center;font-weight:800;font-size:14px;color:var(--mute);min-width:76px}
 .kchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-top:6px;scrollbar-width:thin}
 .kchips button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:800;font-size:15px;color:var(--ink)}
 .kchips button.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -337,6 +339,7 @@ footer{padding-bottom:80px}
   <div class="sheet">
    <div class="qtop"><span class="qlabel" id="dLabel"></span></div>
    <div class="kchips" id="dSize"></div>
+   <div class="kchips" id="dDif" hidden></div>
    <p class="ins" id="dIns"></p>
    <div id="dCtl"></div>
    <textarea class="wr" id="dTxt" aria-label="Escriu el dictat" spellcheck="false" autocomplete="off" autocapitalize="sentences" style="min-height:150px"></textarea>
@@ -388,6 +391,7 @@ footer{padding-bottom:80px}
 <script src="data.js"></script>
 <script src="teoria.js"></script>
 <script src="fitxes-data.js"></script>
+<script src="dictats.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -549,7 +553,7 @@ function renderHome(){HUB=null;
  const dw=dicPool(S.lang,'w').length,ds=dicPool(S.lang,'s').length,hv=hasV(S.lang);
  const noV=`Este aparell no té veu en ${L.n.toLowerCase()}, així que el dictat es fa de memòria: veus la paraula o la frase uns segons, s'amaga i l'escrius. Per a tindre veu: en Windows, Configuració › Hora i idioma › Veu › Afig veus; en Android, Configuració › Idioma › Text a veu; o usa Chrome o Edge.`;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">${hv?`L'ordinador diu una paraula o una frase i l'has d'escriure. ${dw} paraules i ${ds} frases dels teus temes.`:noV}</p>
- <div class="row"><button class="btn" data-dic="w" ${dw?'':'disabled'}>Paraules</button><button class="btn" data-dic="s" ${ds?'':'disabled'}>Frases</button></div></article></div>`;
+ <div class="row"><button class="btn" data-dic="w" ${dw?'':'disabled'}>Paraules</button><button class="btn" data-dic="s" ${ds?'':'disabled'}>Frases</button><button class="btn" data-dbank>Dictats de textos</button></div><p class="meta" style="margin:0">Als dictats de textos tries l'extensió (curt, mitjà o llarg) i la dificultat (fàcil, mitjana o difícil).</p></article></div>`;
  $('#topics').innerHTML=h;
  $('#fxLink').href=`fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
  $('#progSub').textContent=`Domini de cada llengua per a ${S.who}: una pregunta està dominada quan s'ha encertat almenys dues vegades seguides.`;
@@ -748,7 +752,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  TB.th=(TH[id]?`<ul class="th" style="font-size:16.5px">${TH[id].map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn alt" data-uth>Obri-la en gran o imprimeix-la</button></div>`:t.rule?`<p>${esc(t.rule)}</p>`:'')
   +`<h3 style="margin-top:16px">Exercicis per tipus</h3><div class="kbtns">${`<button class="btn" data-uk="">Tots els tipus<small>${base.length}</small></button>`+Object.keys(KINDS).filter(k=>k&&kc[k]).map(k=>`<button class="btn alt" data-uk="${k}">${KINDS[k]}<small>${kc[k]}</small></button>`).join('')}</div>`;
  if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>`}
- if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div>`;
+ if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div><h3 style="margin-top:16px">Més dictats per extensió i dificultat</h3><p class="note" style="margin:0 0 10px">Tria curt, mitjà o llarg i fàcil, mitjana o difícil.</p><button class="btn alt" data-udb>Obri els dictats de ${LANG[t.lang].n.toLowerCase()}</button>`;
  if(t.wr&&t.wr.length)TB.wr=`${t.wr.map((x,j)=>`<p style="margin:0 0 8px">${j+1}. ${esc(x)}</p>`).join('')}<div class="row">${t.wr.map((x,j)=>`<button class="btn${j?' alt':''}" data-uwr="${j}">Tema ${j+1}</button>`).join('')}</div>${t.model?'<p class="note">El tema 1 té un model per a comparar quan acabes.</p>':''}`;
  if(t.book)TB.fx=`<p class="note" style="margin:0 0 10px">Les fitxes d'esta unitat per a imprimir, amb el solucionari al final.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">Obri les fitxes de la unitat</a>`;
  if(!TB[UTAB])UTAB='res';
@@ -769,6 +773,7 @@ $('#uOut').addEventListener('click',e=>{const t=T.find(x=>x.id===HUB);if(!t)retu
  if(e.target.closest('[data-urd]'))return start('read',t.id);
  if(e.target.closest('[data-usay]'))return say(t.read.title+'. '+t.read.body,t.lang);
  if(b=e.target.closest('[data-udi]'))return openDict(t.id,b.dataset.udi);
+ if(e.target.closest('[data-udb]'))return openDict('bank:'+t.lang,'s','f',0);
  if(b=e.target.closest('[data-uwr]'))return openWrite(t.id,+b.dataset.uwr);
  if(e.target.closest('[data-uerr]'))return start('terr',t.id)});
 $('#uOut').addEventListener('change',e=>{if(e.target.id==='uCur'){S.unit[S.who+'|'+(T.find(x=>x.id===HUB)||{}).lang]=e.target.checked?HUB:'';save();openUnit(HUB,true)}});
@@ -781,12 +786,19 @@ const dPlain=w=>dN(w).normalize('NFD').replace(/[̀-ͯ]/g,'');
 function dSegs(text){const out=[];for(const sen of text.match(/[^.!?…]+[.!?…]+["»]?|[^.!?…]+$/g)||[text]){const w=sen.trim().split(/\s+/);if(!w[0])continue;
  if(w.length<=9){out.push(w.join(' '));continue}let cur=[];w.forEach((x,i)=>{cur.push(x);const left=w.length-i-1;if((cur.length>=5&&/[,;:]$/.test(x)&&left>=3)||(cur.length>=8&&left>=3)){out.push(cur.join(' '));cur=[]}});if(cur.length)out.push(cur.join(' '))}
  return out}
-function openDict(id,z){const t=T.find(x=>x.id===id);const text=dictText(t,z);if(!text)return;HUB=id;document.body.dataset.l=t.lang;
- DI={t,z,text,segs:dSegs(text),i:0,slow:false,done:false};const hv=hasV(t.lang);DI.hv=hv;
- $('#dLabel').textContent=`Dictat ${DSZ[z].toLowerCase()} · ${t.name}`;
- $('#dSize').innerHTML=['s','m','l'].filter(x=>dictText(t,x)).map(x=>`<button class="${x===z?'on':''}" data-dz="${x}">${DSZ[x]}<small>${dictText(t,x).split(/\s+/).length}</small></button>`).join('');
+const DFN={f:'Fàcil',m:'Mitjana',d:'Difícil'};
+const DB=(window.DICTATS||'').split('\n').filter(x=>x&&!x.startsWith('//')).map(x=>x.split('|')).filter(x=>x.length===5);
+const bankList=(l,df,z)=>DB.filter(x=>x[0]===(PROF[S.who].kid||'Marc')&&x[1]===l&&x[2]===df&&x[3]===z).map(x=>x[4]);
+function openDict(id,z,df,k){const bank=id.startsWith('bank:');let t,text;
+ if(bank){const l=id.slice(5);df=df||'f';k=k||0;const ls=bankList(l,df,z);if(!ls.length)return;t={id,lang:l,name:`Dictat ${DFN[df].toLowerCase()}`};text=ls[k%ls.length]}
+ else{t=T.find(x=>x.id===id);text=dictText(t,z);if(!text)return;HUB=id}
+ document.body.dataset.l=t.lang;
+ DI={t,z,df,k:k||0,bank,text,segs:dSegs(text),i:0,slow:false,done:false};const hv=hasV(t.lang);DI.hv=hv;
+ $('#dLabel').textContent=bank?`Dictats · ${LANG[t.lang].n} · ${DSZ[z]} · ${DFN[df]}`:`Dictat ${DSZ[z].toLowerCase()} · ${t.name}`;
+ $('#dSize').innerHTML=(bank?'<span class="klab">Extensió</span>':'')+['s','m','l'].filter(x=>bank||dictText(t,x)).map(x=>`<button class="${x===z?'on':''}" data-dz="${x}">${DSZ[x]}${bank?'':`<small>${dictText(t,x).split(/\s+/).length}</small>`}</button>`).join('');
+ $('#dDif').hidden=!bank;if(bank){const n=bankList(t.lang,df,z).length;$('#dDif').innerHTML='<span class="klab">Dificultat</span>'+['f','m','d'].map(x=>`<button class="${x===df?'on':''}" data-df="${x}">${DFN[x]}</button>`).join('')+(n>1?`<button data-dk="1">Un altre text <small>${(DI.k%n)+1}/${n}</small></button>`:'')}
  $('#dIns').textContent=hv?`Escolta cada tros i escriu-lo. Hi ha ${DI.segs.length} trossos. Posa els punts, les comes i les majúscules.`:`Mira el tros uns segons: quan s'amague, escriu-lo. Hi ha ${DI.segs.length} trossos.`;
- const key='dic|'+S.who+'|'+id+'|'+z;DI.key=key;let d='';try{d=localStorage.getItem(key)||''}catch(e){}
+ const key='dic|'+S.who+'|'+id+'|'+z+(bank?'|'+df+'|'+(DI.k%9):'');DI.key=key;let d='';try{d=localStorage.getItem(key)||''}catch(e){}
  $('#dTxt').value=d;$('#dTxt').disabled=false;$('#dOut').innerHTML='';$('#dChk').hidden=false;dCtl();show('dict');if(hv)setTimeout(()=>dPlay(),300)}
 function dCtl(){const n=DI.segs.length;
  $('#dCtl').innerHTML=DI.hv?`<p class="note" style="margin:0 0 8px">Tros <b>${DI.i+1}</b> de ${n}</p><div class="row"><button class="btn" id="dPlay">${SPK} Repeteix</button><button class="btn alt" id="dPrev" ${DI.i?'':'disabled'}>Anterior</button><button class="btn" id="dNext">${DI.i+1<n?'Següent tros':'Escolta-ho tot'}</button><button class="btn alt" id="dSlow">${DI.slow?'Velocitat normal':'Més a poc a poc'}</button></div>`
@@ -799,7 +811,8 @@ $('#dCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(b.id==='dNext'){if(DI.i+1<n){DI.i++;DI.showing=false;dCtl();DI.hv?dPlay():0}else dPlay(true)}
  else if(b.id==='dShow')dShow();
  if(DI.hv)$('#dTxt').focus()});
-$('#dSize').addEventListener('click',e=>{const b=e.target.closest('[data-dz]');if(b&&DI)openDict(DI.t.id,b.dataset.dz)});
+$('#dSize').addEventListener('click',e=>{const b=e.target.closest('[data-dz]');if(b&&DI)openDict(DI.t.id,b.dataset.dz,DI.df,0)});
+$('#dDif').addEventListener('click',e=>{if(!DI)return;const b=e.target.closest('[data-df]');if(b)return openDict(DI.t.id,DI.z,b.dataset.df,0);if(e.target.closest('[data-dk]'))openDict(DI.t.id,DI.z,DI.df,DI.k+1)});
 $('#dTxt').addEventListener('input',()=>{try{localStorage.setItem(DI.key,$('#dTxt').value)}catch(e){}});
 $('#dTxt').addEventListener('keydown',e=>{if(!DI||!DI.hv)return;if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#dNext').click()}});
 function dDiff(ref,got){const a=dTok(ref),b=dTok(got);const n=a.length,m=b.length;const L=Array.from({length:n+1},()=>new Uint16Array(m+1));
@@ -822,9 +835,9 @@ $('#dChk').addEventListener('click',()=>{if(!DI)return;const got=$('#dTxt').valu
   <div class="text dtext">${h}</div>
   <p class="note">${nKo} mal escrites · ${nAcc} d'accent · ${nMis} que falten${nEx?` · ${nEx} que sobren`:''}. Els signes de puntuació no compten.</p>
   <h3 style="margin:14px 0 6px">El text original</h3><div class="text"><p>${esc(DI.text)}</p></div>
-  <div class="row"><button class="btn" id="dAgain">Torna a fer-lo</button><button class="btn alt" id="dHub">Torna al tema</button></div>`;
+  <div class="row"><button class="btn" id="dAgain">Torna a fer-lo</button>${DI.bank?`<button class="btn alt" id="dNew">Un altre text</button>`:''}<button class="btn alt" id="dHub">${DI.bank&&!HUB?'Torna':'Torna al tema'}</button></div>`;
  $('#dTxt').disabled=true;$('#dChk').hidden=true;try{localStorage.removeItem(DI.key)}catch(e){}});
-$('#dOut').addEventListener('click',e=>{if(e.target.id==='dAgain'){try{localStorage.removeItem(DI.key)}catch(x){}openDict(DI.t.id,DI.z)}else if(e.target.id==='dHub')$('#backF').click()});
+$('#dOut').addEventListener('click',e=>{if(e.target.id==='dAgain'){try{localStorage.removeItem(DI.key)}catch(x){}openDict(DI.t.id,DI.z,DI.df,DI.k)}else if(e.target.id==='dNew')openDict(DI.t.id,DI.z,DI.df,DI.k+1);else if(e.target.id==='dHub')$('#backF').click()});
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
 $('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.key,$('#wTxt').value)}catch(e){}});
@@ -850,7 +863,7 @@ $('#fsRow').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');i
 $('#qKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b&&Q)start('topic',Q.arg,b.dataset.kd)});
 $('#qTh').addEventListener('click',()=>{const it=Q&&Q.list[Q.i];if(!it)return;$('#thDT').textContent=it.tp.name;$('#thDL').innerHTML=(TH[it.tp.id]||[]).map(x=>`<li>${md(x)}</li>`).join('');try{$('#thDlg').showModal()}catch(e){$('#thDlg').setAttribute('open','')}});
 $('#thDX').addEventListener('click',()=>{try{$('#thDlg').close()}catch(e){$('#thDlg').removeAttribute('open')}});
-$('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);if(e.target.closest('[data-t],[data-dic]')){}else{const u=e.target.closest('[data-u]');if(u)return openUnit(u.dataset.u)}
+$('#topics').addEventListener('click',e=>{if(e.target.closest('[data-dbank]'))return openDict('bank:'+S.lang,'s','f',0);const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);if(e.target.closest('[data-t],[data-dic]')){}else{const u=e.target.closest('[data-u]');if(u)return openUnit(u.dataset.u)}
  const ex=e.target.closest('[data-ex]');if(ex)return start('exam',ex.dataset.ex);const rd=e.target.closest('[data-rd]');if(rd)return start('read',rd.dataset.rd);const wr=e.target.closest('[data-wr]');if(wr)return openWrite(wr.dataset.wr);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
 $('#unitRow').addEventListener('change',e=>{if(e.target.id==='kindSel'){S.kind=e.target.value;save();return renderHome()}if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
 $('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='profBtn')resetUI('prof');else if(id==='profYes'){const n=S.who;delete S.extra[n];delete S.p[n];delete PROF[n];S.who='Marc';save();renderHome()}else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
