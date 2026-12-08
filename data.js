@@ -1,0 +1,628 @@
+// Banc d'exercicis. Format (una línia per element):
+// ## llengua|nivell|habilitat|id|Nom del tema     nivells: 5, 6 (primària) · E1, E2 (ESO)
+// > Regla breu del tema
+// m|pregunta|resposta correcta|incorrecta1;incorrecta2|explicació     (tria una opció; pregunta buida = "tria la paraula ben escrita")
+// w|pregunta|resposta;alternativa|explicació                              (escriure)
+// o|instrucció|frase correcta|explicació                                   (ordenar paraules)
+// t|títol|text de lectura                                                  (les preguntes següents del tema es fan sobre el text)
+// Per a afegir exercicis, afig línies AL FINAL de cada tema (així no es perd el progrés guardat).
+window.BANC = `
+## val|5|ort|accent|L'accent: agudes, planes i esdrúixoles
+> La síl·laba tònica és la que sona més forta. Agudes (tònica l'última): porten accent si acaben en vocal, vocal + s, -en o -in (camió, cançó). Planes (tònica la penúltima): porten accent quan NO acaben així (fàcil, telèfon). Esdrúixoles: sempre porten accent (música, pàgina).
+m||camió|camio;càmio|Camió és aguda i acaba en vocal: porta accent.
+m||fàcil|facil;facíl|Fàcil és plana i acaba en -l: porta accent.
+m||examen|exàmen;examén|Examen és plana acabada en -en: no porta accent.
+m||pàgina|pagina;pagína|Pàgina és esdrúixola: sempre porta accent.
+m||dimarts|dimàrts;dímarts|Dimarts és aguda acabada en -ts: no porta accent.
+m|"Cançó" és una paraula...|aguda|plana;esdrúixola|Can-çó: la tònica és l'última síl·laba.
+m|"Telèfon" és una paraula...|plana|aguda;esdrúixola|Te-lè-fon: la tònica és la penúltima. És plana acabada en -n, per això porta accent.
+m|"Màquina" és una paraula...|esdrúixola|plana;aguda|Mà-qui-na: la tònica és l'antepenúltima.
+w|Escriu-la bé (amb accent si cal): sofa|sofà|Sofà és aguda acabada en vocal: porta accent.
+
+## val|5|ort|bvgj|B/V i G/J/TG/TJ
+> Algunes paraules porten v en valencià però b en castellà: cavall (caballo), govern (gobierno), advocat (abogado). El so de "j" davant de a, o, u s'escriu j (pujar, platja); davant de e, i, g (gent, girar). Després de vocal sovint s'escriu tj o tg: platja, rellotge, metge.
+m||cavall|caball;cabal|En valencià, cavall s'escriu amb v (en castellà, caballo amb b).
+m||vaixell|baixell;vaixel|Vaixell: v i ix.
+m||rellotge|rellotje;relloge|Davant de e, després de vocal: tg.
+m||platja|plaja;platxa|Davant de a, després de vocal: tj.
+m||metge|metje;mege|Davant de e, després de vocal: tg.
+m||pujar|pugar;putjar|Davant de a: j.
+m||gent|jent;tgent|Davant de e, a principi de paraula: g.
+m||advocat|abogat;avocat|En valencià: advocat, amb dv.
+m||govern|gobern;goverm|Govern s'escriu amb v (en castellà, gobierno amb b).
+
+## val|5|ort|sibil|S, SS, C, Ç i Z
+> Entre vocals, el so suau s'escriu s (casa, rosa) i el so fort ss (passar, pissarra). El so fort davant de e, i pot ser c (cel, ciutat); davant de a, o, u, o a final de paraula, ç (plaça, cançó, braç). La z sona suau: zero, dotze.
+m||pissarra|pisarra;pizarra|Entre vocals, so fort: ss.
+m||casa|cassa;caza|Entre vocals, so suau: una s.
+m||plaça|plasa;plaza|Davant de a, so fort: ç.
+m||braç|bras;braz|A final de paraula, so fort: ç.
+m||dotze|dosse;doce|El so suau de dotze s'escriu tz.
+m||ciutat|siutat;ziutat|Davant de i, so fort: c.
+
+## val|5|gra|article|L'article, l'apostrofació i les contraccions
+> El i la s'apostrofen davant de vocal o h: l'arbre, l'hora. La NO s'apostrofa davant de i, u àtones: la idea, la universitat. Contraccions: a + el = al, de + el = del, per + el = pel (i als, dels, pels).
+m|___ arbre és molt alt.|L'|El;La|Davant de vocal: l'arbre.
+m|És ___ hora de dinar.|l'|la;el|Davant de h + vocal també s'apostrofa: l'hora.
+m|___ idea és molt bona.|La|L';El|Davant de i àtona, la no s'apostrofa: la idea.
+m|Anem ___ cinema.|al|a el;el|a + el = al.
+m|Les bicis ___ xiquets són noves.|dels|de els;des|de + els = dels.
+m|Passegem ___ parc.|pel|per el;per al|per + el = pel.
+o|Ordena la frase|L'àvia viu a l'altra banda del riu|
+
+## val|5|gra|verb5|El verb: present, passat i futur
+> Present: jo cante, tu cantes, ell canta, nosaltres cantem, vosaltres canteu, ells canten. Passat perifràstic: vaig cantar, vas cantar, va cantar... Futur: cantaré, cantaràs, cantarà...
+m|Tu ___ molt bé. (cantar)|cantes|cantas;canta|En valencià, tu cantes (amb e).
+m|Jo ___ a l'escola cada dia. (anar)|vaig|vac;va|Jo vaig, tu vas, ell va.
+m|Nosaltres ___ a futbol. (jugar)|juguem|jugem;jugam|Davant de e posem u perquè la g sone com en "jugar": juguem.
+m|Ahir jo ___ una pizza. (menjar)|vaig menjar|vaig a menjar;menge|Passat perifràstic: vaig + infinitiu.
+m|Demà nosaltres ___ a la platja. (anar)|anirem|anarem;aniríem|Futur d'anar: anirem.
+m|Ells ___ germans. (ser)|són|son;sóm|Són (verb ser) porta accent.
+m|Ella ___ una germana. (tindre)|té|te;tens|Jo tinc, tu tens, ella té.
+w|Escriu el present de "parlar" amb nosaltres|parlem|Nosaltres parlem.
+
+## val|5|voc|lexic5|Sinònims, antònims i famílies de paraules
+> Sinònims: signifiquen el mateix (content, alegre). Antònims: signifiquen el contrari (alt, baix). Família de paraules: comparteixen l'arrel (mar, mariner, marítim).
+m|Contrari de "obrir"|tancar|eixir;tirar|
+m|Contrari de "eixir"|entrar|anar;caure|
+m|Sinònim de "faena"|treball|joc;festa|
+m|Sinònim de "xiquet"|nen|home;vell|
+m|Quina NO és de la família de "mar"?|marró|mariner;marítim|Marró és un color: no ve de mar.
+m|Quina NO és de la família de "pa"?|pare|panet;empanada|Panet i empanada venen de pa.
+m|Què vol dir "tindre son"?|voler dormir|tindre gana;estar malalt|
+
+## val|5|esc|trad5|Escriu en valencià
+> Moltes paraules s'assemblen al castellà, però d'altres canvien molt. Fixa't bé en estes!
+w|ventana|finestra|
+w|silla|cadira|
+w|perro|gos|
+w|manzana|poma|
+w|queso|formatge|
+w|mariposa|papallona|
+w|zanahoria|carlota;safanòria|
+w|rodilla|genoll|
+w|tijeras|tisores|
+w|almohada|coixí|
+
+## val|5|lec|lec5|Lectura: L'excursió a la muntanya
+t|L'excursió a la muntanya|Divendres passat, la classe de 5é va anar d'excursió a la muntanya. Eixírem de l'escola a les nou del matí amb l'autobús. Quan arribàrem, la mestra ens va explicar que havíem de caminar per una senda estreta i no eixir del camí. A mitjan matí vam esmorzar al costat d'una font d'aigua fresca. Després, Pau va veure un esquirol que pujava per un pi i tots el miràrem en silenci perquè no s'espantara. A la vesprada tornàrem cansats, però molt contents.
+m|Quin dia van anar d'excursió?|divendres|dissabte;dilluns|
+m|On van esmorzar?|al costat d'una font|dins de l'autobús;dalt d'un pi|
+m|Per què van mirar l'esquirol en silenci?|perquè no s'espantara|perquè dormia;perquè la mestra estava enfadada|
+m|Què vol dir "estreta" en el text?|que no és ampla|que és molt llarga;que fa pujada|
+m|Com tornaren?|cansats però contents|tristos i avorrits;mullats per la pluja|
+
+## val|6|gra|febles6|Els pronoms febles
+> Els pronoms febles substitueixen paraules per no repetir-les. El llibre → el (el llegisc); la poma → la (la menge); els llibres → els; les pomes → les. Un lloc → hi (vaig al parc → hi vaig). Una quantitat → en (tinc dos germans → en tinc dos).
+m|Tens el llibre? Sí, ___ tinc.|el|la;en|Llibre és masculí singular: el.
+m|Vas a la piscina? Sí, ___ vaig.|hi|en;la|Hi substitueix un lloc.
+m|Quantes germanes tens? ___ tinc dues.|En|Les;Hi|En substitueix una quantitat.
+m|Compres les taronges? Sí, ___ compre.|les|els;la|Taronges és femení plural: les.
+m|Mires la pel·lícula? Sí, ___ mire.|la|el;en|Pel·lícula és femení singular: la.
+o|Ordena la frase|Demà en comprarem tres|
+
+## val|6|gra|subjecte6|Subjecte i predicat
+> El subjecte és qui fa l'acció o de qui es diu alguna cosa, i concorda en nombre amb el verb. El predicat és el que es diu del subjecte i té el verb com a nucli.
+m|Subjecte de "Els xiquets juguen al pati"|Els xiquets|juguen;al pati|
+m|Nucli del predicat de "La meua cosina canta molt bé"|canta|cosina;molt bé|El nucli del predicat és el verb.
+m|Subjecte de "Ahir va arribar el meu oncle"|el meu oncle|Ahir;va arribar|El subjecte pot anar darrere del verb.
+m|Quina oració té el subjecte en plural?|Les gavines volen sobre el mar.|La gavina vola sobre el mar.;El mar és blau.|
+m|Els meus amics ___ al cine.|van|va;vaig|Subjecte plural, verb plural.
+
+## val|6|ort|dieresi6|Diftongs, hiats i dièresi
+> La dièresi (¨) indica que dues vocals es pronuncien en síl·labes separades (ve-ï-na, ra-ïm) o que la u sona en gue, gui, que, qui (pingüí, aigües).
+m||veïna|veina;vèina|Ve-ï-na: la i fa síl·laba a part.
+m||raïm|raim;raìm|Ra-ïm: dues síl·labes separades.
+m||pingüí|pingui;pingüi|La u sona: porta dièresi. A més, és aguda acabada en vocal.
+m||aigües|aigues;aígues|La u sona: porta dièresi.
+m|Quantes síl·labes té "cuina"?|2|3;1|Cui-na: ui és un diftong.
+m|Quantes síl·labes té "veïna"?|3|2;4|Ve-ï-na.
+
+## val|6|voc|frases6|Frases fetes i paraules polisèmiques
+> Les frases fetes no es poden entendre paraula per paraula: "ploure a bots i barrals" vol dir ploure molt. Una paraula polisèmica té diversos significats: fulla (d'arbre, de paper, de ganivet).
+m|"Ploure a bots i barrals" vol dir...|ploure molt|ploure poc;fer sol|
+m|"Estar en la lluna" vol dir...|estar distret|ser astronauta;estar trist|
+m|"Costar un ull de la cara" vol dir...|ser molt car|fer mal;ser molt barat|
+m|"Tindre la mosca darrere l'orella" vol dir...|sospitar alguna cosa|tindre un insecte;estar cansat|
+m|"Fer el ronser" vol dir...|no voler treballar|córrer molt;riure's de tot|
+m|En quina frase "fulla" és part d'un arbre?|Ha caigut una fulla del taronger.|Escriu en una fulla de paper.;La fulla del ganivet talla molt.|
+
+## val|6|lec|lec6|Lectura: El far
+t|El far|Al final del port hi ha un far blanc i roig. Fa molts anys, quan no hi havia GPS, la llum del far era l'única ajuda dels pescadors en les nits de tempesta. Cada vesprada, el faroner pujava els cent vint escalons per a encendre la llum. Hui el far funciona sol, però el poble l'ha convertit en un museu on els xiquets aprenen com es navegava abans.
+m|Per a què servia el far?|per a guiar els pescadors de nit|per a pescar;per a guardar barques|
+m|Per què ja no cal el faroner?|perquè el far funciona sol|perquè el far s'ha trencat;perquè ja no hi ha barques|
+m|Què és ara el far?|un museu|una escola;una casa|
+m|Què vol dir "tempesta"?|temps amb vent i pluja forts|dia de sol;festa del poble|
+
+## val|E1|gra|categories|Categories gramaticals
+> Nom (casa), adjectiu (blau), determinant (el, este, dos), pronom (ella, ho), verb (córrer), adverbi (ràpidament, ací), preposició (a, de, amb), conjunció (i, però, perquè).
+m|Quina categoria és "ràpidament"?|adverbi|adjectiu;verb|
+m|Quina categoria és "amb"?|preposició|conjunció;adverbi|
+m|Quina categoria és "però"?|conjunció|preposició;adverbi|
+m|En "Este llibre és meu", "este" és...|determinant|pronom;adjectiu|Acompanya el nom llibre.
+m|En "Ella ho sap", "ella" és...|pronom|determinant;nom|
+m|En "la casa blanca", "blanca" és...|adjectiu|nom;adverbi|
+
+## val|E1|ort|diacritic|L'accent diacrític
+> Distingeix paraules que s'escriuen igual: és (verb ser) / es (pronom); més (quantitat) / mes (de l'any); sí (afirmació) / si (condició); té (verb tindre) / te (pronom); són (verb ser) / son (ganes de dormir).
+m|La meua germana ___ dos gats.|té|te;tè|Té, del verb tindre.
+m|___ vens, avisa'm.|Si|Sí;Sì|Si condicional: sense accent.
+m|Vull un poc ___ de sopa.|més|mes;mès|Més de quantitat.
+m|El ___ de maig fa calor.|mes|més;mès|Mes de l'any: sense accent.
+m|Tinc molta ___ .|son|són;sòn|Son (ganes de dormir): sense accent.
+m|Ells ___ de Gandia.|són|son;sòn|Són, del verb ser.
+m|Ell ___ renta les mans.|es|és;ès|Es pronom: sense accent.
+
+## val|E1|voc|formacio|Formació de paraules
+> El lexema és l'arrel (fruit-). Els prefixos van davant (des-fer, re-llegir) i els sufixos darrere (flor-ista, pan-et). Derivades: lexema + prefix o sufix. Compostes: dues paraules juntes (para-sol, grata-cel).
+m|Quin és el lexema de "fruiteria"?|fruit|-eria;fruite|
+m|Quina paraula és composta?|gratacel|celeste;floreta|Grata + cel.
+m|Quin prefix vol dir "tornar a fer"?|re-|des-;in-|Re-llegir, re-fer.
+m|"Desordenat" té el prefix...|des-|de-;-at|
+m|Quin sufix forma un ofici: "flor___"?|-ista|-et;-ós|Florista.
+m|Quina paraula és derivada de "pa"?|panet|pare;pas|Panet = pa + -et.
+
+## val|E1|gra|verbE1|El verb: temps i modes
+> Temps simples (cante, cantava, cantaré) i compostos (he cantat, havia cantat). Modes: indicatiu (fets reals), subjuntiu (desitjos, dubtes: que cante) i imperatiu (ordres: canta!).
+m|"Havíem menjat" és un temps...|compost|simple;imperatiu|
+m|Quin mode és "Tanca la porta!"?|imperatiu|indicatiu;subjuntiu|
+m|"Vull que vinguen": "vinguen" està en...|subjuntiu|indicatiu;imperatiu|
+m|Imperfet de "cantar", nosaltres|cantàvem|cantavem;cantàbem|
+m|Perfet de "escriure", jo|he escrit|he escrivit;vaig escriure|"Vaig escriure" és passat perifràstic, no perfet.
+w|Escriu el futur de "vindre" amb jo|vindré|Jo vindré.
+
+## val|E1|lec|literari|Gèneres i recursos literaris
+> Gèneres: narratiu (conta una història), líric (expressa sentiments, sovint en vers) i teatral (diàlegs per a representar). Recursos: comparació (amb "com"), metàfora (identifica sense "com"), personificació (qualitats humanes a coses) i hipèrbole (exageració).
+m|"Els teus ulls són dos estels" és...|metàfora|comparació;hipèrbole|
+m|"Era alt com un pi" és...|comparació|metàfora;personificació|
+m|"La lluna somreia des del cel" és...|personificació|hipèrbole;comparació|
+m|"T'ho he dit un milió de vegades" és...|hipèrbole|metàfora;personificació|
+m|Una obra feta de diàlegs per a representar és del gènere...|teatral|líric;narratiu|
+m|Un poema que expressa sentiments és del gènere...|líric|teatral;narratiu|
+
+## val|E1|lec|lecE1|Lectura: La memòria dels arbres
+t|La memòria dels arbres|Si mirem el tronc tallat d'un arbre, hi veurem uns cercles. Cada cercle correspon a un any de vida: per això, comptant-los, podem saber l'edat de l'arbre. Però els cercles diuen molt més. Quan un any ha plogut molt, el cercle és ample; quan hi ha hagut sequera, és estret. Així, els científics poden conéixer el clima de fa centenars d'anys sense cap termòmetre. Els arbres, en silenci, han anat escrivint la història del temps.
+m|Què indica cada cercle del tronc?|un any de vida|una branca;una pluja|
+m|Com és el cercle d'un any de sequera?|estret|ample;de color fosc|
+m|Per què diu el text que els arbres "escriuen la història del temps"?|perquè guarden informació del clima passat|perquè tenen lletres al tronc;perquè viuen pocs anys|
+m|Quin recurs hi ha en "Els arbres, en silenci, han anat escrivint"?|personificació|comparació;hipèrbole|
+m|Quina és la idea principal?|Els cercles dels arbres revelen l'edat i el clima passat.|Els arbres viuen molts anys.;Els científics usen termòmetres.|
+
+## val|E2|gra|complements|Complements del verb
+> CD: rep directament l'acció (Menge una poma). CI: qui rep el benefici o el dany, amb "a" (Done un regal a la mare). Atribut: amb ser, estar, semblar (La casa és gran). CC: lloc, temps, manera... (Vaig al parc demà).
+m|En "Escric una carta a l'àvia", "una carta" és...|CD|CI;CC|
+m|En "Escric una carta a l'àvia", "a l'àvia" és...|CI|CD;atribut|
+m|En "La sopa està calenta", "calenta" és...|atribut|CD;CC|
+m|En "Dinarem a casa", "a casa" és...|CC de lloc|CD;CI|
+m|En "Ho va fer amb molta cura", "amb molta cura" és...|CC de manera|CC de temps;CD|
+
+## val|E2|gra|febles2|Pronoms febles: CD, CI, ho, en i hi
+> CD masculí: el, els; femení: la, les; neutre (una oració, açò): ho. CI: li (singular), els (plural). En: CD indeterminat o complement amb "de". Hi: lloc i altres complements.
+m|Escriuré a la meua cosina → ___ escriuré.|Li|La;L'|CI singular: li.
+m|Sabies que plouria? No, no ___ sabia.|ho|el;la|Ho substitueix una oració.
+m|Pense en les vacances → ___ pense.|Hi|En;Les|Pensar en: hi.
+m|Vols pa? Sí, ___ vull.|en|el;hi|Pa, sense determinant: en.
+m|Telefonaré als meus pares → ___ telefonaré.|Els|Li;Les|CI plural: els.
+m|Compraré les entrades → ___ compraré.|Les|Els;En|CD femení plural: les.
+
+## val|E2|gra|oracio2|Oració simple i composta
+> Simple: un sol verb conjugat. Composta: dos o més verbs conjugats. Les coordinades s'unixen amb i, o, però, sinó... Copulatives (i, ni), disjuntives (o), adversatives (però, sinó).
+m|Quina és una oració composta?|Vaig cridar però ningú no em va sentir.|Els xiquets juguen al pati.;Demà farà sol.|
+m|"Estudia o juga": quin tipus de coordinació?|disjuntiva|copulativa;adversativa|
+m|"Plou, però eixirem": quin tipus?|adversativa|copulativa;disjuntiva|
+m|"Ni menja ni dorm": quin tipus?|copulativa|disjuntiva;adversativa|
+m|Quants verbs conjugats té "Arribe, sope i me'n vaig a dormir"?|3|1;2|Arribe, sope i vaig (dormir és infinitiu).
+
+## val|E2|lec|metrica2|Mètrica i rima
+> Les síl·labes mètriques es compten fins a l'última síl·laba tònica del vers, i dues vocals en contacte entre paraules s'unixen (sinalefa). Rima consonant: coincidixen vocals i consonants des de l'última vocal tònica (camí, matí). Rima assonant: només les vocals (casa, mala).
+m|"Camí" i "matí" fan rima...|consonant|assonant;no rimen|
+m|"Casa" i "mala" fan rima...|assonant|consonant;no rimen|Només coincidixen les vocals: a-a.
+m|Un poema de 14 versos és un...|sonet|romanç;haiku|
+m|Què és un vers?|cada línia d'un poema|cada paràgraf;el títol|
+m|Quantes síl·labes mètriques té "La nit és fosca i freda"?|6|7;8|La-nit-és-fos-ca i-fre: comptem fins a la tònica "fre" i unim "ca i".
+
+## val|E2|lec|lecE2|Lectura: Més bicis, menys cotxes
+t|Més bicis, menys cotxes|Moltes ciutats estan llevant carrils als cotxes per a fer carrils bici. Hi ha qui pensa que això complica la circulació, però les dades són clares: on hi ha més bicicletes, l'aire és més net i hi ha menys soroll. A més, anar en bici és un exercici diari que millora la salut. Per tant, apostar per la bicicleta no és una moda: és una inversió en el futur de tots.
+m|Quin tipus de text és?|argumentatiu|narratiu;instructiu|
+m|Quina és la tesi (l'opinió principal)?|Cal apostar per la bicicleta a les ciutats.|Els cotxes contaminen poc.;Les bicis són una moda.|
+m|Quin connector introdueix la conclusió?|Per tant|A més;però|
+m|Quin argument contrari esmenta?|que complica la circulació|que les bicis són cares;que fa massa calor|
+
+## cas|5|ort|acento|Acentuación: agudas, llanas y esdrújulas
+> Agudas (tónica la última): llevan tilde si acaban en vocal, n o s (canción, sofá). Llanas (tónica la penúltima): llevan tilde si NO acaban en vocal, n o s (árbol, lápiz). Esdrújulas: siempre (música, pájaro).
+m||canción|cancion;cánción|Aguda acabada en n: lleva tilde.
+m||árbol|arbol;arból|Llana acabada en l: lleva tilde.
+m||examen|exámen;examén|Llana acabada en n: no lleva tilde.
+m||pájaro|pajaro;pajáro|Esdrújula: siempre lleva tilde.
+m||reloj|relój;réloj|Aguda acabada en j: no lleva tilde.
+m|"Lápiz" es una palabra...|llana|aguda;esdrújula|Lá-piz: la tónica es la penúltima.
+w|Escribe con tilde si hace falta: cafe|café|Aguda acabada en vocal: lleva tilde.
+
+## cas|5|ort|bvh|B/V, G/J y H
+> Con b: verbos en -bir (escribir; excepto hervir, servir y vivir) y el imperfecto en -aba (cantaba). Con v: después de n (enviar) y adjetivos en -avo, -ivo (bravo, activo). Con h: palabras que empiezan por hie-, hue- (hielo, huevo).
+m||escribir|escrivir;escrebir|Verbos en -bir con b.
+m|Antes yo ___ en el parque. (jugar)|jugaba|jugava;hujaba|Imperfecto en -aba: con b.
+m||enviar|embiar;enbiar|Después de n: v.
+m||huevo|uevo;güevo|Las palabras que empiezan por hue- llevan h.
+m||activo|actibo;áctivo|Adjetivos en -ivo: con v.
+m||jirafa|girafa;jiraffa|
+m||caballo|cavallo;caballio|En castellano con b (en valenciano, cavall con v).
+
+## cas|5|gra|sustantivo|Sustantivo, adjetivo y determinante
+> Sustantivo: nombra (perro). Adjetivo: dice cómo es (grande). Determinante: acompaña al sustantivo (el, este, mi, dos). Concuerdan en género y número.
+m|Plural de "pez"|peces|pezes;pezs|La z cambia a c delante de e.
+m|Femenino de "actor"|actriz|actora;actrís|
+m|En "mi perro marrón", "marrón" es...|adjetivo|sustantivo;determinante|
+m|En "estos libros", "estos" es...|determinante|adjetivo;sustantivo|
+m|Superlativo de "grande"|grandísimo|más grande que;grandote|
+m|Las casas ___|blancas|blanca;blancos|Concuerda en femenino plural.
+
+## cas|5|gra|verbo5|El verbo: tiempos y conjugaciones
+> Tres conjugaciones: -ar (cantar), -er (comer), -ir (vivir). Tiempos: presente (canto), pasado (canté, cantaba) y futuro (cantaré).
+m|Tú ___ muy bien. (cantar)|cantas|cantes;canta|En castellano: tú cantas (con a).
+m|Yo ___ tres hermanos. (tener)|tengo|teno;tiengo|
+m|Ayer nosotros ___ un pastel. (hacer)|hicimos|hacimos;hizimos|
+m|Mañana ___ . (llover)|lloverá|llovió;llueve|Mañana: futuro.
+m|"Vivir" es de la conjugación...|tercera|primera;segunda|Verbos en -ir: tercera.
+m|"Comeremos" está en...|futuro|presente;pasado|
+
+## cas|5|voc|vocab5|Sinónimos, antónimos y familias
+> Sinónimos: significan lo mismo (empezar, comenzar). Antónimos: lo contrario (subir, bajar). Familia de palabras: comparten la raíz (pan, panadero, panadería).
+m|Contrario de "subir"|bajar|saltar;correr|
+m|Sinónimo de "empezar"|comenzar|terminar;parar|
+m|Sinónimo de "veloz"|rápido|lento;alto|
+m|¿Qué significa "madrugar"?|levantarse temprano|acostarse tarde;comer mucho|
+m|¿Cuál NO es de la familia de "pan"?|pantalón|panadero;panadería|
+m|Contrario de "generoso"|tacaño|amable;simpático|
+
+## cas|5|esc|trad5|Escribe en castellano
+> Cuidado con las palabras que cambian mucho del valenciano al castellano.
+w|finestra|ventana|
+w|gos|perro|
+w|ocell|pájaro|
+w|dijous|jueves|
+w|formatge|queso|
+w|papallona|mariposa|
+w|genoll|rodilla|
+w|tisores|tijeras|
+w|coixí|almohada|
+w|granera|escoba|
+
+## cas|5|lec|lec5|Lectura: La biblioteca de los martes
+t|La biblioteca de los martes|Cada martes, Lucía acompaña a su abuelo a la biblioteca del barrio. Él lee el periódico mientras ella busca libros de aventuras. El último martes encontró un libro viejo con un mapa dibujado a mano en la última página. Junto al mapa había una nota: "Para quien sepa mirar". Lucía no sabe quién la escribió, pero ya ha decidido que el próximo martes seguirá la pista.
+m|¿Con quién va Lucía a la biblioteca?|con su abuelo|con su madre;sola|
+m|¿Qué encontró en el libro?|un mapa y una nota|una foto;dinero|
+m|¿Qué hará Lucía el próximo martes?|seguir la pista|devolver el libro;quedarse en casa|
+m|¿Qué tipo de texto es?|narrativo|instructivo;poético|
+
+## cas|6|ort|diptongo|Diptongo, hiato y tilde
+> Diptongo: dos vocales en la misma sílaba (cie-lo). Hiato: en sílabas distintas (po-e-ta). Si la vocal cerrada (i, u) es tónica y va junto a una abierta, hay hiato y lleva tilde: país, río, baúl.
+m||país|pais;paìs|Pa-ís: hiato con i tónica.
+m||río|rio;ríó|Rí-o: hiato con i tónica.
+m||baúl|baul;baùl|Ba-úl: hiato con u tónica.
+m|¿Cuántas sílabas tiene "ciudad"?|2|3;1|Ciu-dad.
+m|"Poeta" tiene...|hiato|diptongo;triptongo|Po-e-ta.
+m|"Cuento" tiene...|diptongo|hiato;triptongo|Cuen-to.
+
+## cas|6|ort|diacritica|Tilde diacrítica
+> él (pronombre) / el (artículo); tú / tu; mí / mi; sí / si; té (bebida) / te; más / mas; sé / se.
+m|___ dijo que vendría.|Él|El;Èl|Pronombre: con tilde.
+m|¿Quieres un ___ con limón?|té|te;tè|Bebida: con tilde.
+m|Esto es para ___ .|mí|mi;mì|Pronombre: con tilde.
+m|___ libro es azul.|Tu|Tú;Tù|Posesivo: sin tilde.
+m|Quiero ___ chocolate.|más|mas;màs|Cantidad: con tilde.
+m|No ___ dónde está.|sé|se;sè|Verbo saber: con tilde.
+
+## cas|6|gra|sujeto|Sujeto, predicado y pronombres
+> Sujeto: quien realiza la acción; concuerda con el verbo. Predicado: lo que se dice del sujeto; su núcleo es el verbo. Pronombres personales: yo, tú, él, ella, nosotros, vosotros, ellos...
+m|Sujeto de "Los niños juegan en el parque"|Los niños|juegan;en el parque|
+m|Sujeto de "Ayer llegó mi tía"|mi tía|Ayer;llegó|El sujeto puede ir detrás del verbo.
+m|Núcleo del predicado de "Mi hermano canta muy bien"|canta|hermano;muy bien|
+m|Pronombre para "Ana y yo"|nosotras|ellas;vosotras|
+m|Mis amigos ___ al cine.|van|va;voy|Sujeto plural, verbo plural.
+
+## cas|6|gra|compuestos|Tiempos compuestos y modos
+> Compuestos: haber + participio (he comido, había comido). Modos: indicativo (hechos), subjuntivo (deseos: ojalá llueva) e imperativo (órdenes: ¡come!).
+m|"Habíamos salido" es un tiempo...|compuesto|simple;imperativo|
+m|¿Qué modo es "¡Cierra la puerta!"?|imperativo|indicativo;subjuntivo|
+m|Ojalá ___ mañana. (venir, tú)|vengas|vienes;vendrás|Ojalá pide subjuntivo.
+m|Participio de "escribir"|escrito|escribido;escribiendo|
+m|Participio de "romper"|roto|rompido;rompiendo|
+m|Si yo ___ alas, volaría. (tener)|tuviera|tendría;tengo|
+
+## cas|6|voc|homofonos|Homófonos y polisemia
+> Homófonos: suenan igual pero se escriben distinto (ola/hola, vaca/baca, tubo/tuvo). Polisemia: una palabra con varios significados (banco).
+m|Saltamos una ___ enorme en la playa.|ola|hola;olá|Ola (del mar) sin h.
+m|La ___ da leche.|vaca|baca;vacca|
+m|El agua sale por el ___ .|tubo|tuvo;tuvó|Tuvo es del verbo tener.
+m|Lo he ___ yo solo.|hecho|echo;hechó|Hecho, del verbo hacer.
+m|Mañana vamos a ___ en las elecciones.|votar|botar;vottar|Votar (dar el voto) con v.
+m|¿En qué frase "banco" es para sentarse?|Me senté en un banco del parque.|Abrió una cuenta en el banco.;Vimos un banco de peces.|
+
+## cas|6|lec|lec6|Lectura: Los volcanes de Canarias
+t|Los volcanes de Canarias|Las islas Canarias nacieron del fondo del océano gracias a erupciones volcánicas hace millones de años. Todavía hoy hay volcanes activos: en 2021, el volcán de La Palma estuvo en erupción casi tres meses y la lava llegó hasta el mar, creando nueva tierra. Los científicos vigilan los volcanes con aparatos que miden los temblores y los gases para avisar a la población a tiempo.
+m|¿Cómo se formaron las islas Canarias?|por erupciones volcánicas|por un terremoto;por el hielo|
+m|¿Cuánto duró la erupción de La Palma de 2021?|casi tres meses|una semana;dos años|
+m|¿Para qué miden los científicos temblores y gases?|para avisar a la población|para hacer volcanes;para medir la lluvia|
+m|¿Qué tipo de texto es?|expositivo|narrativo;teatral|
+
+## cas|E1|gra|categorias|Categorías gramaticales
+> Sustantivo, adjetivo, determinante, pronombre, verbo, adverbio (rápidamente, aquí), preposición (a, de, desde), conjunción (y, pero, porque) e interjección (¡ay!).
+m|"Rápidamente" es...|adverbio|adjetivo;verbo|
+m|"Pero" es...|conjunción|preposición;adverbio|
+m|"Desde" es...|preposición|conjunción;adverbio|
+m|En "Ese coche es rojo", "ese" es...|determinante|pronombre;adjetivo|Acompaña al sustantivo coche.
+m|En "Quiero ese", "ese" es...|pronombre|determinante;adverbio|Va solo y sustituye al sustantivo.
+m|"¡Ay!" es...|interjección|adverbio;conjunción|
+
+## cas|E1|ort|interrog|Tilde en interrogativos y exclamativos
+> Qué, quién, cuál, cómo, cuándo, dónde y cuánto llevan tilde en preguntas y exclamaciones, también indirectas (No sé dónde está). No la llevan como relativos o conjunciones (La casa donde vivo).
+m|¿___ hora es?|Qué|Que;Qüé|
+m|No sé ___ vendrá.|cuándo|cuando;cúando|Pregunta indirecta: con tilde.
+m|La casa ___ vivo es grande.|donde|dónde;dondé|Relativo: sin tilde.
+m|¡___ bonito!|Qué|Que;Quê|Exclamación: con tilde.
+m|Dime ___ te llamas.|cómo|como;cómó|Pregunta indirecta: con tilde.
+m|Lo haré ___ pueda.|cuando|cuándo;cuandó|No es pregunta: sin tilde.
+
+## cas|E1|voc|formacion|Formación de palabras
+> Lexema (raíz) + morfemas. Prefijos delante (des-hacer, re-leer, in-capaz) y sufijos detrás (jardin-ero, pan-adería). Compuestas: dos palabras (saca-puntas).
+m|Lexema de "panadería"|pan|-ería;panad|
+m|¿Cuál es compuesta?|sacapuntas|lapicero;cuaderno|Saca + puntas.
+m|Prefijo de "deshacer"|des-|de-;-er|
+m|"Releer" significa...|volver a leer|no leer;leer mucho|
+m|Sufijo de profesión: "jardin___"|-ero|-ito;-oso|Jardinero.
+m|El prefijo de "incapaz" significa...|negación|repetición;tamaño grande|
+
+## cas|E1|gra|verboE1|El verbo: persona, tiempo, modo y perífrasis
+> Cada forma verbal indica persona, número, tiempo y modo. Perífrasis: dos verbos que funcionan como uno (voy a estudiar, tengo que salir).
+m|"Cantábamos": persona y número|1.ª del plural|3.ª del plural;1.ª del singular|
+m|"Hayan comido" está en modo...|subjuntivo|indicativo;imperativo|
+m|"Voy a estudiar" es una...|perífrasis verbal|forma compuesta;oración compuesta|
+m|"Tengo que estudiar" expresa...|obligación|duda;pasado|
+m|Pretérito perfecto simple de "andar", yo|anduve|andé;andaba|
+m|Futuro de "poner", ellos|pondrán|ponerán;pondrían|
+
+## cas|E1|lec|figuras|Géneros y figuras literarias
+> Géneros: narrativo, lírico y dramático. Figuras: metáfora (tus dientes son perlas), comparación o símil (fuerte como un roble), personificación (el viento susurraba) e hipérbole (me muero de hambre).
+m|"Tus dientes son perlas" es...|metáfora|comparación;hipérbole|
+m|"Es fuerte como un roble" es...|comparación|metáfora;personificación|
+m|"El viento susurraba" es...|personificación|hipérbole;comparación|
+m|"Me muero de hambre" es...|hipérbole|metáfora;personificación|
+m|La fábula y el cuento pertenecen al género...|narrativo|lírico;dramático|
+m|Una obra en diálogos para representarse es del género...|dramático|lírico;narrativo|
+
+## cas|E1|lec|lecE1|Lectura: El plástico que no se ve
+t|El plástico que no se ve|Cuando una botella de plástico llega al mar, no desaparece: el sol y las olas la rompen poco a poco en trozos diminutos llamados microplásticos. Estos fragmentos son tan pequeños que los peces los confunden con comida. Así, el plástico entra en la cadena alimentaria y puede acabar en nuestro plato. Reducir el uso de plásticos de un solo uso es una de las formas más sencillas de frenar este problema.
+m|¿Qué son los microplásticos?|trozos diminutos de plástico|peces pequeños;algas|
+m|¿Por qué los comen los peces?|los confunden con comida|les gustan los colores;están en el fondo|
+m|¿Qué propone el texto?|reducir los plásticos de un solo uso|no comer pescado;limpiar las playas con máquinas|
+m|¿Qué significa "diminutos"?|muy pequeños|muy brillantes;muy duros|
+
+## cas|E2|gra|complementos|Complementos del verbo
+> CD: recibe la acción (Compré flores); se sustituye por lo, la, los, las. CI: recibe el beneficio (a mi madre); se sustituye por le, les. Atributo: con ser, estar, parecer. CC: lugar, tiempo, modo...
+m|En "Compré flores a mi madre", "flores" es...|CD|CI;CC|
+m|En "Compré flores a mi madre", "a mi madre" es...|CI|CD;atributo|
+m|En "Pedro está cansado", "cansado" es...|atributo|CD;CC|
+m|En "Llegó por la mañana", "por la mañana" es...|CC de tiempo|CC de lugar;CD|
+m|Sustituye el CD "la carta": ___ escribí.|La|Le;Lo|CD femenino: la.
+m|Sustituye el CI "a Juan": ___ di un regalo.|Le|Lo;La|CI: le.
+
+## cas|E2|gra|oraciones|Oración simple y compuesta
+> Simple: un verbo conjugado. Compuesta: dos o más. Coordinadas: copulativas (y, ni), disyuntivas (o) y adversativas (pero, sino).
+m|¿Cuál es compuesta?|Llegué tarde y perdí el tren.|Mi abuelo vive en Alcoi.;Mañana hará frío.|
+m|"Estudia o suspenderás" es coordinada...|disyuntiva|copulativa;adversativa|
+m|"Quería ir, pero llovía" es coordinada...|adversativa|copulativa;disyuntiva|
+m|"Ni come ni deja comer" es coordinada...|copulativa|disyuntiva;adversativa|
+m|"¡Qué frío hace!" es una oración...|exclamativa|interrogativa;enunciativa|
+
+## cas|E2|lec|metrica|Métrica y rima
+> Arte menor: hasta 8 sílabas; arte mayor: 9 o más. Si el verso acaba en aguda se suma una sílaba; en esdrújula se resta una. Rima consonante: coinciden vocales y consonantes desde la última vocal tónica (canción, corazón); asonante: solo las vocales (casa, llama).
+m|Los versos de 9 o más sílabas son...|de arte mayor|de arte menor;libres|
+m|"Canción" y "corazón" riman en...|consonante|asonante;no riman|
+m|"Casa" y "llama" riman en...|asonante|consonante;no riman|Solo coinciden las vocales: a-a.
+m|Si el verso acaba en palabra aguda...|se suma una sílaba|se resta una sílaba;no cambia|
+m|Si acaba en esdrújula...|se resta una sílaba|se suma una sílaba;no cambia|
+m|Un soneto tiene...|14 versos|8 versos;10 versos|
+
+## cas|E2|lec|lecE2|Lectura: ¿Deberes sí o no?
+t|¿Deberes sí o no?|Cada año se repite el debate: ¿deben los alumnos hacer deberes en casa? Quienes los defienden dicen que ayudan a crear hábitos de estudio y a repasar lo aprendido. Sus críticos responden que quitan tiempo para jugar, leer o descansar, y que no todos los alumnos tienen a alguien que los ayude en casa. Quizá la solución no esté en eliminarlos, sino en que sean pocos, breves y útiles.
+m|¿Qué tipo de texto es?|argumentativo|narrativo;descriptivo|
+m|¿Qué argumento usan quienes los defienden?|crean hábitos de estudio|quitan tiempo para jugar;son divertidos|
+m|¿Qué propone el autor al final?|deberes pocos, breves y útiles|eliminar los deberes;más deberes|
+m|En el texto, "sus críticos" son...|las personas que están en contra|los profesores;los padres|
+
+## eng|5|gra|presents|Present simple vs present continuous
+> Present simple per a hàbits: I play football on Mondays (amb he, she, it afegim -s: he plays). Present continuous per al que passa ara: am, is, are + -ing (I'm playing now).
+m|He ___ football every day.|plays|play;playing|Present simple amb he: afegim -s.
+m|Look! The baby ___ .|is sleeping|sleeps;sleep|"Look!" vol dir ara: present continuous.
+m|I ___ like spiders.|don't|doesn't;not|Amb I: don't.
+m|___ she live in Valencia?|Does|Do;Is|Pregunta amb she: does.
+m|They ___ TV right now.|are watching|watch;is watching|"Right now": present continuous.
+o|Order the sentence|My brother doesn't eat fish|
+o|Order the sentence|We are playing in the park|
+
+## eng|5|gra|thereis|There is / there are, some / any
+> There is + singular, there are + plural. Some en frases afirmatives; any en negatives i preguntes.
+m|There ___ two dogs in the garden.|are|is;be|Plural: there are.
+m|There ___ a book on the table.|is|are;am|Singular: there is.
+m|Are there ___ apples?|any|some;a|Pregunta: any.
+m|There are ___ biscuits in the box.|some|any;a|Afirmativa: some.
+m|There isn't ___ milk.|any|some;a|Negativa: any.
+
+## eng|5|gra|canhave|Can and have got
+> Can (saber, poder) no canvia mai: I can, she can. Have got: I have got, she has got (I've got, she's got).
+m|She ___ swim very well.|can|cans;can to|Can no porta -s ni to.
+m|___ you ride a bike?|Can|Do can;Are|
+m|I ___ got two brothers.|have|has;am|
+m|My cat ___ got green eyes.|has|have;is|Amb it: has got.
+m|Have you got a pet? No, I ___ .|haven't|don't;hasn't|
+
+## eng|5|voc|vocab5|Vocabulary: daily life
+> Paraules del dia a dia: menjars, casa, roba, temps i rutines.
+m|"esmorzar" en anglès|breakfast|lunch;dinner|
+m|"dormitori" en anglès|bedroom|bathroom;kitchen|
+m|"samarreta" en anglès|T-shirt|trousers;shoes|
+m|"núvol" en anglès|cloud|rain;sun|
+m|"rentar-se les dents" en anglès|brush your teeth|wash your face;comb your hair|
+m|"dimecres" en anglès|Wednesday|Thursday;Tuesday|
+m|"cama" en anglès|leg|arm;foot|
+
+## eng|5|ort|spell5|Spelling
+> Moltes paraules en anglès no s'escriuen com sonen. Escolta-les i fixa't en les lletres que no sonen.
+m||friend|freind;frend|
+m||because|becouse;becuase|
+m||school|scool;shool|
+m||beautiful|beatiful;beutiful|
+m||yellow|yelow;yellou|
+m||teacher|ticher;teatcher|
+
+## eng|5|esc|write5|Write in English
+> Escriu la paraula en anglès. Recorda: els dies de la setmana van en majúscula.
+w|gat|cat|
+w|cavall|horse|
+w|llet|milk|
+w|ou|egg|
+w|dotze|twelve|
+w|divendres|Friday|
+w|finestra|window|
+w|maduixa|strawberry|
+w|granota|frog|
+
+## eng|5|lec|lec5|Reading: My day
+t|My day|Hi! I'm Tom and I'm eleven. I get up at half past seven every day. I have breakfast with my sister: we usually have cereal and orange juice. I go to school by bike. My favourite subject is science because we do experiments. After school, I play basketball on Tuesdays and Thursdays. Today is Saturday, so I'm not at school: I'm helping my dad in the garden!
+m|How old is Tom?|eleven|seven;twelve|
+m|How does he go to school?|by bike|by bus;on foot|
+m|Why does he like science?|because they do experiments|because it's easy;because his sister likes it|
+m|What is Tom doing today?|helping his dad in the garden|playing basketball;going to school|
+
+## eng|6|gra|pastsimple|Past simple
+> Verbs regulars: -ed (played). Irregulars: go → went, have → had, see → saw, eat → ate, buy → bought. Negatives i preguntes amb did / didn't + infinitiu.
+m|Yesterday I ___ to the park.|went|go;goed|Go és irregular: went.
+m|We ___ pizza last night.|ate|eated;eat|Eat és irregular: ate.
+m|She ___ her homework yesterday.|did|done;does|
+m|___ you see the film?|Did|Do;Were|
+m|I didn't ___ the bus.|catch|caught;catched|Després de didn't: infinitiu.
+m|They ___ football on Saturday.|played|plaied;play|
+m|Past of "be" with "they"|were|was;been|
+w|Past of "buy"|bought|Buy → bought.
+w|Past of "see"|saw|See → saw.
+
+## eng|6|gra|goingto|Going to (plans)
+> Per a plans i coses que veiem que passaran: am, is, are + going to + verb (I'm going to visit my grandma).
+m|I ___ visit my grandma tomorrow.|am going to|going to;go to|
+m|Look at those clouds! It ___ rain.|is going to|are going to;going|
+m|What ___ you going to do?|are|is;do|
+m|She ___ going to study. (negativa)|isn't|aren't;don't|
+
+## eng|6|gra|comparatives|Comparatives and superlatives
+> Adjectius curts: -er / the -est (tall, taller, the tallest). Llargs: more / the most (more beautiful). Irregulars: good, better, the best; bad, worse, the worst.
+m|My sister is ___ than me.|taller|more tall;tallest|
+m|This is the ___ film ever!|best|goodest;better|Good, better, the best.
+m|An elephant is ___ than a mouse.|bigger|biger;more big|Big doblega la g: bigger.
+m|Maths is ___ than art.|more difficult|difficulter;most difficult|Adjectiu llarg: more.
+m|It's the ___ day of the year.|hottest|hotest;most hot|
+
+## eng|6|gra|muchmany|Much, many, a lot of
+> Many amb coses que es compten (apples). Much amb coses que no es compten (water, time). A lot of amb totes dues.
+m|How ___ apples are there?|many|much;lot|Apples es compten: many.
+m|How ___ water do you drink?|much|many;lots|Water no es compta: much.
+m|There isn't ___ time.|much|many;a|
+m|I have ___ friends.|a lot of|much;a lot|
+
+## eng|6|lec|lec6|Reading: A letter from camp
+t|A letter from camp|Dear Mum and Dad, Camp is amazing! On Monday we went canoeing on the lake and I fell into the water, but it wasn't cold. Yesterday we walked to the top of a mountain and saw two eagles. The food is OK, but I miss your paella. Tomorrow we are going to make a fire and sing songs. See you on Sunday! Love, Leo.
+m|What happened on Monday?|He fell into the lake.|He saw two eagles.;He made a fire.|
+m|What did they see from the mountain?|two eagles|two bears;a lake|
+m|What is he going to do tomorrow?|make a fire and sing|go canoeing;go home|
+m|What does he miss?|his parents' paella|his bed;his friends|
+
+## eng|E1|gra|presentsE1|Present simple, continuous and adverbs of frequency
+> Els adverbis de freqüència (always, usually, sometimes, never) van davant del verb principal però darrere de "be": I always walk / She is never late. Verbs com love, know, want no solen anar en continuous.
+m|Choose the correct sentence|She always walks to school.|She walks always to school.;Always she walk to school.|
+m|Choose the correct sentence|He is never late.|He never is late.;Never he is late.|
+m|What ___ you doing at the moment?|are|do;is|
+m|I ___ this song.|love|am loving;loving|Love no va en continuous.
+m|Water ___ at 100 °C.|boils|is boiling;boil|Fets generals: present simple.
+o|Order the question|How often do you go swimming|
+
+## eng|E1|gra|pastE1|Past simple and there was / were
+> There was + singular, there were + plural. Negatives: didn't + infinitiu (I didn't study).
+m|There ___ a lot of people at the concert.|were|was;are|
+m|There ___ a cat in the garden yesterday.|was|were;is|
+m|Where ___ you go on holiday?|did|were;do|
+m|We ___ at home last night.|were|was;did|
+m|He ___ for the test. (not / study)|didn't study|didn't studied;not studied|
+w|Past of "think"|thought|Think → thought.
+w|Past of "write"|wrote|Write → wrote.
+
+## eng|E1|gra|pronouns|Object pronouns and possessives
+> Object: me, you, him, her, it, us, them. Possessius davant del nom: my, your, his, her, its, our, their. Sense nom: mine, yours, his, hers, ours, theirs.
+m|This is Anna's bag. It's ___ .|hers|her;she|
+m|Can you help ___ ? (a nosaltres)|us|we;our|
+m|I like ___ new haircut. (de tu)|your|yours;you|
+m|That book is ___ . (meu)|mine|my;me|
+m|The dog wagged ___ tail.|its|it's;his|It's vol dir "it is".
+
+## eng|E1|voc|vocabE1|Vocabulary: jobs, feelings and adjectives
+> Compte: bored (com et sents) / boring (com és una cosa). Igual: tired / tiring, excited / exciting.
+m|"veterinari" en anglès|vet|waiter;firefighter|
+m|"avorrit" (com em sent)|bored|boring;tired|
+m|The film was so ___ that I fell asleep.|boring|bored;excited|La pel·lícula és avorrida: boring.
+m|"orgullós" en anglès|proud|shy;angry|
+m|"tímid" en anglès|shy|lazy;rude|
+m|"cambrer" en anglès|waiter|chef;farmer|
+m|Contrari de "noisy"|quiet|loud;busy|
+
+## eng|E1|lec|lecE1|Reading: Ada's garden
+t|Ada's garden|Ada lives in a big city with very few trees. Last spring, she noticed that the roof of her school was empty and grey. She wrote a letter to the head teacher with a plan: students could grow vegetables there. At first, some teachers said it was impossible, but Ada collected 300 signatures. Now the roof is a green garden, and the school canteen uses the tomatoes and lettuces that the students grow.
+m|What was the problem?|The school roof was empty and grey.|The school had no canteen.;Ada didn't like vegetables.|
+m|What did Ada do first?|She wrote a letter to the head teacher.|She planted tomatoes.;She bought a garden.|
+m|How did she convince the teachers?|She collected 300 signatures.|She cried.;She paid them.|
+m|Who uses the vegetables now?|the school canteen|a supermarket;Ada's family|
+
+## eng|E2|gra|pastcont|Past simple vs past continuous
+> Past continuous (was, were + -ing) per a una acció en marxa; past simple per a l'acció curta que la interromp: I was reading when the phone rang.
+m|I ___ TV when the lights went out.|was watching|watched;were watching|
+m|They ___ football when it started to rain.|were playing|was playing;played|
+m|While she was cooking, the phone ___ .|rang|was ringing;ring|
+m|What ___ you doing at 8 pm yesterday?|were|was;did|
+
+## eng|E2|gra|presperf|Present perfect
+> Have, has + participi. Experiències (ever, never), accions recents (just, already, yet). For + temps que dura (for five years); since + moment d'inici (since 2020). Amb yesterday, last week... s'usa past simple.
+m|Have you ___ been to London?|ever|never;yet|
+m|I've lived here ___ 2020.|since|for;from|Since + moment d'inici.
+m|She has worked here ___ five years.|for|since;during|For + durada.
+m|I ___ my homework yet.|haven't finished|didn't finish;haven't finish|
+m|He has just ___ .|arrived|arrive;arriving|
+m|Yesterday I ___ my grandmother.|visited|have visited;has visited|Yesterday: past simple.
+
+## eng|E2|gra|future|Will, going to and the first conditional
+> Will per a prediccions i opinions (I think it will rain). Going to per a plans ja decidits. Primer condicional: if + present, will + verb (If it rains, we will stay at home).
+m|If it rains, we ___ at home.|will stay|stay;would stay|
+m|If you study, you ___ pass.|will|would;are|
+m|I think robots ___ do our homework one day.|will|are going;going to|Opinió o predicció: will.
+m|I've bought the tickets: we ___ see the match on Sunday.|are going to|will;go to|Pla ja decidit: going to.
+m|If she ___ late, she'll miss the bus.|is|will be;was|Després de "if": present.
+
+## eng|E2|gra|modals|Modals: must, should, have to
+> Must: obligació forta o norma. Mustn't: prohibició. Should: consell. Have to: obligació; don't have to: no cal.
+m|You ___ wear a helmet on a bike. It's the law.|must|should;can|
+m|You look tired. You ___ go to bed.|should|mustn't;can't|Consell: should.
+m|You ___ run in the corridor. It's forbidden.|mustn't|don't have to;shouldn't to|Prohibició: mustn't.
+m|Tomorrow is Sunday, so I ___ get up early.|don't have to|mustn't;haven't|No cal: don't have to.
+m|She ___ to wear a uniform at school.|has|have;must|
+
+## eng|E2|gra|relatives|Relative pronouns
+> Who (persones), which (coses), that (persones o coses), where (llocs), whose (de qui).
+m|That's the boy ___ won the race.|who|which;where|
+m|This is the house ___ I was born.|where|which;who|
+m|The phone ___ I bought is broken.|that|who;where|
+m|I have a friend ___ mother is a pilot.|whose|who;which|
+
+## eng|E2|lec|lecE2|Reading: Screens before bed
+t|Screens before bed|Many teenagers use their phones just before going to sleep. Scientists have found that the blue light from screens tells the brain that it is still daytime, so it produces less melatonin, the hormone that helps us sleep. As a result, people who use screens at night often fall asleep later and feel more tired the next day. Experts recommend switching off devices at least an hour before bed.
+m|What does blue light tell the brain?|that it is still daytime|that it is time to sleep;that it is cold|
+m|What is melatonin?|a hormone that helps us sleep|a type of screen;a kind of light|
+m|What happens to people who use screens at night?|They fall asleep later.|They sleep more.;They wake up earlier.|
+m|What do experts recommend?|switching off devices an hour before bed|using screens with less light;sleeping with the phone|
+`;
