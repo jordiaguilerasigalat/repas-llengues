@@ -22,7 +22,7 @@ e|Escriu un conte curt (8 línies) sobre una illa que desapareix. Subratlla cinc
 ## U2 · Monosèmiques i polisèmiques · Normes d'accentuació · Els determinants|web|u2
 > Monosèmica: un sol significat (termòmetre). Polisèmica: diversos (fulla d'arbre, de paper, de ganivet). Accent obert (à, è, ò) i tancat (é, í, ó, ú); la a sempre porta accent obert. Determinants: article, demostratiu, possessiu, numeral, indefinit.
 c|Monosèmica o polisèmica?|monosèmica,polisèmica|termòmetre:monosèmica;bolígraf:monosèmica;dimarts:monosèmica;tisores:monosèmica;girafa:monosèmica;fulla:polisèmica;banc:polisèmica;ratolí:polisèmica;full:polisèmica;cap:polisèmica;pota:polisèmica;estrella:polisèmica
-a|Posa l'accent obert (à, è, ò) o tancat (é, í, ó, ú) on calga.|cafè;també;però;anglès;francés;cançó;camió;església;sofà;vostè;cinquè;això;després;interès;què;perquè;família;història
+a|Posa l'accent obert (à, è, ò) o tancat (é, í, ó, ú) on calga.|cafè;també;però;anglés;francés;cançó;camió;església;sofà;vosté;cinqué;això;després;interés;què;perquè;família;història
 c|Classifica els determinants.|article,demostratiu,possessiu,numeral,indefinit|el:article;una:article;les:article;este:demostratiu;aquella:demostratiu;eixos:demostratiu;meu:possessiu;seua:possessiu;nostres:possessiu;tres:numeral;primer:numeral;dotze:numeral;algun:indefinit;molts:indefinit;cada:indefinit;cap:indefinit
 p|Escriu dos significats de cada paraula polisèmica.|fulla=d'un arbre / de paper;banc=per a seure / per a guardar diners;ratolí=animal / de l'ordinador;cap=part del cos / persona que mana;pota=d'un animal / d'una taula;canya=planta / per a pescar
 e|Escriu cinc oracions amb una paraula polisèmica, cada vegada amb un significat diferent (per exemple, "banc").|Descriu la teua classe usant almenys un determinant de cada tipus.
@@ -210,13 +210,13 @@ p|Respon amb una frase completa.|Have you got a pet?=Yes, I have. / No, I haven'
 e|Describe your bedroom: There is..., There are..., I have got...|Write five things you can do and five things you can't do.
 ## Vocabulary: daily life
 > Menjars, casa, roba, temps i rutines.
-p|Escriu en anglès.|esmorzar=breakfast;dinar=lunch;sopar=dinner;dormitori=bedroom;cuina=kitchen;bany=bathroom;samarreta=T-shirt;pantalons=trousers;sabates=shoes;jaqueta=jacket;núvol=cloud;pluja=rain;neu=snow;vent=wind;rentar-se les dents=brush your teeth;llevar-se=get up;anar a dormir=go to bed;fer els deures=do homework
+p|Escriu en anglés.|esmorzar=breakfast;dinar=lunch;sopar=dinner;dormitori=bedroom;cuina=kitchen;bany=bathroom;samarreta=T-shirt;pantalons=trousers;sabates=shoes;jaqueta=jacket;núvol=cloud;pluja=rain;neu=snow;vent=wind;rentar-se les dents=brush your teeth;llevar-se=get up;anar a dormir=go to bed;fer els deures=do homework
 c|Classify the words.|food,clothes,house|bread:food;cheese:food;apple:food;rice:food;chicken:food;skirt:clothes;socks:clothes;hat:clothes;jumper:clothes;coat:clothes;sofa:house;kitchen:house;window:house;stairs:house;garden:house
 e|Write your perfect menu: For breakfast I have..., for lunch..., for dinner...|Draw and describe your favourite clothes. What are you wearing today?
 ## Numbers, days and spelling
 > Dies i mesos van amb majúscula. Compte: thirteen (13) / thirty (30).
 p|Escriu el número en lletres.|12=twelve;15=fifteen;20=twenty;13=thirteen;30=thirty;40=forty;50=fifty;18=eighteen;11=eleven;100=one hundred;19=nineteen;14=fourteen;21=twenty-one;45=forty-five
-p|Escriu en anglès.|dilluns=Monday;dimarts=Tuesday;dimecres=Wednesday;dijous=Thursday;divendres=Friday;dissabte=Saturday;diumenge=Sunday;gener=January;febrer=February;agost=August;setembre=September;desembre=December
+p|Escriu en anglés.|dilluns=Monday;dimarts=Tuesday;dimecres=Wednesday;dijous=Thursday;divendres=Friday;dissabte=Saturday;diumenge=Sunday;gener=January;febrer=February;agost=August;setembre=September;desembre=December
 l|Completa les lletres que falten.|fr[ie]nd;bec[au]se;sch[oo]l;b[eau]tiful;y[e]llow;t[ea]cher;Wedn[e]sday;[k]nife;[w]rite;li[gh]t;ni[gh]t;c[ou]sin;bro[th]er;[wh]ale
 e|Write the birthdays of five people in your family: My mum's birthday is on...|Write your weekly timetable: On Monday I have..., on Tuesday...
 ## Comparatives
@@ -226,7 +226,7 @@ f|Completa amb el comparatiu.|An elephant is [bigger] than a dog. (big);Maths is
 e|Compare two animals: A cheetah is faster than..., An elephant is bigger than...|Compare yourself with a friend or a brother/sister (taller, older, funnier...).
 ## Translation
 > Recorda l'ordre: adjectiu davant del nom (a red car). No t'oblides del subjecte (I, he, it...).
-p|Tradueix a l'anglès.|Tinc un gos.=I have got a dog.;La meua germana té onze anys.=My sister is eleven.;M'agrada la pizza.=I like pizza.;No m'agraden les aranyes.=I don't like spiders.;Hi ha tres llibres.=There are three books.;Puc nadar.=I can swim.;On és la cuina?=Where is the kitchen?;Estic llegint.=I am reading.;Ell juga a futbol.=He plays football.;Quina hora és?=What time is it?;Tinc un cotxe roig.=I have got a red car.;Fa sol.=It's sunny.
+p|Tradueix a l'anglés.|Tinc un gos.=I have got a dog.;La meua germana té onze anys.=My sister is eleven.;M'agrada la pizza.=I like pizza.;No m'agraden les aranyes.=I don't like spiders.;Hi ha tres llibres.=There are three books.;Puc nadar.=I can swim.;On és la cuina?=Where is the kitchen?;Estic llegint.=I am reading.;Ell juga a futbol.=He plays football.;Quina hora és?=What time is it?;Tinc un cotxe roig.=I have got a red car.;Fa sol.=It's sunny.
 p|Tradueix al valencià.|I'm hungry.=Tinc fam.;Where do you live?=On vius?;She is my best friend.=És la meua millor amiga.;We go to school by bus.=Anem a l'escola amb autobús.;It's raining.=Està plovent.;I can't find my shoes.=No trobe les meues sabates.;What's your favourite colour?=Quin és el teu color preferit?;He's got brown eyes.=Té els ulls marrons.
 e|Write a short email to a new friend: name, age, family, hobbies.|Write about your best friend: name, age, what he/she likes, what he/she can do.
 ## Past simple|P
@@ -318,7 +318,7 @@ e|Escriu un reglament de sis normes per al xat de la classe (usa llenguatge no d
 > Adverbis de lloc (ací), temps (demà), manera (bé, ràpidament), quantitat (molt), afirmació i negació (sí, no, també, tampoc). Família de paraules: comparteixen lexema. Tòpics: carpe diem, locus amoenus, tempus fugit...
 c|Classifica els adverbis.|lloc,temps,manera,quantitat,afirmació/negació|ací:lloc;allà:lloc;dalt:lloc;davant:lloc;hui:temps;demà:temps;sempre:temps;ara:temps;bé:manera;ràpidament:manera;així:manera;molt:quantitat;bastant:quantitat;poc:quantitat;sí:afirmació/negació;també:afirmació/negació;tampoc:afirmació/negació
 p|Forma l'adverbi en -ment.|ràpid=ràpidament;fàcil=fàcilment;feliç=feliçment;tranquil=tranquil·lament;clar=clarament;segur=segurament;lent=lentament;dolç=dolçament;breu=breument;amable=amablement
-c|Classifica per famílies de paraules.|mar,terra,llum|mariner:mar;marítim:mar;submarí:mar;marea:mar;terrestre:terra;enterrar:terra;terratrèmol:terra;desenterrar:terra;lluminós:llum;il·luminar:llum;enllumenat:llum;lluminària:llum
+c|Classifica per famílies de paraules.|mar,terra,llum|mariner:mar;marítim:mar;submarí:mar;marea:mar;terrestre:terra;enterrar:terra;terratrémol:terra;desenterrar:terra;lluminós:llum;il·luminar:llum;enllumenat:llum;lluminària:llum
 m|Une cada tòpic literari amb el seu significat.|carpe diem=aprofita el moment;locus amoenus=lloc ideal i agradable de la natura;tempus fugit=el temps passa de pressa;ubi sunt=on són els que ja no hi són?;beatus ille=elogi de la vida tranquil·la del camp;memento mori=recorda que has de morir
 e|Escriu la programació d'un viatge de tres dies (què fareu, quan i on), amb adverbis de lloc i de temps.|Escriu un text breu sobre el tòpic "carpe diem" en la teua vida.
 ## Lectura i repte de 2n d'ESO|P|lec

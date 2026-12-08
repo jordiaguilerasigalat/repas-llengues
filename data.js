@@ -481,16 +481,16 @@ m|Have you got a pet? No, I ___ .|haven't|don't;hasn't|
 
 ## eng|5|voc|vocab5|Vocabulary: daily life
 > Paraules del dia a dia: menjars, casa, roba, temps i rutines.
-m|"esmorzar" en anglès|breakfast|lunch;dinner|
-m|"dormitori" en anglès|bedroom|bathroom;kitchen|
-m|"samarreta" en anglès|T-shirt|trousers;shoes|
-m|"núvol" en anglès|cloud|rain;sun|
-m|"rentar-se les dents" en anglès|brush your teeth|wash your face;comb your hair|
-m|"dimecres" en anglès|Wednesday|Thursday;Tuesday|
-m|"cama" en anglès|leg|arm;foot|
+m|"esmorzar" en anglés|breakfast|lunch;dinner|
+m|"dormitori" en anglés|bedroom|bathroom;kitchen|
+m|"samarreta" en anglés|T-shirt|trousers;shoes|
+m|"núvol" en anglés|cloud|rain;sun|
+m|"rentar-se les dents" en anglés|brush your teeth|wash your face;comb your hair|
+m|"dimecres" en anglés|Wednesday|Thursday;Tuesday|
+m|"cama" en anglés|leg|arm;foot|
 
 ## eng|5|ort|spell5|Spelling
-> Moltes paraules en anglès no s'escriuen com sonen. Escolta-les i fixa't en les lletres que no sonen.
+> Moltes paraules en anglés no s'escriuen com sonen. Escolta-les i fixa't en les lletres que no sonen.
 m||friend|freind;frend|
 m||because|becouse;becuase|
 m||school|scool;shool|
@@ -499,7 +499,7 @@ m||yellow|yelow;yellou|
 m||teacher|ticher;teatcher|
 
 ## eng|5|esc|write5|Write in English
-> Escriu la paraula en anglès. Recorda: els dies de la setmana van en majúscula.
+> Escriu la paraula en anglés. Recorda: els dies de la setmana van en majúscula.
 w|gat|cat|
 w|cavall|horse|
 w|llet|milk|
@@ -587,12 +587,12 @@ m|The dog wagged ___ tail.|its|it's;his|It's vol dir "it is".
 
 ## eng|E1|voc|vocabE1|Vocabulary: jobs, feelings and adjectives
 > Compte: bored (com et sents) / boring (com és una cosa). Igual: tired / tiring, excited / exciting.
-m|"veterinari" en anglès|vet|waiter;firefighter|
+m|"veterinari" en anglés|vet|waiter;firefighter|
 m|"avorrit" (com em sent)|bored|boring;tired|
 m|The film was so ___ that I fell asleep.|boring|bored;excited|La pel·lícula és avorrida: boring.
-m|"orgullós" en anglès|proud|shy;angry|
-m|"tímid" en anglès|shy|lazy;rude|
-m|"cambrer" en anglès|waiter|chef;farmer|
+m|"orgullós" en anglés|proud|shy;angry|
+m|"tímid" en anglés|shy|lazy;rude|
+m|"cambrer" en anglés|waiter|chef;farmer|
 m|Contrari de "noisy"|quiet|loud;busy|
 
 ## eng|E1|lec|lecE1|Reading: Ada's garden
