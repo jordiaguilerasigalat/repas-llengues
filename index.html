@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612082215">
+<meta name="app-version" content="202612082230">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -217,9 +217,14 @@ footer{padding-bottom:80px}
 .whoq .in{background:var(--paper);color:var(--ink);border-radius:24px;padding:28px 24px;max-width:520px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .whoq h2{margin:0 0 6px;font-size:clamp(26px,5vw,34px)}.whoq p{margin:0 0 20px;color:var(--mute)}
 .whoq .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.whoq button{border:3px solid var(--line);background:var(--soft);border-radius:20px;padding:22px 10px;font:inherit;font-weight:800;font-size:26px;color:var(--ink);cursor:pointer;min-height:120px}
-.whoq button:hover,.whoq button:focus-visible{border-color:var(--c);outline:none}
-.whoq button small{display:block;font-size:15px;font-weight:700;color:var(--mute);margin-top:4px}
+.whoq .opts>button{border:3px solid var(--line);background:var(--soft);border-radius:20px;padding:22px 10px;font:inherit;font-weight:800;font-size:26px;color:var(--ink);cursor:pointer;min-height:120px}
+.whoq .opts>button:hover,.whoq .opts>button:focus-visible{border-color:var(--c);outline:none}
+.whoq .opts>button small{display:block;font-size:15px;font-weight:700;color:var(--mute);margin-top:4px}
+.whoq .opts>button.other{border-style:dashed;grid-column:1/-1;min-height:80px;font-size:22px}
+.whoq .opts:has(.wnew){display:block}.wnew{text-align:left;display:grid;gap:8px}.wnew>label{font-weight:800;font-size:18px}
+.wnew input#wnN{font:inherit;font-size:22px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink)}.wnew input#wnN:focus{border-color:var(--c);outline:none}
+.wl2{margin:8px 0 0!important;font-weight:800;color:var(--ink)!important;font-size:18px}.wcurs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wcurs label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:700;min-height:48px}.wcurs input{width:20px;height:20px;accent-color:var(--c)}
+.werr{color:var(--bad)!important;margin:0!important;min-height:1em}
 .whoq .last{display:block;font-size:13px;color:var(--c);margin-top:6px}
 .upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25);font-weight:700;max-width:calc(100% - 24px)}
 .upd[hidden]{display:none}.upd .btn{min-height:40px;padding:6px 14px}
@@ -464,6 +469,11 @@ const KEY='repas-llengues-v1';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.p)S={who:'Marc',lang:'val',plus:{},p:{}};
 if(!S.unit)S.unit={};
+S.extra=S.extra||{};
+const KIDP={'5':{curs:'5é',base:'5',plus:'6',kid:'Marc'},'E1':{curs:'1r ESO',base:'E1',plus:'E2',kid:'Emma'}};
+PROF.Marc.kid='Marc';PROF.Emma.kid='Emma';
+for(const n in S.extra)if(!PROF[n]&&KIDP[S.extra[n]])PROF[n]=Object.assign({extra:1},KIDP[S.extra[n]]);
+if(!PROF[S.who])S.who='Marc';
 for(const n in PROF)if(!S.p[n])S.p[n]={it:{},days:[],log:[],n:0,ok:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.p[S.who];
@@ -504,7 +514,7 @@ const spoken=it=>{let t=it.blanks?it.blanks.reduce((q,b)=>q.replace('___',b),it.
 /* ---------- inici ---------- */
 function renderHead(){
  document.body.dataset.l=S.lang;
- $('#who').innerHTML=Object.keys(PROF).map(n=>`<button class="chip${n===S.who?' on':''}" data-p="${n}">${n}<small>${PROF[n].curs}</small></button>`).join('');
+ $('#who').innerHTML=Object.keys(PROF).map(n=>`<button class="chip${n===S.who?' on':''}" data-p="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small></button>`).join('')+`<button class="chip" id="addWho" title="Afig una altra persona" aria-label="Afig una altra persona">+</button>`;
  $('#plus').checked=!!S.plus[S.who];
  $('#plusTxt').textContent=`Nivell Plus (afig ${LV[PROF[S.who].plus]})`;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
@@ -541,7 +551,7 @@ function renderHome(){HUB=null;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">${hv?`L'ordinador diu una paraula o una frase i l'has d'escriure. ${dw} paraules i ${ds} frases dels teus temes.`:noV}</p>
  <div class="row"><button class="btn" data-dic="w" ${dw?'':'disabled'}>Paraules</button><button class="btn" data-dic="s" ${ds?'':'disabled'}>Frases</button></div></article></div>`;
  $('#topics').innerHTML=h;
- $('#fxLink').href=`fitxes.html?n=${S.who}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
+ $('#fxLink').href=`fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
  $('#progSub').textContent=`Domini de cada llengua per a ${S.who}: una pregunta està dominada quan s'ha encertat almenys dues vegades seguides.`;
  const col={val:'var(--val)',cas:'var(--cas)',eng:'var(--eng)'};
  $('#langs3').innerHTML=Object.keys(LANG).map(l=>{const ts=myTopics(l);const all=ts.flatMap(t=>t.items);const st=p.it;const dm=all.filter(i=>st[i.id]&&st[i.id].b>=2).length;
@@ -550,7 +560,10 @@ function renderHome(){HUB=null;
  $('#log').innerHTML=p.log.length?p.log.slice(-8).reverse().map(g=>`<li><span>${esc(g.d)} · ${esc(g.t)}</span><b>${g.ok}/${g.n}</b></li>`).join(''):'<li><span>Encara no hi ha cap sessió.</span></li>';
  resetUI(false);
 }
-function resetUI(ask){$('#resetRow').innerHTML=ask?`<span>Segur que vols esborrar tot el progrés de ${S.who}?</span><button class="btn" id="resetYes">Sí, esborra</button><button class="btn alt" id="resetNo">No</button>`:`<button class="btn alt" id="resetBtn">Esborra el progrés de ${S.who}</button>`}
+function resetUI(ask){const ex=PROF[S.who]&&PROF[S.who].extra;
+ $('#resetRow').innerHTML=ask==='prof'?`<span>Segur que vols esborrar el perfil de ${esc(S.who)} i tot el seu progrés?</span><button class="btn" id="profYes">Sí, esborra'l</button><button class="btn alt" id="resetNo">No</button>`
+ :ask?`<span>Segur que vols esborrar tot el progrés de ${esc(S.who)}?</span><button class="btn" id="resetYes">Sí, esborra</button><button class="btn alt" id="resetNo">No</button>`
+ :`<button class="btn alt" id="resetBtn">Esborra el progrés de ${esc(S.who)}</button>${ex?`<button class="btn alt" id="profBtn">Esborra el perfil de ${esc(S.who)}</button>`:''}`}
 
 /* ---------- rondes ---------- */
 let Q=null;
@@ -737,7 +750,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>`}
  if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div>`;
  if(t.wr&&t.wr.length)TB.wr=`${t.wr.map((x,j)=>`<p style="margin:0 0 8px">${j+1}. ${esc(x)}</p>`).join('')}<div class="row">${t.wr.map((x,j)=>`<button class="btn${j?' alt':''}" data-uwr="${j}">Tema ${j+1}</button>`).join('')}</div>${t.model?'<p class="note">El tema 1 té un model per a comparar quan acabes.</p>':''}`;
- if(t.book)TB.fx=`<p class="note" style="margin:0 0 10px">Les fitxes d'esta unitat per a imprimir, amb el solucionari al final.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="fitxes.html?n=${S.who}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">Obri les fitxes de la unitat</a>`;
+ if(t.book)TB.fx=`<p class="note" style="margin:0 0 10px">Les fitxes d'esta unitat per a imprimir, amb el solucionari al final.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">Obri les fitxes de la unitat</a>`;
  if(!TB[UTAB])UTAB='res';
  const h=`<div class="card wide uhead"><p class="qlabel" style="margin:0 0 4px">${L.n} · ${LV[t.lv]}${t.sk!=='uni'?' · '+SK[t.sk]:''}</p><h2>${esc(t.name)}${plus?` <span class="badge p">Plus</span>`:''}${isCur?` <span class="badge cur">A classe</span>`:''}${med?` <span class="badge m">🏅 Medalla</span>`:''}</h2>
   <div class="bar"><i style="width:${m}%"></i></div>
@@ -827,7 +840,7 @@ $('#updGo').addEventListener('click',()=>location.reload());
 $('#thBack').addEventListener('click',()=>$('#backF').click());
 $('#thGo').addEventListener('click',e=>start('topic',e.target.dataset.t));
 $('#thPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
-$('#who').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.who=b.dataset.p;save();renderHome()});
+$('#who').addEventListener('click',e=>{if(e.target.closest('#addWho'))return whoQ(true);const b=e.target.closest('[data-p]');if(!b)return;S.who=b.dataset.p;save();renderHome()});
 $('#plus').addEventListener('change',e=>{S.plus[S.who]=e.target.checked;save();renderHome()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();show('home');renderHome()});
 $('#goDaily').addEventListener('click',()=>start('daily'));
@@ -840,7 +853,7 @@ $('#thDX').addEventListener('click',()=>{try{$('#thDlg').close()}catch(e){$('#th
 $('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);if(e.target.closest('[data-t],[data-dic]')){}else{const u=e.target.closest('[data-u]');if(u)return openUnit(u.dataset.u)}
  const ex=e.target.closest('[data-ex]');if(ex)return start('exam',ex.dataset.ex);const rd=e.target.closest('[data-rd]');if(rd)return start('read',rd.dataset.rd);const wr=e.target.closest('[data-wr]');if(wr)return openWrite(wr.dataset.wr);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
 $('#unitRow').addEventListener('change',e=>{if(e.target.id==='kindSel'){S.kind=e.target.value;save();return renderHome()}if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
-$('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
+$('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='profBtn')resetUI('prof');else if(id==='profYes'){const n=S.who;delete S.extra[n];delete S.p[n];delete PROF[n];S.who='Marc';save();renderHome()}else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
 $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];setTimeout(()=>{if(it.k==='cl'&&!Q.done)markRow()},0);
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
  if(e.target.closest('#sayBtn'))return say(it.a,it.tp.lang);
@@ -886,11 +899,17 @@ document.addEventListener('keydown',e=>{if($('#quiz').hidden||!Q)return;
 if(!canTTS)$('#voiceNote').textContent='Este navegador no pot llegir en veu alta: el listening no estarà disponible.';
 if(location.hash==='#prova')window.__t={Q:()=>Q,T,start,S,V:()=>VIEW,DI:()=>DI,openUnit};
 applyFS();renderHome();
+function whoQ(add){const ns=Object.keys(PROF);
+ $('#whoQO').innerHTML=add?`<form id="whoNew" class="wnew"><label for="wnN">Com et dius?</label><input id="wnN" maxlength="20" autocomplete="off" required><p class="wl2">Quin curs fas?</p><div class="wcurs"><label><input type="radio" name="wc" value="5" checked> 5é de primària</label><label><input type="radio" name="wc" value="E1"> 1r d'ESO</label></div><p class="werr" id="wnE"></p><div class="row" style="justify-content:center"><button class="btn" type="submit">Comença</button><button class="btn alt" type="button" id="wnBack">Torna</button></div></form>`
+  :ns.map(n=>`<button data-wq="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small>${n===S.who?'<span class="last">últim que l\'ha usat</span>':''}</button>`).join('')+`<button data-wq="" class="other">Un altre<small>Crea el teu perfil</small></button>`;
+ $('#whoQ').hidden=false;setTimeout(()=>{const b=add?$('#wnN'):$('#whoQO button');if(b)b.focus()},50)}
 /* qui eres? en obrir la web es tria el perfil (una vegada per pestanya) */
 (function(){let asked=false;try{asked=sessionStorage.getItem('rl-who')==='1'}catch(e){}if(asked||location.hash==='#prova')return;
- $('#whoQO').innerHTML=Object.keys(PROF).map(n=>`<button data-wq="${n}">${n}<small>${PROF[n].curs}</small>${n===S.who?'<span class="last">últim que l\'ha usat</span>':''}</button>`).join('');
- $('#whoQ').hidden=false;setTimeout(()=>{const b=$('#whoQO button');if(b)b.focus()},50)})();
-$('#whoQO').addEventListener('click',e=>{const b=e.target.closest('[data-wq]');if(!b)return;S.who=b.dataset.wq;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome()});
+  whoQ();setTimeout(()=>{const b=$('#whoQO button');if(b)b.focus()},50)})();
+$('#whoQO').addEventListener('submit',e=>{e.preventDefault();const n=$('#wnN').value.trim().replace(/\s+/g,' ');const c=(document.querySelector('[name=wc]:checked')||{}).value||'5';
+ if(!n){$('#wnE').textContent='Escriu el teu nom.';return}if(PROF[n]){$('#wnE').textContent='Ja hi ha un perfil amb este nom: tria\'l a la pantalla anterior.';return}
+ S.extra[n]=c;PROF[n]=Object.assign({extra:1},KIDP[c]);S.p[n]={it:{},days:[],log:[],n:0,ok:0};S.who=n;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome()});
+$('#whoQO').addEventListener('click',e=>{if(e.target.id==='wnBack')return whoQ();const b=e.target.closest('[data-wq]');if(!b)return;if(!b.dataset.wq)return whoQ(true);S.who=b.dataset.wq;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome()});
 const APPV=document.querySelector('meta[name=app-version]').content;
 async function checkV(){try{const r=await fetch('index.html',{cache:'no-store'});const t=await r.text();const m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APPV)$('#upd').hidden=false}catch(e){}}
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>{r.update().catch(()=>{});checkV()},30*60e3)}).catch(()=>{});

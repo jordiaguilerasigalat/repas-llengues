@@ -97,6 +97,7 @@ const T={
  cas:{name:'Nombre',date:'Fecha',sheet:'Ficha',sol:'Solucionario',acc:'Copia la palabra y ponle tilde si la lleva',bank:'Palabras',match:'Une con flechas.',order:'Ordena las palabras y escribe la frase.',correct:'Escríbela bien.',read:'Lee el texto y responde.',write:'Escribe',pl:'Plus'},
  eng:{name:'Name',date:'Date',sheet:'Worksheet',sol:'Answer key',acc:'Copy the word',bank:'Words',match:'Match.',order:'Put the words in order and write the sentence.',correct:'Write it correctly.',read:'Read the text and answer.',write:'Write',pl:'Plus'}};
 
+let NOM='';
 /* ---------- lectura de dades ---------- */
 function parse(){const G={};let g=null,t=null;
  for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
@@ -162,9 +163,9 @@ function sheet(sh,num,key,L,lang,who){const t=sh.t,v=sh.v;const seed=hash(key+t.
  for(const [e,rep] of chosen){q++;const [hh,ss]=exHTML(e,rep,seed+q,L,lang);
   h+=`<div class="ex"><h3><i>${q}</i>${esc(e.ins)}</h3>${hh}</div>`;sol.push([q,ss])}
  if(t.e.length&&!t.r.length){q++;const pr=t.e[v%t.e.length];h+=`<div class="ex"><h3><i>${q}</i>${esc(pr)}</h3>${'<div class="wl"></div>'.repeat(6)}</div>`}
- const page=`<section class="page"><div class="hd"><div><div class="n">${L.sheet} ${num} · ${LN[lang]}</div><h2>${ttl}</h2></div><div class="who">${esc(who)} · ${CURS[who]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div></div></div>
+ const page=`<section class="page"><div class="hd"><div><div class="n">${L.sheet} ${num} · ${LN[lang]}</div><h2>${ttl}</h2></div><div class="who">${esc(NOM||who)} · ${CURS[who]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div></div></div>
   <div class="cnt">${t.rule?`<div class="rule"><b>${lang==='eng'?'Remember':lang==='cas'?'Recuerda':'Recorda'}:</b> ${esc(t.rule)}</div>`:''}${h}</div>
-  <div class="ft"><span>Repàs de llengües · ${esc(who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${TOTAL}</span></div></section>`;
+  <div class="ft"><span>Repàs de llengües · ${esc(NOM||who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${TOTAL}</span></div></section>`;
  return {page,sol:`<div class="s"><b>${L.sheet} ${num}</b> · ${esc(t.title)}<br>${sol.map(x=>`<b>${x[0]}.</b> ${x[1]}`).join('<br>')}</div>`}}
 
 function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+lang;document.body.dataset.l=lang;
@@ -174,16 +175,16 @@ function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+la
  const pages=[],sols=[];P.forEach((sh,i)=>{if(i+1<from||i+1>to)return;const x=sheet(sh,i+1,key,L,lang,who);pages.push(x.page);sols.push(x.sol)});
  const units=[...new Set(P.map(x=>x.t.title))].length;
  $('#info').innerHTML=`<b>${who}</b> · ${LN[lang]}: ${P.length} fitxes repartides entre ${units} temes, en ordre d'unitats. Mostrant de la ${from} a la ${to}.${$('#sol').checked?' El solucionari va al final.':''}`;
- $('#out').innerHTML=pages.join('')+($('#sol').checked?`<section class="page solp sol"><h2>${L.sol} · ${esc(who)} · ${LN[lang]}</h2><div class="cols">${sols.join('')}</div></section>`:'');
+ $('#out').innerHTML=pages.join('')+($('#sol').checked?`<section class="page solp sol"><h2>${L.sol} · ${esc(NOM||who)} · ${LN[lang]}</h2><div class="cols">${sols.join('')}</div></section>`:'');
  fit();
- history.replaceState(null,'',`?n=${who}&l=${lang}${rg!=='all'?'&r='+rg:''}`)}
+ history.replaceState(null,'',`?n=${who}&l=${lang}${rg!=='all'?'&r='+rg:''}${NOM?'&nom='+encodeURIComponent(NOM):''}`)}
 function fit(){if(innerWidth<840)return;for(const pg of document.querySelectorAll('section.page:not(.solp)')){const c=pg.querySelector('.cnt');if(!c)continue;const lim=pg.getBoundingClientRect().height;let z=1;c.style.zoom=1;
   const top=pg.getBoundingClientRect().top;while(z>0.7&&c.getBoundingClientRect().bottom-top>lim-50){z-=.03;c.style.zoom=z}}}
 function fillRange(){const key=$('#who').value+'|'+$('#lang').value;const P=plan(key);const o=['<option value="all">Totes (1-50)</option>'];
  let i=0;const seen=[];P.forEach((x,j)=>{if(!seen.length||seen[seen.length-1].t!==x.t)seen.push({t:x.t,a:j+1,b:j+1});else seen[seen.length-1].b=j+1});
  for(const s of seen)o.push(`<option value="${s.a}-${s.b}">${s.a}-${s.b} · ${esc(s.t.title.split(' · ').slice(0,2).join(' · '))}</option>`);
  $('#range').innerHTML=o.join('')}
-const q=new URLSearchParams(location.search);
+const q=new URLSearchParams(location.search);NOM=(q.get('nom')||'').slice(0,20);
 if(q.get('n')&&['Marc','Emma'].includes(q.get('n')))$('#who').value=q.get('n');
 if(q.get('l')&&LN[q.get('l')])$('#lang').value=q.get('l');
 fillRange();if(q.get('r'))$('#range').value=q.get('r');
