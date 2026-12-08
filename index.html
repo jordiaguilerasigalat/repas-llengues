@@ -183,6 +183,10 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
   <p class="secp" id="secSub"></p>
   <div id="topics"></div>
 
+  <h2 class="sec">Fitxes per imprimir</h2>
+  <p class="secp" id="fxSub">50 fitxes per llengua, ordenades per les unitats del llibre i amb solucionari al final.</p>
+  <div class="row"><a class="btn" id="fxLink" href="fitxes.html" style="text-decoration:none;display:inline-flex;align-items:center">Obri les fitxes</a></div>
+
   <h2 class="sec">Progrés</h2>
   <p class="secp" id="progSub"></p>
   <div class="langs3" id="langs3"></div>
@@ -230,6 +234,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 
 <script src="data.js"></script>
 <script src="teoria.js"></script>
+<script src="fitxes-data.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -240,7 +245,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escrita',esc:'Escriu en valencià:',dic:'Escolta i escriu en valencià'},
  cas:{n:'Castellano',tts:'es-ES',v:'es',ort:'Elige la palabra bien escrita',esc:'Escribe en castellano:',dic:'Escucha y escribe'},
  eng:{n:'English',tts:'en-GB',v:'en',ort:'Choose the correct spelling',esc:'Escriu en anglès:',dic:'Listen and write'}};
-const SK={ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
+const SK={uni:'Unitats del llibre',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
 const LV={'5':'5é','6':'6é','E1':'1r ESO','E2':'2n ESO'};
 const PROF={Marc:{curs:'5é',base:'5',plus:'6'},Emma:{curs:'1r ESO',base:'E1',plus:'E2'}};
 const T=[];const TH=window.TEORIA||{};
@@ -257,6 +262,39 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   else if(k==='w'){it.alts=it.a.split(';');it.a=it.alts[0];it.e=p[3]||''}
   else if(k==='o'){it.e=p[3]||''}
   cur.items.push(it)}}
+/* temes del llibre: es deriven de fitxes-data.js (temes marcats amb "web") */
+{const KID={Marc:'5',Emma:'E1'};let lv=null,lang=null;
+ const accVar=w=>{const V='aeiouàèéíòóú',plain={à:'a',è:'e',é:'e',í:'i',ò:'o',ó:'o',ú:'u',á:'a'};const base=w.replace(/[àèéíòóúá]/g,c=>plain[c]);const out=new Set([base]);
+  const acc={a:['à'],e:['è','é'],i:['í'],o:['ò','ó'],u:['ú']};
+  if(lang==='cas'){acc.a=['á'];acc.e=['é'];acc.o=['ó']}
+  [...base].forEach((c,i)=>{if(acc[c])acc[c].forEach(x=>out.add(base.slice(0,i)+x+base.slice(i+1)))});
+  out.delete(w);return shuf([...out]).slice(0,3)};
+ const pick=(pool,a,n)=>shuf([...new Set(pool.filter(x=>x&&x!==a))]).slice(0,n);
+ const alts=a=>{const m=a.match(/^([^()]+?)\s*\((?:o\s+)?([^()]+)\)$/);return m?[m[1].trim(),m[2].trim()]:[a]};
+ let cur=null;
+ for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+  if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
+  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');cur=null;
+   if(lv&&(h[1]||'').split(',').includes('web')){cur={lang,lv,sk:'uni',id:lang+lv+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1};T.push(cur)}continue}
+  if(!cur)continue;
+  if(ln.startsWith('> ')){cur.rule+=ln.slice(2);continue}
+  const p=ln.split('|'),k=p[0],ins=p[1];
+  const add=(kk,q,a,w,extra)=>cur.items.push(Object.assign({id:cur.id+'.'+cur.items.length,tp:cur,k:kk,q,a,w:w||[],e:'',text:null,ins},extra||{}));
+  const list=(k==='c'?p[3]:p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
+  if(k==='p'||k==='m'){const pr=list.map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),x.slice(i+1).trim()]});const ans=pr.map(x=>x[1]);
+   for(const [q,a] of pr){if(k==='p'&&a.length<=24&&!/[,/]/.test(a)){const al=alts(a);add('w',q,al[0],null,{alts:al})}else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}}}
+  else if(k==='c'){const cats=p[2].split(',');if(cats.length<=5)for(const x of list){const i=x.lastIndexOf(':');add('m',x.slice(0,i),x.slice(i+1),cats.filter(c=>c!==x.slice(i+1)))}}
+  else if(k==='f'){const ans=list.map(x=>(x.match(/\[(.+?)\]/)||[])[1]);
+   for(const x of list){const b=x.match(/\[(.+?)\]/g)||[];if(b.length!==1)continue;const a=b[0].slice(1,-1);const q=x.replace(/\[.+?\]/,'___');
+    const opt=(x.match(/\(([^()]+\/[^()]+)\)\s*$/)||[])[1];
+    if(opt){const os=opt.split('/').map(s=>s.trim());if(os.some(o=>o.toLowerCase()===a.toLowerCase())){add('m',q.replace(/\s*\([^()]+\)\s*$/,''),a,os.filter(o=>o.toLowerCase()!==a.toLowerCase()));continue}}
+    add('w',q,a,null,{alts:[a]})}}
+  else if(k==='l'){const ans=list.map(x=>(x.match(/\[(.+?)\]/)||[])[1]);
+   for(const x of list){const b=x.match(/\[(.+?)\]/g)||[];if(b.length!==1)continue;const a=b[0].slice(1,-1);const w=pick(ans,a,3);if(w.length)add('m',x.replace(/\[.+?\]/,'___'),a,w)}}
+  else if(k==='a'){for(const x of list){const w=accVar(x);if(w.length)add('m','',x,w)}}
+  else if(k==='x'){for(const x of list){const i=x.indexOf('=');const bad=x.slice(0,i).trim();let good=x.slice(i+1).trim();if(good.startsWith('('))continue;if(bad!==good)add('m','Quina és la correcta?',good,[bad])}}
+  else if(k==='o'){for(const x of list)add('o',ins,x.replace(/[.?!]$/,''))}
+ }}
 
 /* ---------- guardat ---------- */
 const KEY='repas-llengues-v1';
@@ -320,6 +358,7 @@ function renderHome(){
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">L'ordinador diu una paraula i l'has d'escriure. ${hasV(S.lang)?`${dic} paraules dels teus temes.`:'Este navegador no té veu per a esta llengua: prova-ho amb Chrome o Edge, o instal·la la veu al sistema.'}</p>
  <div class="row"><button class="btn" data-dic="1" ${hasV(S.lang)&&dic?'':'disabled'}>Practica</button></div></article></div>`;
  $('#topics').innerHTML=h;
+ $('#fxLink').href=`fitxes.html?n=${S.who}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
  $('#progSub').textContent=`Domini de cada llengua per a ${S.who}: una pregunta està dominada quan s'ha encertat almenys dues vegades seguides.`;
  const col={val:'var(--val)',cas:'var(--cas)',eng:'var(--eng)'};
  $('#langs3').innerHTML=Object.keys(LANG).map(l=>{const ts=myTopics(l);const all=ts.flatMap(t=>t.items);const st=p.it;const dm=all.filter(i=>st[i.id]&&st[i.id].b>=2).length;
@@ -364,6 +403,7 @@ function renderQ(){
  else if(it.k==='o'){ins=it.q;q='';}
  else if(it.k==='d'){ins=L.dic;q=''}
  else if(it.tp.sk!=='lec'){ins=Q.kind==='topic'?'':it.tp.name}
+ if(it.ins&&it.k!=='o')ins=(Q.kind==='topic'?'':it.tp.name+' · ')+it.ins;
  $('#qIns').textContent=ins;$('#qQ').textContent=q;$('#qQ').hidden=!q;
  const A=$('#qA');
  if(it.k==='m'){const o=shuf([it.a,...it.w]);Q.opts=o;A.innerHTML=`<div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${j+1}</b><span>${esc(x)}</span></button>`).join('')}</div>`}

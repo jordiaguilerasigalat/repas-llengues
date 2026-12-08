@@ -387,3 +387,260 @@ window.TEORIA = {
  '**Connectors:** as a result, however, therefore, although, in addition.',
  '**Vocabulari nou:** dedueix pel context abans de mirar el diccionari.']
 };
+
+/* ===== Temes per unitats dels llibres (Construïm mons 5é i 1r ESO, Vicens Vives 1r ESO, Active Minds) ===== */
+Object.assign(window.TEORIA,{
+/* ---------- Valencià 5é (Marc) ---------- */
+'val5-u1':[
+ "**Diccionari:** les paraules van per ordre alfabètic; si la primera lletra és igual, mira la segona (mar, marc, mare). Cada entrada té un o més significats.",
+ "**Síl·laba tònica:** la que sona més forta: ca-**mi**-ó, **tau**-la, **mú**-si-ca.",
+ "**Agudes:** accent si acaben en vocal, vocal + s, -en, -in (sofà, camió, compàs, també). **Planes:** accent si NO acaben així (fàcil, telèfon). **Esdrúixoles:** sempre (música).",
+ "**Substantiu:** nomena persones, animals, coses o idees. **Comú** (gos, ciutat) o **propi** (Marc, València, amb majúscula). Té gènere (masculí o femení) i nombre (singular o plural)."],
+'val5-u2':[
+ "**Monosèmica:** un sol significat (termòmetre). **Polisèmica:** diversos (fulla d'arbre, de paper; ratolí animal i de l'ordinador).",
+ "**Accent obert i tancat:** a sempre obert (à); i, u sempre tancat (í, ú); e i o poden ser obertes (cafè, això) o tancades (també, cançó).",
+ "**Determinants:** acompanyen el nom. **Article** (el, la, un), **demostratiu** (este, eixa, aquell), **possessiu** (meu, teua, seus), **numeral** (tres, primer), **indefinit** (algun, molts, cada, cap)."],
+'val5-u3':[
+ "**Homònims:** paraules que s'escriuen o sonen igual però volen dir coses diferents: vall / ball, mà / ma, son / són, te / té.",
+ "**Dièresi (ü):** perquè sone la u en güe, güi, qüe, qüi: pingüí, aigüera, qüestió.",
+ "**Dièresi (ï, ü):** per a desfer un diftong i fer dues síl·labes: ve-ï-na, ra-ïm, pa-ïs-os.",
+ "**Adjectiu:** diu com és el nom i concorda en gènere i nombre (casa **blanca**, gossos **grossos**). Alguns tenen dues formes (alt, alta) i altres una (feliç, gran, jove)."],
+'val5-u4':[
+ "**Parònims:** paraules quasi iguals amb significats diferents: prendre / pendre, actitud / aptitud, paret / parent.",
+ "**Partició de paraules:** es parteix per síl·labes amb guionet. No se separen **ny, ll, ix, qu, gu** (mun-ta-nya, ca-vall).",
+ "Sí que se separen **rr, ss, tz, tg, tj, l·l**: car-ro, pas-sar, dot-ze, met-ge, plat-ja, col-legi. No deixes una vocal sola al final de línia.",
+ "**Pronoms personals:** substitueixen el nom: jo, tu, ell, ella, nosaltres, vosaltres, ells, elles, vosté."],
+'val5-u5':[
+ "**Sinònims:** volen dir el mateix (content / alegre). **Antònims:** volen dir el contrari (alt / baix, obrir / tancar).",
+ "**B i v:** compte amb les que canvien respecte al castellà: cavall, govern, advocat, haver, núvol, rebre, saber, treball.",
+ "**Formes no personals del verb:** infinitiu (cantar), gerundi (cantant), participi (cantat).",
+ "**Arrel i desinència:** cant-em, cant-aré. L'arrel diu el significat; la desinència, la persona, el nombre i el temps."],
+'val5-u6':[
+ "**Onomatopeies:** paraules que imiten sons: bub-bub, miau, tic-tac, quiquiriquic, nyac.",
+ "**P i b a final:** a final de paraula s'escriu **p**, encara que el derivat porte b: llop (lloba), cap (cabota), sap (saber), rep (rebre). Excepcions: club, baobab.",
+ "**Persona:** 1a (jo, nosaltres), 2a (tu, vosaltres), 3a (ell, ells). **Nombre:** singular o plural.",
+ "**Temps:** present (cante), passat (vaig cantar, cantí), futur (cantaré). **Mode:** indicatiu (fets), subjuntiu (desitjos: que cante), imperatiu (ordres: canta!)."],
+'val5-u7':[
+ "**Paraula simple:** una sola paraula (para, sol). **Composta:** formada per dues (paraigua, gira-sol, rentaplats).",
+ "**T o d a final:** pensa en un derivat: verd (verdura), sord (sordesa), fred (fredor) porten **d**; gat (gata), petit (petita) porten **t**.",
+ "Darrere de vocal s'escriu **t** encara que el derivat porte d: nebot (neboda), buit (buida), mut (muda).",
+ "**Conjugacions:** 1a en **-ar** (cantar), 2a en **-re, -er, -ndre** (beure, témer, perdre), 3a en **-ir** (dormir, llegir)."],
+'val5-u8':[
+ "**Formació de compostes:** verb + nom (rentaplats, llevataps), nom + adjectiu (capgròs); algunes porten guionet (gira-sol, para-sol).",
+ "**C o g a final:** darrere de vocal s'escriu **c** (amic → amiga, groc → groga, sec).",
+ "Darrere de **n** o **r**, s'escriu **g** si el derivat porta g: fang (fangós), llarg (llarga), sang, amarg (amarga).",
+ "**Verbs regulars:** segueixen el model (cantar → cante). **Irregulars:** canvien l'arrel: anar (vaig), fer (faig), tindre (tinc), ser (sóc), poder (puc), voler (vull)."],
+'val5-u9':[
+ "**Primitiva:** no ve de cap altra (mar, fer). **Derivada per prefix:** prefix + paraula: desfer, impossible, inútil, rellegir, preveure.",
+ "**L·l (ela geminada):** les dues l sonen: col·legi, il·lusió, novel·la, pel·lícula, intel·ligent. No la confongues amb **l** (sala) ni amb **ll** (illa).",
+ "**Adverbis:** no canvien. De lloc (ací, allà), temps (hui, demà, sempre), manera (bé, ràpidament), quantitat (molt, poc).",
+ "**Enllaços:** uneixen paraules i oracions: i, o, però, perquè."],
+'val5-u10':[
+ "**Derivades per sufix:** paraula + sufix: pa → panet, flor → florista, fort → fortament.",
+ "**Apostrofació:** el, la i de s'apostrofen davant de vocal o h: l'arbre, l'hora, d'aigua. La **no** s'apostrofa davant de i, u àtones: la idea, la universitat.",
+ "**Contraccions:** a + el = **al**, de + el = **del**, per + el = **pel** (i als, dels, pels). Davant de vocal: a l'hort, de l'arbre.",
+ "**Oració:** subjecte (qui fa l'acció, concorda amb el verb) + predicat (el que es diu; el nucli és el verb). Per a trobar el subjecte, pregunta \"qui?\" al verb."],
+'val5-u11':[
+ "**Sufixos:** diminutius (-et, -eta: gatet), augmentatius (-às, -ot: gossàs, homenot), d'ofici (-er, -ista, -dor: forner, dentista, pescador), de qualitat (-ia, -esa: alegria, bellesa).",
+ "**Signes que tanquen l'oració:** punt (.), interrogant (?), exclamació (!) i punts suspensius (...).",
+ "En valencià l'interrogant i l'exclamació **només es posen al final**: Com et dius? Quina sort!",
+ "**El text:** té un tema, un títol i paràgrafs ordenats; les oracions estan relacionades entre si."],
+'val5-u12':[
+ "**Família de paraules:** comparteixen l'arrel: mar, mariner, marítim, submarí.",
+ "**Camp semàntic:** paraules del mateix tema encara que no s'assemblen: cuina → cassola, forn, cullera.",
+ "**Coma:** en enumeracions (pomes, peres i plàtans) i per a separar el vocatiu (Marc, vine). **Dos punts:** abans d'una enumeració o de paraules dites per algú.",
+ "**El valencià** és la llengua pròpia de la Comunitat Valenciana i és oficial junt amb el castellà. Ve del llatí, com el castellà, el francés o l'italià."],
+/* ---------- Castellano 5.º (Marc) ---------- */
+'cas5-u1':[
+ "**Diccionario:** las palabras van por orden alfabético; si la primera letra es igual, mira la segunda (madre, mano, mapa, mar).",
+ "**Agudas:** tilde si acaban en vocal, n o s (sofá, camión, compás). **Llanas:** tilde si NO acaban en vocal, n o s (árbol, lápiz). **Esdrújulas:** siempre (música).",
+ "**Sustantivo:** nombra personas, animales, cosas o ideas. **Común** (perro) o **propio** (Lucía, Valencia, con mayúscula). Tiene género y número."],
+'cas5-u2':[
+ "**Monosémica:** un solo significado (termómetro). **Polisémica:** varios (hoja, banco, ratón, sierra).",
+ "**Reglas de acentuación:** busca la sílaba tónica, decide si es aguda, llana o esdrújula y mira cómo termina.",
+ "**Determinantes:** artículo (el, una), demostrativo (este, esa, aquel), posesivo (mi, su, nuestros), numeral (tres, primero), indefinido (algún, muchos, cada, ningún)."],
+'cas5-u3':[
+ "**Homónimas:** suenan o se escriben igual y significan cosas distintas: ola / hola, vaca / baca, tubo / tuvo, hecho / echo, hay / ay.",
+ "**Diptongo:** dos vocales en la misma sílaba (cie-lo, hue-vo). **Hiato:** en sílabas distintas (pa-ís, po-e-ta, rí-o).",
+ "En el hiato, la **i** o la **u** tónicas llevan tilde aunque no lo pidan las reglas: país, baúl, María.",
+ "**Adjetivo:** dice cómo es el sustantivo y concuerda en género y número. Algunos tienen dos formas (alto, alta) y otros una (feliz, verde)."],
+'cas5-u4':[
+ "**Parónimas:** se parecen pero no son iguales: actitud / aptitud, efecto / afecto, absorber / absolver.",
+ "**División de palabras:** por sílabas y con guion. No se separan **ch, ll, rr, qu** (co-che, ca-lle, ca-rro). No dejes una vocal sola al final de la línea.",
+ "**Pronombres personales:** sustituyen al nombre: yo, tú, él, ella, nosotros, vosotros, ellos, ellas, usted."],
+'cas5-u5':[
+ "**Sinónimos:** significan lo mismo (empezar / comenzar). **Antónimos:** lo contrario (subir / bajar).",
+ "**B:** verbos en -bir (escribir; menos hervir, servir, vivir), imperfecto -aba (jugaba), bl y br (blusa, brazo). **V:** después de n (enviar), adjetivos en -ivo (activo).",
+ "**Formas no personales:** infinitivo (cantar), gerundio (cantando), participio (cantado).",
+ "**Raíz y desinencia:** cant-amos: la raíz da el significado; la desinencia, persona, número y tiempo."],
+'cas5-u6':[
+ "**Onomatopeyas:** imitan sonidos: guau, miau, tictac, ¡zas!, croac.",
+ "**G:** geo- (geografía), -gía, -gente, verbos en -ger, -gir (coger, elegir). **J:** -aje (viaje), -jero (cerrajero).",
+ "**Persona** (1.ª, 2.ª, 3.ª) y **número** (singular, plural). **Tiempo:** presente, pasado, futuro.",
+ "**Modo:** indicativo (hechos: canto), subjuntivo (deseos: que cante), imperativo (órdenes: ¡canta!)."],
+'cas5-u7':[
+ "**Simple:** una palabra (para). **Compuesta:** dos palabras unidas (paraguas, sacapuntas).",
+ "**D o z al final:** mira el plural: pared → pare**d**es, verdad → verda**d**es; luz → lu**c**es, voz → vo**c**es.",
+ "**Conjugaciones:** 1.ª en **-ar** (cantar), 2.ª en **-er** (comer), 3.ª en **-ir** (vivir)."],
+'cas5-u8':[
+ "**Compuestas:** verbo + nombre (sacacorchos), nombre + nombre (bocacalle), nombre + adjetivo (pelirrojo).",
+ "**Sonido /k/:** ca, co, cu, que, qui (casa, queso, quince); con **k** pocas palabras (kilo, kiwi). **Sonido /z/:** za, zo, zu, ce, ci (zapato, cine).",
+ "El plural de las palabras en **z** se escribe con **c**: pez → peces, lápiz → lápices.",
+ "**Regulares:** siguen el modelo (cantar → canto). **Irregulares:** cambian (ir → voy, tener → tengo, hacer → hago, querer → quiero)."],
+'cas5-u9':[
+ "**Primitiva:** no viene de otra (mar). **Derivada por prefijo:** deshacer, imposible, releer, prever.",
+ "**LL:** palabras en -illo, -illa (pasillo, ardilla) y -alle, -elle, -ello (calle, cuello).",
+ "**Y:** al final de palabra tras vocal (rey, hoy, muy) y en verbos sin ll (cayó, leyó).",
+ "**Adverbios:** lugar (aquí), tiempo (hoy), modo (bien, rápidamente), cantidad (mucho). **Enlaces:** y, o, pero, porque."],
+'cas5-u10':[
+ "**Derivadas por sufijo:** pan → panadero, flor → florista, rápida → rápidamente.",
+ "**Mayúscula:** al empezar un texto, después de punto y en nombres propios (Lucía, Júcar, Alzira).",
+ "Van en **minúscula** los días, los meses y las lenguas: lunes, marzo, valenciano.",
+ "**Oración:** sujeto (quién hace la acción; concuerda con el verbo) + predicado (lo que se dice; su núcleo es el verbo)."],
+'cas5-u11':[
+ "**Sufijos:** diminutivos (-ito, -illo), aumentativos (-ón, -azo), de oficio (-ero, -ista), de cualidad (-ía, -eza).",
+ "**Signos que cierran oraciones:** punto, interrogación, exclamación y puntos suspensivos.",
+ "En castellano **¿** y **¡** se abren al principio y se cierran al final: ¿Cómo estás? ¡Qué alegría!",
+ "**El texto:** tiene un tema, un título y párrafos ordenados."],
+'cas5-u12':[
+ "**Familia de palabras:** misma raíz (pan, panadero, panera). **Campo semántico:** mismo tema (cocina: horno, cazuela, cuchara).",
+ "**Coma:** en enumeraciones y para separar el vocativo (Marc, ven). **Dos puntos:** antes de una enumeración o de palabras textuales.",
+ "**Lenguas de España:** castellano (oficial en todo el país), catalán/valenciano, gallego y euskera (cooficiales en sus comunidades)."],
+/* ---------- Valencià 1r ESO (Emma, Construïm mons) ---------- */
+'valE1-u1':[
+ "**Substantiu:** comú o propi; concret (taula) o abstracte (amistat). Gènere i nombre: actor/actriu, poeta/poetessa, gos/gossos, braç/braços.",
+ "**Alfabet i dígrafs:** dígraf = dues lletres, un so: ny, ll, ix, rr, ss, qu, gu, l·l, tg, tj.",
+ "**Diftongs:** vocal + i/u en la mateixa síl·laba (cau-sa, fei-na, ai-gua). Si no, és hiat (ve-ï-na).",
+ "**Camp semàntic:** paraules del mateix tema. **Hiperònim** (fruita) i **hipònims** (poma, pera)."],
+'valE1-u2':[
+ "**Determinants:** article, demostratiu (este, eixe, aquell), possessiu, numeral, indefinit.",
+ "**Apostrofació:** el, la, de s'apostrofen davant de vocal o h: l'arbre, l'hora, d'aigua.",
+ "**La no s'apostrofa** davant de i, u àtones (la idea, la universitat) ni davant de a- negatiu (la anormalitat). Davant de i, u semiconsonants no s'apostrofa res: el iogurt, la iaia.",
+ "**Sinònims:** paraules de significat igual o semblant. **El teatre:** diàleg, acotacions, actes i escenes."],
+'valE1-u3':[
+ "**Adjectiu:** concorda amb el nom. Graus: positiu (alt), comparatiu (més alt que, tan alt com), superlatiu (altíssim, el més alt).",
+ "**Dièresi:** per a fer sonar la u (pingüí, qüestió) o desfer un diftong (veïna, raïm).",
+ "No porten dièresi les paraules en **-isme, -ista** ni l'infinitiu, gerundi i futur dels verbs en -uir: egoisme, egoista, construir, construint.",
+ "**Antònims:** contraris (gran/xicotet). **La poesia:** vers, estrofa, rima i ritme."],
+'valE1-u4':[
+ "**Verb:** persona, nombre, temps i mode. Temps simples (cante) i compostos (he cantat, havia cantat).",
+ "**J/G:** davant de a, o, u: j (pujar, jove). Davant de e, i: g (gent, girafa), excepte jersei, jeroglífic, Jesús.",
+ "**TJ/TG:** després de vocal: platja, viatjar, metge, rellotge.",
+ "**Parònims:** actitud / aptitud, absorbir / absoldre. **Tema:** la idea principal d'un text en una frase."],
+'valE1-u5':[
+ "**Pronoms forts:** jo, tu, ell, nosaltres... **Febles:** em, et, es, el, la, els, les, li, en, hi, ho. Substitueixen complements: el llibre → **el** llegisc; a la platja → **hi** vaig.",
+ "**Essa sonora** (sona com una abella): casa, zero, rosa. **Essa sorda:** passar, plaça, cel, sol.",
+ "Entre vocals: **s** sonora (casa) i **ss** sorda (cassola). Davant de a, o, u i a final: **ç** (plaça, braç).",
+ "**Homònims:** iguals en la forma, diferents en el significat. **Veu narrativa:** narrador en 1a o 3a persona."],
+'valE1-u6':[
+ "**Demostratius:** açò, això, allò. **Possessius:** el meu, la teua... **Indefinits:** algú, ningú, res, tothom. **Interrogatius:** qui, què, quin.",
+ "**L·l:** col·legi, il·lusió, intel·ligent, novel·la. Molts cultismes llatins: al·lusió, col·lecció.",
+ "**Polisèmia:** una paraula amb diversos significats relacionats (fulla, coll).",
+ "**Personatges:** principal, secundaris; protagonista i antagonista; plans o rodons."],
+'valE1-u7':[
+ "**Connectors:** addició (a més), contrast (però, en canvi), causa (perquè, ja que), conseqüència (per tant, per això), ordre (primer, després, finalment).",
+ "**Punt:** final d'oració. **Coma:** enumeracions, vocatius, incisos i davant de però.",
+ "**Sentit literal:** el que diuen les paraules. **Sentit figurat:** un altre significat (tindre el cap als núvols).",
+ "**Llenguatge literari:** comparació, metàfora, personificació, hipèrbole."],
+'valE1-u8':[
+ "**Preposicions:** a, de, en, amb, per, per a, sense, des de, fins a, cap a. Lloc: a/en; finalitat: per a; causa: per.",
+ "**Punt i coma (;):** separa parts llargues que ja porten comes. **Dos punts (:):** davant d'una enumeració, una cita o una explicació.",
+ "**Llenguatge no discriminatori:** paraules col·lectives (l'alumnat, el professorat, la ciutadania).",
+ "**Literatura d'idees:** textos que reflexionen o volen convéncer (assaig, faula amb moralitat)."],
+'valE1-u9':[
+ "**Adverbis:** lloc (ací, allà), temps (hui, demà), manera (bé, ràpidament), quantitat (molt), afirmació (sí, també), negació (no, tampoc), dubte (potser).",
+ "**Punts suspensius (...):** deixar una frase oberta o en suspens. **Parèntesis:** aclariments dins d'un text.",
+ "**Família de paraules:** comparteixen lexema (terra, enterrar, terrestre, terratrémol).",
+ "**Tòpics literaris:** carpe diem (aprofita el moment), locus amoenus (lloc ideal), tempus fugit (el temps fuig)."],
+/* ---------- Castellano 1.º ESO (Emma, Vicens Vives) ---------- */
+'casE1-u1':[
+ "**Relato:** narrador (1.ª o 3.ª persona), personajes, tiempo y espacio. Estructura: planteamiento, nudo y desenlace.",
+ "**Noticia:** titular, entradilla y cuerpo. Responde a qué, quién, cuándo, dónde, cómo y por qué.",
+ "Las noticias usan lenguaje objetivo y van de lo más importante a lo menos importante."],
+'casE1-u2':[
+ "**Descripción:** objetiva o subjetiva. Física (**prosopografía**), de carácter (**etopeya**) o ambas (**retrato**).",
+ "**Explicación e instrucciones:** pasos ordenados, imperativo o infinitivo, conectores de orden.",
+ "**Diálogo:** se marca con raya (—). **Estilo directo:** las palabras exactas; **indirecto:** contado con que (Dijo que vendría).",
+ "**Normas:** textos que regulan la conducta; frases claras y ordenadas."],
+'casE1-u4':[
+ "**Géneros literarios:** narrativo, lírico y dramático.",
+ "**Personajes del relato:** héroe, antagonista, ayudantes y objetos mágicos.",
+ "**Mito:** dioses y orígenes del mundo. **Leyenda:** base real con elementos fantásticos.",
+ "**Cuento:** breve, pocos personajes. **Novela:** extensa, más personajes y acciones."],
+'casE1-u5':[
+ "**Lírica:** expresa sentimientos (amor, vida, muerte) a través de un yo lírico.",
+ "**Rima consonante:** coinciden vocales y consonantes desde la tónica (camino / destino). **Asonante:** solo las vocales (casa / mala).",
+ "**Medida:** se cuentan sílabas; **sinalefa** une vocales entre palabras; verso agudo +1, esdrújulo −1.",
+ "**Estrofas:** pareado, terceto, cuarteto, redondilla, soneto (14 versos), romance (octosílabos, riman los pares)."],
+'casE1-u6':[
+ "**Texto teatral:** actos, escenas, diálogo y **acotaciones** (indicaciones entre paréntesis).",
+ "**Representación:** actores, director, público, escenografía, vestuario, iluminación.",
+ "**Géneros:** tragedia (final desgraciado), comedia (final feliz, humor), tragicomedia. Teatro musical: ópera, zarzuela, musical."],
+'casE1-u7':[
+ "**Palabra:** lexema + morfemas. Flexivos (género, número: gat-**a**-**s**) y derivativos (prefijos y sufijos: **des**-hacer, pan-**adero**).",
+ "**Sustantivo:** género y número; común/propio, concreto/abstracto, individual/colectivo.",
+ "**Determinantes:** artículos, demostrativos, posesivos, numerales, indefinidos. **Pronombres:** personales, interrogativos (qué, quién), relativos (que, quien, donde).",
+ "**Monosémicas** (un significado) y **polisémicas** (varios)."],
+'casE1-u8':[
+ "**Adjetivo:** calificativo (alto) o relacional (solar). Grados: positivo, comparativo (más alto que), superlativo (altísimo, el más alto). Apócope: buen, gran, primer.",
+ "**Verbo:** raíz + desinencias (persona, número, tiempo, modo). Conjugaciones: -ar, -er, -ir.",
+ "**Formas simples** (canto) y **compuestas** (haber + participio: he cantado).",
+ "**Haber impersonal** va en singular: **había** muchas personas (no habían), **hubo** problemas."],
+'casE1-u9':[
+ "**Adverbios:** lugar, tiempo, modo, cantidad, afirmación, negación y duda. Locuciones adverbiales: a menudo, de repente.",
+ "**Preposiciones:** a, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, para, por, según, sin, sobre, tras. **Conjunciones:** y, o, pero, porque. **Interjecciones:** ¡ay!, ¡oh!",
+ "**Enunciado:** frase (sin verbo: ¡Qué frío!) u oración (con verbo).",
+ "**Oración:** sujeto (concuerda con el verbo) + predicado. **Antónimos:** palabras de significado opuesto."],
+'casE1-u12':[
+ "**B:** -bir, -aba, bl, br. **V:** después de n, adjetivos en -ivo. **H:** hie-, hue-, y formas de haber y hacer.",
+ "**LL/Y:** -illo, -illa con ll; y al final tras vocal (rey, hoy).",
+ "**G/J:** -ger, -gir con g (coger, elegir); -aje con j (viaje); pretéritos en j (dije, trajeron). **X:** examen, extranjero, excursión.",
+ "**Tilde:** agudas, llanas y esdrújulas; en el hiato, i y u tónicas llevan tilde (país, río)."],
+/* ---------- English 1r ESO (Emma, Active Minds) ---------- */
+'engE1-intro':[
+ "**Subject pronouns:** I, you, he, she, it, we, you, they. They are always needed: **It** is red.",
+ "**Possessive adjectives** (+ noun): my, your, his, her, its, our, their. **Possessive pronouns** (alone): mine, yours, his, hers, ours, theirs.",
+ "**Saxon genitive:** the boy**'s** hair, the girls**'** school (plural en -s), the women**'s** photo (plural irregular). Amb coses: the colour **of** the pencil.",
+ "**This / these** (a prop) · **that / those** (lluny). **Wh- words:** who, what, when, where, why, which.",
+ "**To be:** I am, you are, he/she/it is. **Have got:** I/you/we/they **have got**, he/she/it **has got**. Short answers: Yes, I have. / No, she hasn't."],
+'engE1-u1':[
+ "**There is** + singular o incomptable (There is a sofa / some milk). **There are** + plural (There are two posters).",
+ "Negativa: there isn't / there aren't. Pregunta: Is there...? / Are there...? Respostes: Yes, there is. / No, there aren't.",
+ "**A** davant de so consonàntic (a uniform), **an** davant de so vocàlic (an armchair). **The** quan ja sabem de què parlem.",
+ "**Some** en afirmatives i ofertes (Would you like some tea?). **Any** en negatives i preguntes (I haven't got any chocolate)."],
+'engE1-u2':[
+ "**Present simple:** hàbits, rutines, veritats generals i horaris. I play / he play**s**.",
+ "He/she/it: **-es** després de ss, sh, ch, x, o (washes, goes); consonant + **y → -ies** (studies).",
+ "Negativa: **don't / doesn't** + verb. Pregunta: **Do / Does** + subjecte + verb? Does she like milk? Yes, she does.",
+ "**Adverbis de freqüència:** always, usually, often, sometimes, rarely, never. Van **davant del verb** però **darrere de be**: I rarely watch TV. He is usually at home."],
+'engE1-u3':[
+ "**Present continuous:** am / is / are + verb-**ing**. Accions que passen ara, accions temporals i descriure fotos.",
+ "-ing: live → liv**ing**; run → ru**nn**ing; begin → begi**nn**ing; listen → listening; travel → trave**ll**ing; lie → l**y**ing.",
+ "Expressions: now, at the moment, right now, today, these days, this week.",
+ "**Simple vs continuous:** I usually study at home, but today I'm studying at my friend's. **Verbs estàtics** (like, love, want, know, understand) no van en continuous."],
+'engE1-u4':[
+ "**Comparatiu curt:** -er + than (cheap**er** than). thin → thi**nn**er, crazy → craz**ier**, nice → nic**er**.",
+ "**Llargs (2+ síl·labes):** **more** + adjectiu + than (more dangerous than). **Igualtat:** as heavy as / not as high as.",
+ "**Superlatiu:** the -est (the smallest) / the most + adjectiu (the most elegant). Amb **in, of, on**: the best in the class.",
+ "**Irregulars:** good → better → the best; bad → worse → the worst; far → farther/further → the farthest/furthest; little → less → the least."],
+'engE1-u5':[
+ "**Can / can't** + verb: saber fer (I can swim), poder (I can call her now), permís (Can I use your phone?). No porta -s.",
+ "**Must:** obligació (You must study). **Mustn't:** prohibició (You mustn't eat in the library).",
+ "**Should / shouldn't:** consells (You should go to bed early).",
+ "**Adverbis de manera:** adjectiu + **-ly** (slowly, quietly, easily). Irregulars: good → **well**, hard, fast, high, far."],
+'engE1-u6':[
+ "**Was / were:** I/he/she/it **was**; you/we/they **were**. Negativa: wasn't / weren't. Pregunta: Was / Were + subjecte?",
+ "**There was** + singular o incomptable; **there were** + plural. There wasn't any rubbish. Were there any tables?",
+ "Expressions de passat: two weeks **ago**, **last** night/week/year, **yesterday**, in the past, at + hora, in + any, on + dia.",
+ "Respostes breus: Were you at the beach? Yes, I was. / No, I wasn't."],
+'engE1-u7':[
+ "**Past simple regular:** verb + **-ed** (visited, watched). Igual per a totes les persones.",
+ "Regles: stop → sto**pp**ed, plan → pla**nn**ed (1 vocal + 1 consonant); live → live**d**; worry → worr**ied**; prefer → prefe**rr**ed; travel → trave**ll**ed (Br.).",
+ "**Irregulars:** s'aprenen de memòria: go → went, see → saw, have → had, read → read, begin → began. El passat de have got és **had**.",
+ "Negativa: **didn't** + forma base (She didn't receive the letter). Pregunta: **Did** + subjecte + forma base? Did he buy a car? Yes, he did."],
+'engE1-u8':[
+ "**Be going to** + verb: plans i intencions (I'm going to visit Alaska) i prediccions amb proves (Look at the clouds! It's going to rain).",
+ "**Will / won't** + verb: prediccions (I think it will rain), decisions sobtades (I'm tired. I'll leave now) i fets futurs.",
+ "**Present continuous** amb valor de futur: plans fixats amb data (My grandparents are visiting us next Sunday).",
+ "Expressions: later, soon, tonight, tomorrow, next week/month/year, in an hour, one day, in the future."]
+});

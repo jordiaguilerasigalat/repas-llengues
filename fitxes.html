@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitxes per imprimir · Repàs de llengües</title>
+<meta name="theme-color" content="#d23b2a">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2033;--mute:#5d6280;--line:#c9cede;--soft:#f4f5fa;--val:#d23b2a;--cas:#7a3fd6;--eng:#2e8b3a;--c:var(--val)}
+body[data-l=cas]{--c:var(--cas)}body[data-l=eng]{--c:var(--eng)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--c);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h1{font-size:20px;margin:0 12px 0 0;font-weight:900}
+.bar select,.bar button,.bar a{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;min-height:40px;background:#fff;color:var(--ink);text-decoration:none}
+.bar label{font-weight:700;display:flex;gap:6px;align-items:center}
+.bar .go{background:#1d2033;color:#fff}
+.info{max-width:210mm;margin:14px auto 0;padding:0 8px;color:var(--mute);font-size:14px}
+.info b{color:var(--ink)}
+.page{background:#fff;width:210mm;height:297mm;overflow:hidden;margin:14px auto;padding:13mm 14mm 12mm;box-shadow:0 2px 10px rgba(0,0,0,.12);position:relative}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:4px solid var(--c);padding-bottom:6px;margin-bottom:8px}
+.hd .n{font-size:13px;font-weight:900;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.hd h2{margin:2px 0 0;font-size:19px;line-height:1.2;font-weight:900}
+.hd .who{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.hd .who div{margin-top:4px}
+.fill{display:inline-block;border-bottom:1px solid var(--ink);min-width:44mm}
+.rule{border:2px solid var(--c);border-radius:10px;padding:6px 10px;font-size:13px;margin:6px 0 10px;background:color-mix(in srgb,var(--c) 6%,#fff)}
+.rule b{color:var(--c)}
+.ex{margin:10px 0 4px;break-inside:avoid}
+.ex h3{font-size:15px;margin:0 0 6px;font-weight:800;display:flex;gap:8px}
+.ex h3 i{font-style:normal;background:var(--c);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.it{display:flex;gap:6px;align-items:baseline;min-height:26px}
+.it .ln{flex:1;border-bottom:1px solid var(--line);min-width:20mm}
+.it .k{color:var(--mute);font-size:12px;min-width:16px}
+.blank{display:inline-block;border-bottom:1px solid var(--ink);min-width:16mm;height:1em}
+.blank.s{min-width:9mm}
+.bank{border:1.5px dashed var(--line);border-radius:8px;padding:5px 9px;margin-bottom:6px;font-size:14px}
+table.cl{width:100%;border-collapse:collapse;font-size:13px}
+table.cl th{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px}
+table.cl td{border:1px solid var(--line);height:24px}
+.mt{display:grid;grid-template-columns:1fr 50px 1fr;gap:2px 0;align-items:center;font-size:14px}
+.mt .r{padding-left:6px}
+.sent{margin:3px 0;display:flex;gap:6px}
+.sent .k{color:var(--mute);font-size:12px;min-width:16px}
+.wl{border-bottom:1px solid var(--line);height:24px}
+.text{border-left:4px solid var(--c);padding:4px 10px;background:var(--soft);border-radius:0 8px 8px 0;font-size:14px;margin-bottom:6px}
+.text h4{margin:0 0 3px;font-size:15px}
+.ft{position:absolute;bottom:7mm;left:14mm;right:14mm;font-size:11px;color:var(--mute);display:flex;justify-content:space-between}
+.sol h2{font-size:20px;margin:0 0 6px}
+.page.solp{height:auto;min-height:297mm;overflow:visible;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sol .s{break-inside:avoid;margin-bottom:7px;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.sol .s b{color:var(--c)}
+.cols{columns:2;column-gap:10mm}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ .bar,.info{display:none}
+ .page{margin:0;box-shadow:none;break-after:page}
+ .page.solp{height:auto;min-height:297mm;overflow:visible}
+ .page:last-child{break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:840px){.page{width:auto;height:auto;min-height:0;margin:10px 6px;padding:16px}.ft{position:static;margin-top:12px}}
+</style>
+</head>
+<body data-l="val">
+<div class="bar">
+ <h1>Fitxes per imprimir</h1>
+ <select id="who" aria-label="Alumne"><option>Marc</option><option>Emma</option></select>
+ <select id="lang" aria-label="Llengua"><option value="val">Valencià</option><option value="cas">Castellano</option><option value="eng">English</option></select>
+ <select id="range" aria-label="Fitxes"></select>
+ <label><input type="checkbox" id="sol" checked> Solucionari</label>
+ <button class="go" id="print">Imprimeix o desa en PDF</button>
+ <a href="./">Torna a la web</a>
+</div>
+<p class="info" id="info"></p>
+<div id="out"></div>
+
+<script src="fitxes-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LN={val:'Valencià',cas:'Castellano',eng:'English'};
+const CURS={Marc:'5é de primària',Emma:'1r d\'ESO'};
+const TOTAL=50;
+const T={
+ val:{name:'Nom',date:'Data',sheet:'Fitxa',sol:'Solucionari',acc:'Copia la paraula i posa-li l\'accent si en porta',bank:'Paraules',match:'Uneix amb fletxes.',order:'Ordena les paraules i escriu la frase.',correct:'Escriu-la ben escrita.',read:'Llig el text i respon.',write:'Escriu',lines:'',pl:'Plus'},
+ cas:{name:'Nombre',date:'Fecha',sheet:'Ficha',sol:'Solucionario',acc:'Copia la palabra y ponle tilde si la lleva',bank:'Palabras',match:'Une con flechas.',order:'Ordena las palabras y escribe la frase.',correct:'Escríbela bien.',read:'Lee el texto y responde.',write:'Escribe',pl:'Plus'},
+ eng:{name:'Name',date:'Date',sheet:'Worksheet',sol:'Answer key',acc:'Copy the word',bank:'Words',match:'Match.',order:'Put the words in order and write the sentence.',correct:'Write it correctly.',read:'Read the text and answer.',write:'Write',pl:'Plus'}};
+
+/* ---------- lectura de dades ---------- */
+function parse(){const G={};let g=null,t=null;
+ for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+  if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=[];t=null;continue}
+  if(!g)continue;
+  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],plus:fl.includes('P'),rule:'',ex:[],e:[],r:[]};g.push(t);continue}
+  if(!t)continue;
+  if(ln.startsWith('> ')){t.rule+=ln.slice(2);continue}
+  const p=ln.split('|'),k=p[0];
+  if(k==='e'){t.e.push(p[1],p[2]);continue}
+  if(k==='r'){t.r.push({title:p[1],text:p[2],qs:(p[3]||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]})});continue}
+  const ex={k,ins:p[1]};
+  if(k==='c'){ex.cats=p[2].split(',');ex.items=p[3].split(';').filter(Boolean)}else ex.items=(p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
+  t.ex.push(ex)}
+ return G}
+const G=parse();
+
+/* ---------- aleatori amb llavor (les fitxes són sempre iguals) ---------- */
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=(arr,n,off)=>{if(arr.length<=n)return arr.slice();const o=[];for(let i=0;i<n;i++)o.push(arr[(off+i)%arr.length]);return o};
+const N={a:12,l:12,c:12,p:8,m:7,f:7,o:4,x:5};
+const noAcc=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
+
+/* ---------- repartiment: 50 fitxes entre els temes, en ordre ---------- */
+function plan(key){const tps=G[key]||[];const n=tps.length;const out=[];
+ tps.forEach((t,i)=>{const k=Math.floor(TOTAL/n)+(i<TOTAL%n?1:0);for(let v=0;v<k;v++)out.push({t,v,k,ti:i})});
+ return out}
+
+/* ---------- dibuix de cada tipus d'exercici ---------- */
+function exHTML(ex,v,seed,L,lang){const r=rng(seed);const n=N[ex.k]||6;
+ const pool=shuf(ex.items,rng(hash(ex.ins)));const it=take(pool,n,v*n);let h='',s='';
+ const num=(i)=>`<span class="k">${i+1}.</span>`;
+ if(ex.k==='a'){h=`<div class="grid g3">${it.map((w,i)=>`<div class="it">${num(i)}<span>${esc(noAcc(w))}</span><span class="ln"></span></div>`).join('')}</div>`;s=it.join(', ')}
+ else if(ex.k==='l'){h=`<div class="grid g3">${it.map((w,i)=>`<div class="it">${num(i)}<span>${esc(w).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank ${a.length<3?'s':''}"></span>`)}</span></div>`).join('')}</div>`;
+  s=it.map((w,i)=>`${i+1}. ${w.replace(/\[(.+?)\]/g,'$1')}`).join(' · ')}
+ else if(ex.k==='c'){const ws=shuf(it,r);const rows=Math.max(3,Math.ceil(ws.length/ex.cats.length)+1);
+  h=`<div class="bank"><b>${L.bank}:</b> ${ws.map(w=>esc(w.slice(0,w.lastIndexOf(':')))).join(' · ')}</div><table class="cl"><tr>${ex.cats.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${Array.from({length:rows},()=>`<tr>${ex.cats.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
+  s=ex.cats.map(c=>`<b>${esc(c)}:</b> ${it.filter(w=>w.slice(w.lastIndexOf(':')+1)===c).map(w=>esc(w.slice(0,w.lastIndexOf(':')))).join(', ')}`).join('; ');return [h,s]}
+ else if(ex.k==='p'){const pr=it.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});const long=pr.some(x=>x[0].length>26||x[1].length>28);
+  h=`<div class="${long?'':'grid'}">${pr.map((x,i)=>`<div class="it">${num(i)}<span>${esc(x[0])}</span><span class="ln"></span></div>`).join('')}</div>`;
+  s=pr.map((x,i)=>`${i+1}. ${esc(x[1])}`).join(' · ');return [h,s]}
+ else if(ex.k==='m'){const pr=it.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});const rs=shuf(pr.map((x,i)=>i),r);
+  h=`<div class="mt">${pr.map((x,i)=>`<div>${i+1}. ${esc(x[0])} &nbsp;●</div><div></div><div class="r">● ${String.fromCharCode(97+i)}) ${esc(pr[rs[i]][1])}</div>`).join('')}</div>`;
+  s=pr.map((x,i)=>`${i+1}-${String.fromCharCode(97+rs.indexOf(i))}`).join(' · ');return [h,s]}
+ else if(ex.k==='f'){h=it.map((x,i)=>`<div class="sent">${num(i)}<span>${esc(x).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank" style="min-width:${Math.max(14,a.length*2.6)}mm"></span>`)}</span></div>`).join('');
+  s=it.map((x,i)=>`${i+1}. ${(x.match(/\[(.+?)\]/g)||[]).map(b=>esc(b.slice(1,-1))).join(' / ')}`).join(' · ')}
+ else if(ex.k==='o'){h=it.map((x,i)=>{let w=x.replace(/[.?!]$/,'').split(' ');let sw=shuf(w,r);if(sw.join(' ')===w.join(' '))sw.reverse();return `<div class="sent">${num(i)}<span>${esc(sw.join(' / '))}</span></div><div class="wl"></div>`}).join('');s=it.map((x,i)=>`${i+1}. ${esc(x)}`).join(' · ')}
+ else if(ex.k==='x'){const pr=it.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
+  h=pr.map((x,i)=>`<div class="sent">${num(i)}<span>${esc(x[0])}</span></div><div class="wl"></div>`).join('');s=pr.map((x,i)=>`${i+1}. ${esc(x[1])}`).join(' · ');return [h,s]}
+ if(!s)s=it.map(esc).join(', ');
+ return [h,s]}
+
+function sheet(sh,num,key,L,lang,who){const t=sh.t,v=sh.v;const seed=hash(key+t.title+v);let h='',sol=[],q=0;
+ const ttl=`${t.plus?`<span style="color:var(--c)">${L.pl} · </span>`:''}${esc(t.title)}`;
+ if(t.r.length){const rd=t.r[v%t.r.length];q++;
+  h+=`<div class="ex"><h3><i>${q}</i>${L.read}</h3><div class="text"><h4>${esc(rd.title)}</h4>${esc(rd.text)}</div>${rd.qs.map((x,i)=>`<div class="sent"><span class="k">${i+1}.</span><span>${esc(x[0])}</span></div><div class="wl"></div>`).join('')}</div>`;
+  sol.push([q,rd.qs.map((x,i)=>`${i+1}. ${esc(x[1])}`).join(' · ')])}
+ const ex=t.ex;const want=t.r.length?1:3;
+ const chosen=[];for(let i=0;i<Math.min(want,ex.length);i++){const j=v*want+i;chosen.push([ex[j%ex.length],Math.floor(j/ex.length)])}
+ for(const [e,rep] of chosen){q++;const [hh,ss]=exHTML(e,rep,seed+q,L,lang);
+  h+=`<div class="ex"><h3><i>${q}</i>${esc(e.ins)}</h3>${hh}</div>`;sol.push([q,ss])}
+ if(t.e.length&&!t.r.length){q++;const pr=t.e[v%t.e.length];h+=`<div class="ex"><h3><i>${q}</i>${esc(pr)}</h3>${'<div class="wl"></div>'.repeat(6)}</div>`}
+ const page=`<section class="page"><div class="hd"><div><div class="n">${L.sheet} ${num} · ${LN[lang]}</div><h2>${ttl}</h2></div><div class="who">${esc(who)} · ${CURS[who]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div></div></div>
+  <div class="cnt">${t.rule?`<div class="rule"><b>${lang==='eng'?'Remember':lang==='cas'?'Recuerda':'Recorda'}:</b> ${esc(t.rule)}</div>`:''}${h}</div>
+  <div class="ft"><span>Repàs de llengües · ${esc(who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${TOTAL}</span></div></section>`;
+ return {page,sol:`<div class="s"><b>${L.sheet} ${num}</b> · ${esc(t.title)}<br>${sol.map(x=>`<b>${x[0]}.</b> ${x[1]}`).join('<br>')}</div>`}}
+
+function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+lang;document.body.dataset.l=lang;
+ document.querySelector('meta[name=theme-color]').content={val:'#d23b2a',cas:'#7a3fd6',eng:'#2e8b3a'}[lang];
+ const L=T[lang];const P=plan(key);const rg=$('#range').value||'all';
+ let from=1,to=P.length;if(rg!=='all'){[from,to]=rg.split('-').map(Number)}
+ const pages=[],sols=[];P.forEach((sh,i)=>{if(i+1<from||i+1>to)return;const x=sheet(sh,i+1,key,L,lang,who);pages.push(x.page);sols.push(x.sol)});
+ const units=[...new Set(P.map(x=>x.t.title))].length;
+ $('#info').innerHTML=`<b>${who}</b> · ${LN[lang]}: ${P.length} fitxes repartides entre ${units} temes, en l'ordre del llibre. Mostrant de la ${from} a la ${to}.${$('#sol').checked?' El solucionari va al final.':''}`;
+ $('#out').innerHTML=pages.join('')+($('#sol').checked?`<section class="page solp sol"><h2>${L.sol} · ${esc(who)} · ${LN[lang]}</h2><div class="cols">${sols.join('')}</div></section>`:'');
+ fit();
+ history.replaceState(null,'',`?n=${who}&l=${lang}${rg!=='all'?'&r='+rg:''}`)}
+function fit(){if(innerWidth<840)return;for(const pg of document.querySelectorAll('section.page:not(.solp)')){const c=pg.querySelector('.cnt');if(!c)continue;const lim=pg.getBoundingClientRect().height;let z=1;c.style.zoom=1;
+  const top=pg.getBoundingClientRect().top;while(z>0.7&&c.getBoundingClientRect().bottom-top>lim-50){z-=.03;c.style.zoom=z}}}
+function fillRange(){const key=$('#who').value+'|'+$('#lang').value;const P=plan(key);const o=['<option value="all">Totes (1-50)</option>'];
+ let i=0;const seen=[];P.forEach((x,j)=>{if(!seen.length||seen[seen.length-1].t!==x.t)seen.push({t:x.t,a:j+1,b:j+1});else seen[seen.length-1].b=j+1});
+ for(const s of seen)o.push(`<option value="${s.a}-${s.b}">${s.a}-${s.b} · ${esc(s.t.title.split(' · ').slice(0,2).join(' · '))}</option>`);
+ $('#range').innerHTML=o.join('')}
+const q=new URLSearchParams(location.search);
+if(q.get('n')&&['Marc','Emma'].includes(q.get('n')))$('#who').value=q.get('n');
+if(q.get('l')&&LN[q.get('l')])$('#lang').value=q.get('l');
+fillRange();if(q.get('r'))$('#range').value=q.get('r');
+$('#who').addEventListener('change',()=>{fillRange();render()});$('#lang').addEventListener('change',()=>{fillRange();render()});
+$('#range').addEventListener('change',render);$('#sol').addEventListener('change',render);
+$('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+render();
+}
+</script>
+</body>
+</html>
