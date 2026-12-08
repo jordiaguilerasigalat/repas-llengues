@@ -1,14 +1,14 @@
 // Teoria-resum de cada tema: idees clau amb exemples. Clau = llengua + nivell + "-" + id del tema (vegeu data.js).
 // Cada element és un punt. El text entre ** ** es mostra en negreta.
 window.TEORIA = {
-/* ===================== VALENCIÀ 5é ===================== */
+/* ===================== VALENCIÀ 5è ===================== */
 'val5-accent':[
  '**Síl·laba tònica:** la que pronunciem amb més força. Ca-**MI**-ó, **TAU**-la, **MÚ**-si-ca.',
  '**Agudes** (tònica l\'última). Porten accent si acaben en vocal (sofà, camió), en vocal + s (compàs) o en -en, -in (entén, Berlín). Sense accent: dimarts, paper, jardins, camins.',
  '**Planes** (tònica la penúltima). Porten accent quan NO acaben en vocal, vocal + s, -en o -in: fàcil, telèfon, plàtan, còmic. Sense accent: taula, examen, cadira, rellotge.',
  '**Esdrúixoles** (tònica l\'antepenúltima): sempre porten accent: música, pàgina, màquina, àguila.',
  '**Accent obert o tancat:** sobre a sempre és obert (à); sobre i i u sempre tancat (í, ú); sobre e i o pot ser obert (è, ò) o tancat (é, ó): cafè, cançó, només.',
- '**Truc:** primer busca la síl·laba tònica, després decideix si és aguda, plana o esdrúixola, i al final mira com acaba la paraula.'],
+ '**Truc:** primer busca la síl·laba tònica, després decidix si és aguda, plana o esdrúixola, i al final mira com acaba la paraula.'],
 'val5-bvgj':[
  '**B/V:** moltes paraules s\'escriuen igual que en castellà, però compte amb les que canvien: cavall (caballo), govern (gobierno), advocat (abogado), haver (haber), rebre (recibir), saber (saber, igual).',
  '**Després de m** s\'escriu b (també, combat) i **després de n**, v (enviar, invent).',
@@ -30,14 +30,14 @@ window.TEORIA = {
 'val5-verb5':[
  '**Tres conjugacions:** 1a en -ar (cantar), 2a en -re/-er (beure, témer), 3a en -ir (dormir, llegir).',
  '**Present de cantar:** jo cante, tu cantes, ell/ella canta, nosaltres cantem, vosaltres canteu, ells/elles canten.',
- '**Passat perifràstic:** vaig, vas, va, vam, vau, van + infinitiu: vaig cantar, vam eixir. També existeix el passat simple: cantí, cantares…',
+ '**Passat perifràstic:** vaig, vas, va, vam, vau, van + infinitiu: vaig cantar, vam eixir. També existix el passat simple: cantí, cantares…',
  '**Futur:** infinitiu + é, às, à, em, eu, an: cantaré, cantaràs, cantarà, cantarem, cantareu, cantaran.',
  '**Verbs irregulars freqüents:** anar (vaig, vas, va), ser (sóc, eres, és, som, sou, són), tindre (tinc, tens, té), fer (faig, fas, fa).',
  '**Compte:** en valencià "tu cantes" (amb e), en castellà "tú cantas" (amb a).'],
 'val5-lexic5':[
  '**Sinònims:** paraules que signifiquen el mateix o quasi: content / alegre, faena / treball.',
  '**Antònims:** paraules de significat contrari: alt / baix, obrir / tancar, eixir / entrar.',
- '**Família de paraules:** comparteixen l\'arrel o lexema: mar, mariner, marítim, submarí.',
+ '**Família de paraules:** compartixen l\'arrel o lexema: mar, mariner, marítim, submarí.',
  '**Camp semàntic:** paraules del mateix tema però sense arrel comuna: poma, pera, taronja (fruites).',
  '**Diccionari:** les paraules estan per ordre alfabètic; busca l\'infinitiu dels verbs i el masculí singular dels adjectius.'],
 'val5-trad5':[
@@ -47,16 +47,16 @@ window.TEORIA = {
  '**Consell:** llig en valencià cada dia; és la millor manera d\'aprendre vocabulari.'],
 'val5-lec5':[
  '**Abans de llegir:** mira el títol i pensa de què pot tractar.',
- '**Mentre llegeixes:** busca qui, què, on, quan i per què.',
+ '**Mentre llegixes:** busca qui, què, on, quan i per què.',
  '**Paraules noves:** intenta entendre-les pel context de la frase.',
  '**Després:** explica amb les teues paraules la idea principal.'],
-/* ===================== VALENCIÀ 6é ===================== */
+/* ===================== VALENCIÀ 6è ===================== */
 'val6-febles6':[
- '**Què són:** paraules curtes que substitueixen altres paraules perquè no les repetim: Tinc el llibre → **El** tinc.',
+ '**Què són:** paraules curtes que substituïxen altres paraules perquè no les repetim: Tinc el llibre → **El** tinc.',
  '**Masculí:** el / els (el llibre → el tinc; els llibres → els tinc). Davant de vocal: l\' (l\'he llegit).',
  '**Femení:** la / les (la poma → la menge; les pomes → les menge). Davant de vocal: l\' (l\'he vista).',
- '**Hi:** substitueix un lloc: Vaig al parc → Hi vaig.',
- '**En:** substitueix una quantitat o una cosa sense article: Tinc dos germans → En tinc dos; Vols pa? → Sí, en vull.',
+ '**Hi:** substituïx un lloc: Vaig al parc → Hi vaig.',
+ '**En:** substituïx una quantitat o una cosa sense article: Tinc dos germans → En tinc dos; Vols pa? → Sí, en vull.',
  '**Posició:** davant del verb conjugat (el tinc) i darrere de l\'infinitiu, gerundi o imperatiu (vull comprar-lo, mira-la).'],
 'val6-subjecte6':[
  '**Oració:** conjunt de paraules amb sentit complet i un verb conjugat.',
@@ -88,7 +88,7 @@ window.TEORIA = {
  '**Adjectiu o adverbi?** L\'adjectiu acompanya un nom i concorda (cotxe ràpid, moto ràpida); l\'adverbi acompanya un verb i no canvia (corre ràpidament).',
  '**Truc:** prova de canviar el gènere o el nombre: si canvia, és variable.'],
 'valE1-diacritic':[
- '**Què és:** accent que distingeix dues paraules que s\'escriuen igual però tenen significat diferent.',
+ '**Què és:** accent que distingix dues paraules que s\'escriuen igual però tenen significat diferent.',
  '**És / es:** és (verb ser: Ella és alta) / es (pronom: Es renta).',
  '**Més / mes:** més (quantitat: vull més) / mes (de l\'any: el mes de maig).',
  '**Sí / si:** sí (afirmació: Sí, vinc) / si (condició: Si plou, no isc).',
@@ -99,7 +99,7 @@ window.TEORIA = {
  '**L\'article la** s\'apostrofa davant de vocal o h: l\'àvia, l\'hora, l\'escola. EXCEPCIONS (no s\'apostrofa): davant de i, u àtones (la idea, la universitat, la història, la unitat, la humitat); davant del prefix negatiu a- (la anormalitat, la asimetria); davant de la una (hora): És la una.',
  '**La preposició de** s\'apostrofa davant de vocal o h: d\'aigua, d\'Alacant, d\'hivern.',
  '**I/U semiconsonants:** quan i, u (o hi, hu) van seguides de vocal i sonen com a consonant, NO s\'apostrofa res: el iogurt, la iaia, el iot, de iode, el hiat, la hiena.',
- '**Sigles:** s\'apostrofen si es llegeixen com una paraula que comença per vocal: l\'ONU, l\'IVA, l\'ESO.',
+ '**Sigles:** s\'apostrofen si es llegixen com una paraula que comença per vocal: l\'ONU, l\'IVA, l\'ESO.',
  '**Pronoms febles:** me, te, se, ne, el, la s\'apostrofen davant de verb que comença per vocal: m\'agrada, t\'estime, s\'ha perdut, n\'hi ha, l\'he vist. Darrere de verb: compra\'l, mira\'m (si el verb acaba en vocal).',
  '**Contraccions:** a, de, per + el / els = al, del, pel, als, dels, pels. Però si l\'article s\'apostrofa, no hi ha contracció: a l\'home, de l\'hort.'],
 'valE1-formacio':[
@@ -275,7 +275,7 @@ window.TEORIA = {
  '**Texto argumentativo:** tesis + argumentos + conclusión.',
  '**Tipos de argumentos:** datos, ejemplos, autoridad, experiencia personal.',
  '**Conectores:** además, sin embargo, por tanto, en conclusión.'],
-/* ===================== ENGLISH 5é ===================== */
+/* ===================== ENGLISH 5è ===================== */
 'eng5-presents':[
  '**Present simple:** hàbits i rutines: I play, you play, he/she/it play**s**. Negativa: don\'t / doesn\'t + verb. Pregunta: Do / Does…?',
  '**Ortografia de la 3a persona:** watch → watches, go → goes, study → studies, have → has.',
@@ -309,7 +309,7 @@ window.TEORIA = {
  '**Read twice:** primer per a entendre la idea general, després per als detalls.',
  '**Wh- questions:** who (qui), what (què), where (on), when (quan), why (per què), how (com).',
  '**Respon amb frases curtes** copiant les paraules clau del text.'],
-/* ===================== ENGLISH 6é ===================== */
+/* ===================== ENGLISH 6è ===================== */
 'eng6-pastsimple':[
  '**Regulars:** verb + -ed: played, watched. Ortografia: study → studied, stop → stopped, like → liked.',
  '**Irregulars:** cal aprendre-les: go → went, have → had, see → saw, eat → ate, buy → bought, come → came, make → made.',
@@ -317,7 +317,7 @@ window.TEORIA = {
  '**Be:** I / he / she / it was; you / we / they were.',
  '**Paraules clau:** yesterday, last week, ago, in 2020.'],
 'eng6-goingto':[
- '**Going to:** plans i intencions, i prediccions que veiem venir.',
+ '**Going to:** plans i intencions, i prediccions que veiem vindre.',
  '**Forma:** am / is / are + going to + verb: I\'m going to visit my grandma.',
  '**Negativa:** I\'m not / She isn\'t going to… **Pregunta:** Are you going to…?',
  '**Paraules clau:** tomorrow, next week, tonight, this weekend.'],
@@ -385,12 +385,12 @@ window.TEORIA = {
 'engE2-lecE2':[
  '**Textos d\'opinió i divulgació:** identifica la idea principal i les causes i conseqüències.',
  '**Connectors:** as a result, however, therefore, although, in addition.',
- '**Vocabulari nou:** dedueix pel context abans de mirar el diccionari.']
+ '**Vocabulari nou:** deduïx pel context abans de mirar el diccionari.']
 };
 
-/* ===== Temes per unitats (5é primària i 1r ESO) ===== */
+/* ===== Temes per unitats (5è primària i 1r ESO) ===== */
 Object.assign(window.TEORIA,{
-/* ---------- Valencià 5é (Marc) ---------- */
+/* ---------- Valencià 5è (Marc) ---------- */
 'val5-u1':[
  "**Diccionari:** les paraules van per ordre alfabètic; si la primera lletra és igual, mira la segona (mar, marc, mare). Cada entrada té un o més significats.",
  "**Síl·laba tònica:** la que sona més forta: ca-**mi**-ó, **tau**-la, **mú**-si-ca.",
@@ -407,9 +407,9 @@ Object.assign(window.TEORIA,{
  "**Adjectiu:** diu com és el nom i concorda en gènere i nombre (casa **blanca**, gossos **grossos**). Alguns tenen dues formes (alt, alta) i altres una (feliç, gran, jove)."],
 'val5-u4':[
  "**Parònims:** paraules quasi iguals amb significats diferents: prendre / pendre, actitud / aptitud, paret / parent.",
- "**Partició de paraules:** es parteix per síl·labes amb guionet. No se separen **ny, ll, ix, qu, gu** (mun-ta-nya, ca-vall).",
+ "**Partició de paraules:** es partix per síl·labes amb guionet. No se separen **ny, ll, ix, qu, gu** (mun-ta-nya, ca-vall).",
  "Sí que se separen **rr, ss, tz, tg, tj, l·l**: car-ro, pas-sar, dot-ze, met-ge, plat-ja, col-legi. No deixes una vocal sola al final de línia.",
- "**Pronoms personals:** substitueixen el nom: jo, tu, ell, ella, nosaltres, vosaltres, ells, elles, vosté."],
+ "**Pronoms personals:** substituïxen el nom: jo, tu, ell, ella, nosaltres, vosaltres, ells, elles, vosté."],
 'val5-u5':[
  "**Sinònims:** volen dir el mateix (content / alegre). **Antònims:** volen dir el contrari (alt / baix, obrir / tancar).",
  "**B i v:** compte amb les que canvien respecte al castellà: cavall, govern, advocat, haver, núvol, rebre, saber, treball.",
@@ -429,12 +429,12 @@ Object.assign(window.TEORIA,{
  "**Formació de compostes:** verb + nom (rentaplats, llevataps), nom + adjectiu (capgròs); algunes porten guionet (gira-sol, para-sol).",
  "**C o g a final:** darrere de vocal s'escriu **c** (amic → amiga, groc → groga, sec).",
  "Darrere de **n** o **r**, s'escriu **g** si el derivat porta g: fang (fangós), llarg (llarga), sang, amarg (amarga).",
- "**Verbs regulars:** segueixen el model (cantar → cante). **Irregulars:** canvien l'arrel: anar (vaig), fer (faig), tindre (tinc), ser (sóc), poder (puc), voler (vull)."],
+ "**Verbs regulars:** seguixen el model (cantar → cante). **Irregulars:** canvien l'arrel: anar (vaig), fer (faig), tindre (tinc), ser (sóc), poder (puc), voler (vull)."],
 'val5-u9':[
  "**Primitiva:** no ve de cap altra (mar, fer). **Derivada per prefix:** prefix + paraula: desfer, impossible, inútil, rellegir, preveure.",
  "**L·l (ela geminada):** les dues l sonen: col·legi, il·lusió, novel·la, pel·lícula, intel·ligent. No la confongues amb **l** (sala) ni amb **ll** (illa).",
  "**Adverbis:** no canvien. De lloc (ací, allà), temps (hui, demà, sempre), manera (bé, ràpidament), quantitat (molt, poc).",
- "**Enllaços:** uneixen paraules i oracions: i, o, però, perquè."],
+ "**Enllaços:** unixen paraules i oracions: i, o, però, perquè."],
 'val5-u10':[
  "**Derivades per sufix:** paraula + sufix: pa → panet, flor → florista, fort → fortament.",
  "**Apostrofació:** el, la i de s'apostrofen davant de vocal o h: l'arbre, l'hora, d'aigua. La **no** s'apostrofa davant de i, u àtones: la idea, la universitat.",
@@ -446,7 +446,7 @@ Object.assign(window.TEORIA,{
  "En valencià l'interrogant i l'exclamació **només es posen al final**: Com et dius? Quina sort!",
  "**El text:** té un tema, un títol i paràgrafs ordenats; les oracions estan relacionades entre si."],
 'val5-u12':[
- "**Família de paraules:** comparteixen l'arrel: mar, mariner, marítim, submarí.",
+ "**Família de paraules:** compartixen l'arrel: mar, mariner, marítim, submarí.",
  "**Camp semàntic:** paraules del mateix tema encara que no s'assemblen: cuina → cassola, forn, cullera.",
  "**Coma:** en enumeracions (pomes, peres i plàtans) i per a separar el vocatiu (Marc, vine). **Dos punts:** abans d'una enumeració o de paraules dites per algú.",
  "**El valencià** és la llengua pròpia de la Comunitat Valenciana i és oficial junt amb el castellà. Ve del llatí, com el castellà, el francés o l'italià."],
@@ -528,7 +528,7 @@ Object.assign(window.TEORIA,{
  "**TJ/TG:** després de vocal: platja, viatjar, metge, rellotge.",
  "**Parònims:** actitud / aptitud, absorbir / absoldre. **Tema:** la idea principal d'un text en una frase."],
 'valE1-u5':[
- "**Pronoms forts:** jo, tu, ell, nosaltres... **Febles:** em, et, es, el, la, els, les, li, en, hi, ho. Substitueixen complements: el llibre → **el** llegisc; a la platja → **hi** vaig.",
+ "**Pronoms forts:** jo, tu, ell, nosaltres... **Febles:** em, et, es, el, la, els, les, li, en, hi, ho. Substituïxen complements: el llibre → **el** llegisc; a la platja → **hi** vaig.",
  "**Essa sonora** (sona com una abella): casa, zero, rosa. **Essa sorda:** passar, plaça, cel, sol.",
  "Entre vocals: **s** sonora (casa) i **ss** sorda (cassola). Davant de a, o, u i a final: **ç** (plaça, braç).",
  "**Homònims:** iguals en la forma, diferents en el significat. **Veu narrativa:** narrador en 1a o 3a persona."],
@@ -550,7 +550,7 @@ Object.assign(window.TEORIA,{
 'valE1-u9':[
  "**Adverbis:** lloc (ací, allà), temps (hui, demà), manera (bé, ràpidament), quantitat (molt), afirmació (sí, també), negació (no, tampoc), dubte (potser).",
  "**Punts suspensius (...):** deixar una frase oberta o en suspens. **Parèntesis:** aclariments dins d'un text.",
- "**Família de paraules:** comparteixen lexema (terra, enterrar, terrestre, terratrémol).",
+ "**Família de paraules:** compartixen lexema (terra, enterrar, terrestre, terratrémol).",
  "**Tòpics literaris:** carpe diem (aprofita el moment), locus amoenus (lloc ideal), tempus fugit (el temps fuig)."],
 /* ---------- Castellano 1.º ESO (Emma) ---------- */
 'casE1-u1':[

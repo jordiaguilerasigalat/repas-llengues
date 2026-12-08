@@ -62,11 +62,11 @@ m|Ella ___ una germana. (tindre)|té|te;tens|Jo tinc, tu tens, ella té.
 w|Escriu el present de "parlar" amb nosaltres|parlem|Nosaltres parlem.
 
 ## val|5|voc|lexic5|Sinònims, antònims i famílies de paraules
-> Sinònims: signifiquen el mateix (content, alegre). Antònims: signifiquen el contrari (alt, baix). Família de paraules: comparteixen l'arrel (mar, mariner, marítim).
-m|Contrari de "obrir"|tancar|eixir;tirar|
-m|Contrari de "eixir"|entrar|anar;caure|
-m|Sinònim de "faena"|treball|joc;festa|
-m|Sinònim de "xiquet"|nen|home;vell|
+> Sinònims: signifiquen el mateix (content, alegre). Antònims: signifiquen el contrari (alt, baix). Família de paraules: compartixen l'arrel (mar, mariner, marítim).
+m|Contrari de "obrir"|tancar|empényer;girar;apagar|Són verbs. Obrir i tancar són antònims.
+m|Contrari de "eixir"|entrar|tornar;quedar;córrer|Són verbs. Eixir i entrar són antònims.
+m|Sinònim de "faena"|treball|descans;horari;viatge|Són noms. Faena i treball volen dir el mateix.
+m|Sinònim de "xiquet"|infant|jove;alumne;nebot|Són noms. Xiquet i infant volen dir el mateix.
 m|Quina NO és de la família de "mar"?|marró|mariner;marítim|Marró és un color: no ve de mar.
 m|Quina NO és de la família de "pa"?|pare|panet;empanada|Panet i empanada venen de pa.
 m|Què vol dir "tindre son"?|voler dormir|tindre gana;estar malalt|
@@ -85,7 +85,7 @@ w|tijeras|tisores|
 w|almohada|coixí|
 
 ## val|5|lec|lec5|Lectura: L'excursió a la muntanya
-t|L'excursió a la muntanya|Divendres passat, la classe de 5é va anar d'excursió a la muntanya. Eixírem de l'escola a les nou del matí amb l'autobús. Quan arribàrem, la mestra ens va explicar que havíem de caminar per una senda estreta i no eixir del camí. A mitjan matí vam esmorzar al costat d'una font d'aigua fresca. Després, Pau va veure un esquirol que pujava per un pi i tots el miràrem en silenci perquè no s'espantara. A la vesprada tornàrem cansats, però molt contents.
+t|L'excursió a la muntanya|Divendres passat, la classe de 5è va anar d'excursió a la muntanya. Eixírem de l'escola a les nou del matí amb l'autobús. Quan arribàrem, la mestra ens va explicar que havíem de caminar per una senda estreta i no eixir del camí. A mitjan matí vam esmorzar al costat d'una font d'aigua fresca. Després, Pau va veure un esquirol que pujava per un pi i tots el miràrem en silenci perquè no s'espantara. A la vesprada tornàrem cansats, però molt contents.
 m|Quin dia van anar d'excursió?|divendres|dissabte;dilluns|
 m|On van esmorzar?|al costat d'una font|dins de l'autobús;dalt d'un pi|
 m|Per què van mirar l'esquirol en silenci?|perquè no s'espantara|perquè dormia;perquè la mestra estava enfadada|
@@ -93,10 +93,10 @@ m|Què vol dir "estreta" en el text?|que no és ampla|que és molt llarga;que fa
 m|Com tornaren?|cansats però contents|tristos i avorrits;mullats per la pluja|
 
 ## val|6|gra|febles6|Els pronoms febles
-> Els pronoms febles substitueixen paraules per no repetir-les. El llibre → el (el llegisc); la poma → la (la menge); els llibres → els; les pomes → les. Un lloc → hi (vaig al parc → hi vaig). Una quantitat → en (tinc dos germans → en tinc dos).
+> Els pronoms febles substituïxen paraules per no repetir-les. El llibre → el (el llegisc); la poma → la (la menge); els llibres → els; les pomes → les. Un lloc → hi (vaig al parc → hi vaig). Una quantitat → en (tinc dos germans → en tinc dos).
 m|Tens el llibre? Sí, ___ tinc.|el|la;en|Llibre és masculí singular: el.
-m|Vas a la piscina? Sí, ___ vaig.|hi|en;la|Hi substitueix un lloc.
-m|Quantes germanes tens? ___ tinc dues.|En|Les;Hi|En substitueix una quantitat.
+m|Vas a la piscina? Sí, ___ vaig.|hi|en;la|Hi substituïx un lloc.
+m|Quantes germanes tens? ___ tinc dues.|En|Les;Hi|En substituïx una quantitat.
 m|Compres les taronges? Sí, ___ compre.|les|els;la|Taronges és femení plural: les.
 m|Mires la pel·lícula? Sí, ___ mire.|la|el;en|Pel·lícula és femení singular: la.
 o|Ordena la frase|Demà en comprarem tres|
@@ -121,9 +121,9 @@ m|Quantes síl·labes té "veïna"?|3|2;4|Ve-ï-na.
 ## val|6|voc|frases6|Frases fetes i paraules polisèmiques
 > Les frases fetes no es poden entendre paraula per paraula: "ploure a bots i barrals" vol dir ploure molt. Una paraula polisèmica té diversos significats: fulla (d'arbre, de paper, de ganivet).
 m|"Ploure a bots i barrals" vol dir...|ploure molt|ploure poc;fer sol|
-m|"Estar en la lluna" vol dir...|estar distret|ser astronauta;estar trist|
+m|"Estar en la lluna" vol dir...|estar distret|estar cansat;estar trist|
 m|"Costar un ull de la cara" vol dir...|ser molt car|fer mal;ser molt barat|
-m|"Tindre la mosca darrere l'orella" vol dir...|sospitar alguna cosa|tindre un insecte;estar cansat|
+m|"Tindre la mosca darrere l'orella" vol dir...|sospitar alguna cosa|tindre por;estar cansat|
 m|"Fer el ronser" vol dir...|no voler treballar|córrer molt;riure's de tot|
 m|En quina frase "fulla" és part d'un arbre?|Ha caigut una fulla del taronger.|Escriu en una fulla de paper.;La fulla del ganivet talla molt.|
 
@@ -132,7 +132,7 @@ t|El far|Al final del port hi ha un far blanc i roig. Fa molts anys, quan no hi 
 m|Per a què servia el far?|per a guiar els pescadors de nit|per a pescar;per a guardar barques|
 m|Per què ja no cal el faroner?|perquè el far funciona sol|perquè el far s'ha trencat;perquè ja no hi ha barques|
 m|Què és ara el far?|un museu|una escola;una casa|
-m|Què vol dir "tempesta"?|temps amb vent i pluja forts|dia de sol;festa del poble|
+m|Què vol dir "tempesta"?|temps amb vent i pluja forts|pluja fina i curta;vent suau i núvols|
 
 ## val|E1|gra|categories|Categories gramaticals
 > Nom (casa), adjectiu (blau), determinant (el, este, dos), pronom (ella, ho), verb (córrer), adverbi (ràpidament, ací), preposició (a, de, amb), conjunció (i, però, perquè).
@@ -144,7 +144,7 @@ m|En "Ella ho sap", "ella" és...|pronom|determinant;nom|
 m|En "la casa blanca", "blanca" és...|adjectiu|nom;adverbi|
 
 ## val|E1|ort|diacritic|L'accent diacrític
-> Distingeix paraules que s'escriuen igual: és (verb ser) / es (pronom); més (quantitat) / mes (de l'any); sí (afirmació) / si (condició); té (verb tindre) / te (pronom); són (verb ser) / son (ganes de dormir).
+> Distingix paraules que s'escriuen igual: és (verb ser) / es (pronom); més (quantitat) / mes (de l'any); sí (afirmació) / si (condició); té (verb tindre) / te (pronom); són (verb ser) / son (ganes de dormir).
 m|La meua germana ___ dos gats.|té|te;tè|Té, del verb tindre.
 m|___ vens, avisa'm.|Si|Sí;Sì|Si condicional: sense accent.
 m|Vull un poc ___ de sopa.|més|mes;mès|Més de quantitat.
@@ -164,7 +164,7 @@ m|___ iaia|la|l';el|I semiconsonant: la iaia.
 m|___ hivern|l'|el;la|El masculí s'apostrofa sempre davant de vocal o h: l'hivern.
 m|És ___ una del migdia.|la|l';les|"La una" (hora) no s'apostrofa.
 m|___ anormalitat|la|l';el|Davant del prefix negatiu a-, la no s'apostrofa.
-m|___ ONU|l'|la;el|Les sigles que es llegeixen com una paraula s'apostrofen: l'ONU.
+m|___ ONU|l'|la;el|Les sigles que es llegixen com una paraula s'apostrofen: l'ONU.
 m|Un got ___ aigua|d'|de;del|De s'apostrofa davant de vocal: d'aigua.
 m|Un got ___ iogurt|de|d';del|Davant de i semiconsonant no s'apostrofa: de iogurt.
 m|___ agrada la música.|M'|Me;Em|Me s'apostrofa davant de vocal: m'agrada.
@@ -221,7 +221,7 @@ m|En "Ho va fer amb molta cura", "amb molta cura" és...|CC de manera|CC de temp
 ## val|E2|gra|febles2|Pronoms febles: CD, CI, ho, en i hi
 > CD masculí: el, els; femení: la, les; neutre (una oració, açò): ho. CI: li (singular), els (plural). En: CD indeterminat o complement amb "de". Hi: lloc i altres complements.
 m|Escriuré a la meua cosina → ___ escriuré.|Li|La;L'|CI singular: li.
-m|Sabies que plouria? No, no ___ sabia.|ho|el;la|Ho substitueix una oració.
+m|Sabies que plouria? No, no ___ sabia.|ho|el;la|Ho substituïx una oració.
 m|Pense en les vacances → ___ pense.|Hi|En;Les|Pensar en: hi.
 m|Vols pa? Sí, ___ vull.|en|el;hi|Pa, sense determinant: en.
 m|Telefonaré als meus pares → ___ telefonaré.|Els|Li;Les|CI plural: els.
@@ -247,7 +247,7 @@ m|Quantes síl·labes mètriques té "La nit és fosca i freda"?|6|7;8|La-nit-é
 t|Més bicis, menys cotxes|Moltes ciutats estan llevant carrils als cotxes per a fer carrils bici. Hi ha qui pensa que això complica la circulació, però les dades són clares: on hi ha més bicicletes, l'aire és més net i hi ha menys soroll. A més, anar en bici és un exercici diari que millora la salut. Per tant, apostar per la bicicleta no és una moda: és una inversió en el futur de tots.
 m|Quin tipus de text és?|argumentatiu|narratiu;instructiu|
 m|Quina és la tesi (l'opinió principal)?|Cal apostar per la bicicleta a les ciutats.|Els cotxes contaminen poc.;Les bicis són una moda.|
-m|Quin connector introdueix la conclusió?|Per tant|A més;però|
+m|Quin connector introduïx la conclusió?|Per tant|A més;però|
 m|Quin argument contrari esmenta?|que complica la circulació|que les bicis són cares;que fa massa calor|
 
 ## cas|5|ort|acento|Acentuación: agudas, llanas y esdrújulas
@@ -290,12 +290,12 @@ m|"Comeremos" está en...|futuro|presente;pasado|
 
 ## cas|5|voc|vocab5|Sinónimos, antónimos y familias
 > Sinónimos: significan lo mismo (empezar, comenzar). Antónimos: lo contrario (subir, bajar). Familia de palabras: comparten la raíz (pan, panadero, panadería).
-m|Contrario de "subir"|bajar|saltar;correr|
-m|Sinónimo de "empezar"|comenzar|terminar;parar|
-m|Sinónimo de "veloz"|rápido|lento;alto|
+m|Contrario de "subir"|bajar|caer;saltar;parar|Son verbos. Subir y bajar son antónimos.
+m|Sinónimo de "empezar"|comenzar|continuar;probar;preparar|Son verbos. Empezar y comenzar significan lo mismo.
+m|Sinónimo de "veloz"|rápido|fuerte;largo;valiente|Son adjetivos. Veloz y rápido significan lo mismo.
 m|¿Qué significa "madrugar"?|levantarse temprano|acostarse tarde;comer mucho|
 m|¿Cuál NO es de la familia de "pan"?|pantalón|panadero;panadería|
-m|Contrario de "generoso"|tacaño|amable;simpático|
+m|Contrario de "generoso"|tacaño|tímido;serio;orgulloso|Son adjetivos. Generoso y tacaño son antónimos.
 
 ## cas|5|esc|trad5|Escribe en castellano
 > Cuidado con las palabras que cambian mucho del valenciano al castellano.

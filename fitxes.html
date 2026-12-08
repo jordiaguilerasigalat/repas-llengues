@@ -77,7 +77,7 @@ table.cl td{border:1px solid var(--line);height:24px}
  <select id="lang" aria-label="Llengua"><option value="val">Valencià</option><option value="cas">Castellano</option><option value="eng">English</option></select>
  <select id="range" aria-label="Fitxes"></select>
  <label><input type="checkbox" id="sol" checked> Solucionari</label>
- <button class="go" id="print">Imprimeix o desa en PDF</button>
+ <button class="go" id="print">Imprimix o guarda en PDF</button>
  <a href="./">Torna a la web</a>
 </div>
 <p class="info" id="info"></p>
@@ -90,10 +90,10 @@ table.cl td{border:1px solid var(--line);height:24px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LN={val:'Valencià',cas:'Castellano',eng:'English'};
-const CURS={Marc:'5é de primària',Emma:'1r d\'ESO'};
+const CURS={Marc:'5è de primària',Emma:'1r d\'ESO'};
 const TOTAL=50;
 const T={
- val:{name:'Nom',date:'Data',sheet:'Fitxa',sol:'Solucionari',acc:'Copia la paraula i posa-li l\'accent si en porta',bank:'Paraules',match:'Uneix amb fletxes.',order:'Ordena les paraules i escriu la frase.',correct:'Escriu-la ben escrita.',read:'Llig el text i respon.',write:'Escriu',lines:'',pl:'Plus'},
+ val:{name:'Nom',date:'Data',sheet:'Fitxa',sol:'Solucionari',acc:'Copia la paraula i posa-li l\'accent si en porta',bank:'Paraules',match:'Unix amb fletxes.',order:'Ordena les paraules i escriu la frase.',correct:'Escriu-la ben escrita.',read:'Llig el text i respon.',write:'Escriu',lines:'',pl:'Plus'},
  cas:{name:'Nombre',date:'Fecha',sheet:'Ficha',sol:'Solucionario',acc:'Copia la palabra y ponle tilde si la lleva',bank:'Palabras',match:'Une con flechas.',order:'Ordena las palabras y escribe la frase.',correct:'Escríbela bien.',read:'Lee el texto y responde.',write:'Escribe',pl:'Plus'},
  eng:{name:'Name',date:'Date',sheet:'Worksheet',sol:'Answer key',acc:'Copy the word',bank:'Words',match:'Match.',order:'Put the words in order and write the sentence.',correct:'Write it correctly.',read:'Read the text and answer.',write:'Write',pl:'Plus'}};
 
@@ -111,7 +111,7 @@ function parse(){const G={};let g=null,t=null;
   if(k==='e'){t.e.push(p[1],p[2]);continue}
   if(k==='r'){t.r.push({title:p[1],text:p[2],qs:(p[3]||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]})});continue}
   const ex={k,ins:p[1]};
-  if(k==='c'){ex.cats=p[2].split(',');ex.items=p[3].split(';').filter(Boolean)}else ex.items=(p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
+  if(k==='c'){ex.cats=p[2].split(',');ex.items=p[3].split(';').filter(Boolean)}else ex.items=(p[2]||'').split(';').map(s=>s.trim().replace(/\{[^}]*\}|#\w+$/g,'')).filter(Boolean);
   t.ex.push(ex)}
  return G}
 const G=parse();

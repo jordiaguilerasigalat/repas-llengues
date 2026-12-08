@@ -2,11 +2,11 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612082300">
+<meta name="app-version" content="202612090000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
-<meta name="description" content="Repàs de valencià, castellà i anglés per a 5é i 6é de primària i 1r i 2n d'ESO, amb repetició espaiada, listening i mode errades.">
+<meta name="description" content="Repàs de valencià, castellà i anglés per a 5è i 6è de primària i 1r i 2n d'ESO, amb repetició espaiada, listening i mode errades.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -19,7 +19,7 @@
 <style>
 /* VOICE: un quadern escolar alegre i ordenat; frases curtes, en valencià.
    IDEA: tres quaderns de colors (un per llengua) i fulls de pauta on es fan els exercicis.
-   PICTURE: la sessió d'avui com una pila de quaderns; l'exercici és el full ratllat amb marge roig.
+   PICTURE: la sessió de hui com una pila de quaderns; l'exercici és el full ratllat amb marge roig.
    COLOUR: valencià roig, castellà violeta, anglés verd; fons blanc, tinta fosca.
    TYPE: Nunito arrodonida; títols 900, cos 17px. LAYOUT: capçalera del color de la llengua, columna de 1100px. */
 :root{--bg:#fff;--ink:#1d2033;--mute:#5d6280;--line:#e4e6ef;--paper:#fff;--soft:#f4f5fa;--rule:#e7ecf8;--margin:#f2b5ae;
@@ -265,8 +265,8 @@ footer{padding-bottom:80px}
   <div class="hero">
    <div class="card today">
     <div>
-     <h2>Sessió d'avui</h2>
-     <p id="todayTxt">10 preguntes de les tres llengües, uns 5 minuts.</p>
+     <h2>Sessió de hui</h2>
+     <p id="todayTxt">10 preguntes, uns 5 minuts.</p>
      <div class="lenrow" id="lenRow"></div>
      <div class="row"><button class="btn" id="goDaily">Comença</button><button class="btn alt" id="goErr">Les meues errades</button></div>
     </div>
@@ -311,7 +311,7 @@ footer{padding-bottom:80px}
 
  <section id="report" hidden>
   <div class="sheet rep">
-   <div class="qtop"><span class="qlabel">Informe per a pares</span><span class="row" id="repBtns"><button class="btn alt" id="repPrint" style="min-height:44px;padding:6px 14px">Imprimeix</button><button class="btn alt" id="repBack" style="min-height:44px;padding:6px 14px">Torna</button></span></div>
+   <div class="qtop"><span class="qlabel">Informe per a pares</span><span class="row" id="repBtns"><button class="btn alt" id="repPrint" style="min-height:44px;padding:6px 14px">Imprimix</button><button class="btn alt" id="repBack" style="min-height:44px;padding:6px 14px">Torna</button></span></div>
    <div id="repOut"></div>
   </div>
  </section>
@@ -353,7 +353,7 @@ footer{padding-bottom:80px}
    <div class="qtop"><span class="qlabel" id="thLabel"></span><button class="btn alt" id="thBack" style="min-height:44px;padding:6px 14px">Torna</button></div>
    <h2 class="q" id="thTitle" style="margin-top:14px"></h2>
    <ul class="th" id="thList"></ul>
-   <div class="row" style="margin-top:18px"><button class="btn" id="thGo">Practica este tema</button><button class="btn alt" id="thPrint">Imprimeix</button></div>
+   <div class="row" style="margin-top:18px"><button class="btn" id="thGo">Practica este tema</button><button class="btn alt" id="thPrint">Imprimix</button></div>
   </div>
  </section>
 
@@ -403,8 +403,8 @@ const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escri
  cas:{n:'Castellano',tts:'es-ES',v:'es',ort:'Elige la palabra bien escrita',esc:'Escribe en castellano:',dic:'Escucha y escribe'},
  eng:{n:'English',tts:'en-GB',v:'en',ort:'Choose the correct spelling',esc:'Escriu en anglés:',dic:'Listen and write'}};
 const SK={uni:'Unitats',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
-const LV={'5':'5é','6':'6é','E1':'1r ESO','E2':'2n ESO'};
-const PROF={Marc:{curs:'5é',base:'5',plus:'6'},Emma:{curs:'1r ESO',base:'E1',plus:'E2'}};
+const LV={'5':'5è de primària','6':'6è de primària','E1':"1r d'ESO",'E2':"2n d'ESO"};
+const PROF={Marc:{curs:'5è de primària',base:'5',plus:'6'},Emma:{curs:"1r d'ESO",base:'E1',plus:'E2'}};
 const T=[];const TH=window.TEORIA||{};
 const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 {let cur=null,txt=null;
@@ -430,6 +430,8 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const alts=a=>{const m=a.match(/^([^()]+?)\s*\((?:o\s+)?([^()]+)\)$/);return m?[m[1].trim(),m[2].trim()]:a.split(/\s+o\s+|\s*\/\s*/).map(x=>x.trim()).filter(Boolean)};
  const chunks=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n){const c=a.slice(i,i+n);if(c.length>=3||!o.length)o.push(c);else o[o.length-1].push(...c)}return o};
  const nrm=x=>x.toLowerCase().replace(/[.,!?¡¿;:"«»]/g,'').replace(/\s+/g,' ').trim();
+ const CATN={val:{v:'verbs',adj:'adjectius',n:'noms',adv:'adverbis'},cas:{v:'verbos',adj:'adjetivos',n:'sustantivos',adv:'adverbios'}};
+ const MSQ={val:['Tria el sinònim.','Tria el contrari.'],cas:['Elige el sinónimo.','Elige el antónimo.'],eng:['Choose the synonym.','Choose the opposite.']};
  const LQ={val:'Llig el text i tria la resposta.',cas:'Lee el texto y elige la respuesta.',eng:'Read the text and choose the answer.'};
  let cur=null;
  for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
@@ -447,7 +449,11 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const pn=cur.pn++;
   const add=(kk,q,a,w,extra)=>cur.items.push(Object.assign({id:cur.id+'.'+pn+'.'+cur.items.length,tp:cur,k:kk,q,a,w:w||[],e:'',text:null,ins},extra||{}));
   const list=(k==='c'?p[3]:p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
-  if(k==='p'||k==='m'){const pr=list.map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),x.slice(i+1).trim()]});const ans=pr.map(x=>x[1]);
+  if(k==='p'||k==='m'){const meta={};const pr=list.map(x=>{const i=x.indexOf('=');const q=x.slice(0,i).trim();let a=x.slice(i+1).trim();const mm=a.match(/^(.*?)(?:\{([^}]*)\})?(?:#(\w+))?$/);a=mm[1].trim();meta[q]={d:mm[2]?mm[2].split(',').map(z=>z.trim()):null,c:mm[3]};return [q,a]});const ans=pr.map(x=>x[1]);
+   const ant=/contrari|antónimo|antònim|opposite/i.test(ins),syn=/sinònim|sinónimo|synonym/i.test(ins);
+   if((syn||ant)&&Object.values(meta).some(m=>m.d)){for(const [q,a] of pr){const md=meta[q];if(!md||!md.d)continue;const cat=(CATN[lang]||CATN.val)[md.c]||'';
+     add('m',q,a,md.d,{ins:MSQ[lang][ant?1:0],e:(lang==='cas'?`«${q}» y «${a}» son ${cat}. `+(ant?'Son antónimos: significan lo contrario.':'Son sinónimos: significan lo mismo.'):`«${q}» i «${a}» són ${cat}. `+(ant?'Són antònims: volen dir el contrari.':'Són sinònims: volen dir el mateix.'))})}
+    for(const c of chunks(shuf(pr),5))add('mt',ins,c.map(x=>x[0]+' → '+x[1]).join(' · '),null,{pairs:c});continue}
    const free=/sinònim|sinónimo|antònim|antónimo|contrari|hiperònim|significa/i.test(ins);
    if(k==='m'||free||pr.every(x=>x[0].length<=40&&x[1].length<=30)){for(const c of chunks(shuf(pr),5))add('mt',ins,c.map(x=>x[0]+' → '+x[1]).join(' · '),null,{pairs:c})}
    if(k==='m')continue;
@@ -474,7 +480,7 @@ let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.p)S={who:'Marc',lang:'val',plus:{},p:{}};
 if(!S.unit)S.unit={};
 S.extra=S.extra||{};
-const KIDP={'5':{curs:'5é',base:'5',plus:'6',kid:'Marc'},'E1':{curs:'1r ESO',base:'E1',plus:'E2',kid:'Emma'}};
+const KIDP={'5':{curs:'5è de primària',base:'5',plus:'6',kid:'Marc'},'E1':{curs:"1r d'ESO",base:'E1',plus:'E2',kid:'Emma'}};
 PROF.Marc.kid='Marc';PROF.Emma.kid='Emma';
 for(const n in S.extra)if(!PROF[n]&&KIDP[S.extra[n]])PROF[n]=Object.assign({extra:1},KIDP[S.extra[n]]);
 if(!PROF[S.who])S.who='Marc';
@@ -502,8 +508,8 @@ function record(it,ok){
  save()}
 const mastery=t=>{const st=P().it;return t.items.filter(i=>(st[i.id]&&st[i.id].b>=2)).length/t.items.length};
 const streak=()=>{const ds=new Set(P().days);let d=today();if(!ds.has(d))d--;let n=0;while(ds.has(d)){n++;d--}return n};
-const errItems=()=>{const st=P().it;return T.flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].last===0)};
-function dueItems(){const st=P().it,d=today();return myTopics().flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].d<=d)}
+const errItems=()=>{const st=P().it;return myTopics(S.lang).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].last===0)};
+function dueItems(){const st=P().it,d=today();return myTopics(S.lang).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].d<=d)}
 
 /* ---------- veu ---------- */
 let voices=[];const canTTS='speechSynthesis' in window;
@@ -527,7 +533,7 @@ function renderHome(){HUB=null;
  renderHead();
  {const z=P().paused;const rc=$('#resume');rc.hidden=!z;if(z){const d=new Date(z.when);rc.innerHTML=`<p>Tens una sessió a mitges: <b>${esc(z.label)}</b>, pregunta ${z.i+1} de ${z.ids.length} (guardada el ${d.getDate()}/${d.getMonth()+1} a les ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}).</p><button class="btn" id="resGo">Continua</button><button class="btn alt" id="resDel">Descarta-la</button>`}}
  const p=P(),due=dueItems().length,errs=errItems().length;
- {const N=S.len||10,dc=Math.min(due,Math.round(N*.7));$('#todayTxt').textContent=dc?`${dc} per repassar i ${N-dc} de noves, de les tres llengües. Uns ${Math.max(3,Math.round(N/2))} minuts.`:`${N} preguntes de les tres llengües, uns ${Math.max(3,Math.round(N/2))} minuts.`}
+ {const N=S.len||10,dc=Math.min(due,Math.round(N*.7));$('#todayTxt').textContent=dc?`${dc} per repassar i ${N-dc} de noves, tot en ${LANG[S.lang].n.toLowerCase()}. Uns ${Math.max(3,Math.round(N/2))} minuts.`:`${N} preguntes de ${LANG[S.lang].n.toLowerCase()}, uns ${Math.max(3,Math.round(N/2))} minuts.`}
  $('#goErr').textContent=`Les meues errades (${errs})`;$('#goErr').disabled=!errs;
  {const wn=weekN(p);$('#week').innerHTML=`Objectiu de la setmana: ${Array.from({length:GOAL},(_,i)=>`<i class="${i<wn?'on':''}"></i>`).join('')} <span>${Math.min(wn,GOAL)} de ${GOAL} sessions${wn>=GOAL?' · aconseguit!':''}</span> <span>· 🏅 ${['val','cas','eng'].reduce((a,l)=>a+medals(l),0)} medalles</span>`}
  $('#stStreak').textContent=streak();$('#stDone').textContent=p.n;$('#stAcc').textContent=p.n?Math.round(p.ok/p.n*100)+'%':'–';
@@ -583,11 +589,11 @@ function start(kind,arg,kd){
  let list=[],label='';
  if(kind==='daily'){const st=P().it;const N=S.len||10;const due=shuf(dueItems()).sort((a,b)=>st[a.id].b-st[b.id].b).slice(0,Math.round(N*.7));
   const base=PROF[S.who].base;const rank=i=>(i.tp.id===curUnit(i.tp.lang)?0:i.tp.lv===base?1:2);
-  const fresh=['val','cas','eng'].map(l=>shuf(myTopics(l).flatMap(t=>t.items).filter(i=>!st[i.id])).sort((a,b)=>rank(a)-rank(b)));
-  const nw=[];let k=0;while(nw.length<N-due.length&&fresh.some(f=>f.length)){const f=fresh[k++%3];if(f.length)nw.push(f.shift())}
-  list=shuf(due.concat(nw));if(list.length<N){const extra=shuf(myTopics().flatMap(t=>t.items).filter(i=>!list.includes(i)));list=list.concat(extra.slice(0,N-list.length))}
-  label="Sessió d'avui"}
- else if(kind==='err'){list=shuf(errItems()).slice(0,S.len||10);label='Les meues errades'}
+  const fresh=shuf(myTopics(S.lang).flatMap(t=>t.items).filter(i=>!st[i.id]&&!i.text)).sort((a,b)=>rank(a)-rank(b));
+  const nw=fresh.slice(0,N-due.length);
+  list=shuf(due.concat(nw));if(list.length<N){const extra=shuf(myTopics(S.lang).flatMap(t=>t.items).filter(i=>!list.includes(i)&&!i.text));list=list.concat(extra.slice(0,N-list.length))}
+  label="Sessió de hui · "+LANG[S.lang].n}
+ else if(kind==='err'){list=shuf(errItems()).slice(0,S.len||10);label='Les meues errades · '+LANG[S.lang].n}
  else if(kind==='topic'){const t=T.find(x=>x.id===arg);let its=t.items.filter(i=>!i.text||!t.read||i.text!==t.read);kd=kd||'';let note='';
   if(kd){const f=its.filter(i=>kindOf(i)===kd);if(f.length){its=f;note=' · '+KINDS[kd]}else note=' · (sense '+KINDS[kd].toLowerCase()+': tots els tipus)'}
   list=t.text&&!kd?its.slice():shuf(its).slice(0,S.len&&S.len>10?12:8);label=t.name+note}
@@ -667,7 +673,7 @@ function answer(ok,near){
  if(Q.exam){fb.className='fb show';fb.innerHTML='<strong class="t">Resposta guardada.</strong>';if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba i mira la nota';n.focus();return}
  fb.className='fb show '+(ok?'good':'bad');
  const sol=it.k==='m'?it.a:it.a;
- fb.innerHTML=`<strong class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:near?'Gairebé! Revisa els accents.':'No és correcte.'}</strong>
+ fb.innerHTML=`<strong class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:near?'Quasi! Revisa els accents.':'No és correcte.'}</strong>
  ${ok?'':`<p>La resposta és: <b>${esc(sol)}</b></p>`}${it.e?`<p>${esc(it.e)}</p>`:''}
  ${hasV(l)&&it.tp.sk!=='lec'&&!['cl','mt'].includes(it.k)?`<p><button class="listen" id="sayAns">${SPK} Escolta-ho</button></p>`:''}`;
  if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}
@@ -734,7 +740,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  const isCur=curUnit(t.lang)===id;const canCur=t.sk==='uni'&&t.lv===PROF[S.who].base;const canEx=t.items.length>=8;
  let next;
  if(!done.length)next=TH[id]?'Comença per la teoria (pestanya «Teoria i exercicis») i després practica la unitat.':'Comença practicant la unitat.';
- else if(pend)next=`Tens ${pend} ${pend===1?'pregunta fallada':'preguntes fallades'}: prem «Repeteix les errades».`;
+ else if(pend)next=`Tens ${pend} ${pend===1?'pregunta fallada':'preguntes fallades'}: prem «Repetix les errades».`;
  else if(m<60)next='Continua practicant: amb el 80% dominat guanyes la medalla.';
  else if(canEx&&!exams.length)next='Ja estàs a punt: fes l\'examen de la unitat.';
  else if((t.dict||t.read)&&!dicts.length)next='Prova un dictat de la unitat (pestanya «Dictats»).';
@@ -749,7 +755,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
   +(logs.length?`<h3 style="margin-top:14px">Últimes sessions</h3><ul class="log">${logs.map(g=>`<li><span>${esc(g.d)} · ${esc(g.t.replace(t.name,'').replace(/^\s*·\s*|\s*·\s*$/g,'')||'Pràctica')}</span><b>${g.ok}/${g.n}</b></li>`).join('')}</ul>`:'');
  TB.cor=cors.length?`<p class="note" style="margin:0 0 6px">Les últimes respostes equivocades: què vas posar, la resposta bona i per què.</p><ul class="miss" style="margin:0">${cors.map(c=>{const it=t.items.find(i=>i.id===c.id);return `<li>${esc(qTxt(it,L))} <small>· ${esc(c.d)}</small><br><small>Vas respondre:</small> <span style="color:var(--bad);font-weight:700">${esc(c.g||'(en blanc)')}</span><br><small>Correcta:</small> <b style="color:var(--ok)">${esc(it.a)}</b>${it.e?`<br><small>${esc(it.e)}</small>`:''}${st[it.id]&&st[it.id].last?' <small>· ara ja l\'encertes</small>':''}</li>`}).join('')}</ul>`:'<p class="note">Ací apareixeran les respostes equivocades amb la correcció.</p>';
  TB.err=errs.length?`<ul class="miss" style="margin:0">${errs.slice(0,12).map(i=>`<li>${esc(qTxt(i,L))}<br><small>Correcta:</small> <b>${esc(i.a)}</b> <small>· ${st[i.id].ko} ${st[i.id].ko===1?'errada':'errades'}${st[i.id].last?' · ja l\'encertes':''}</small></li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="btn" data-uerr>Practica estes errades</button></div>`:'<p class="note">Cap errada en este tema. Així m\'agrada!</p>';
- TB.th=(TH[id]?`<ul class="th" style="font-size:16.5px">${TH[id].map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn alt" data-uth>Obri-la en gran o imprimeix-la</button></div>`:t.rule?`<p>${esc(t.rule)}</p>`:'')
+ TB.th=(TH[id]?`<ul class="th" style="font-size:16.5px">${TH[id].map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn alt" data-uth>Obri-la en gran o imprimix-la</button></div>`:t.rule?`<p>${esc(t.rule)}</p>`:'')
   +`<h3 style="margin-top:16px">Exercicis per tipus</h3><div class="kbtns">${`<button class="btn" data-uk="">Tots els tipus<small>${base.length}</small></button>`+Object.keys(KINDS).filter(k=>k&&kc[k]).map(k=>`<button class="btn alt" data-uk="${k}">${KINDS[k]}<small>${kc[k]}</small></button>`).join('')}</div>`;
  if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>`}
  if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div><h3 style="margin-top:16px">Més dictats per extensió i dificultat</h3><p class="note" style="margin:0 0 10px">Tria curt, mitjà o llarg i fàcil, mitjana o difícil.</p><button class="btn alt" data-udb>Obri els dictats de ${LANG[t.lang].n.toLowerCase()}</button>`;
@@ -759,7 +765,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  const h=`<div class="card wide uhead"><p class="qlabel" style="margin:0 0 4px">${L.n} · ${LV[t.lv]}${t.sk!=='uni'?' · '+SK[t.sk]:''}</p><h2>${esc(t.name)}${plus?` <span class="badge p">Plus</span>`:''}${isCur?` <span class="badge cur">A classe</span>`:''}${med?` <span class="badge m">🏅 Medalla</span>`:''}</h2>
   <div class="bar"><i style="width:${m}%"></i></div>
   <div class="ustats"><div><b>${m}%</b><span>dominat</span></div><div><b>${t.items.length}</b><span>exercicis</span></div><div><b>${ok+ko?Math.round(ok/(ok+ko)*100)+'%':'–'}</b><span>encerts</span></div><div><b>${lastEx}</b><span>última nota d'examen</span></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repeteix les errades${errs.length?` (${errs.length})`:''}</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repetix les errades${errs.length?` (${errs.length})`:''}</button></div>
   ${canCur?`<label class="clsw"><input type="checkbox" id="uCur"${isCur?' checked':''}> És la unitat que fem ara a classe</label>`:''}
   <p class="next">Què faig ara? ${esc(next)}</p></div>
   <div class="wide"><div class="kchips utabs" role="tablist">${Object.keys(UTABS).filter(k=>TB[k]).map(k=>`<button role="tab" class="${k===UTAB?'on':''}" data-utab="${k}">${UTABS[k]}${k==='err'&&errs.length?`<small>${errs.length}</small>`:''}</button>`).join('')}</div>
@@ -801,7 +807,7 @@ function openDict(id,z,df,k){const bank=id.startsWith('bank:');let t,text;
  const key='dic|'+S.who+'|'+id+'|'+z+(bank?'|'+df+'|'+(DI.k%9):'');DI.key=key;let d='';try{d=localStorage.getItem(key)||''}catch(e){}
  $('#dTxt').value=d;$('#dTxt').disabled=false;$('#dOut').innerHTML='';$('#dChk').hidden=false;dCtl();show('dict');if(hv)setTimeout(()=>dPlay(),300)}
 function dCtl(){const n=DI.segs.length;
- $('#dCtl').innerHTML=DI.hv?`<p class="note" style="margin:0 0 8px">Tros <b>${DI.i+1}</b> de ${n}</p><div class="row"><button class="btn" id="dPlay">${SPK} Repeteix</button><button class="btn alt" id="dPrev" ${DI.i?'':'disabled'}>Anterior</button><button class="btn" id="dNext">${DI.i+1<n?'Següent tros':'Escolta-ho tot'}</button><button class="btn alt" id="dSlow">${DI.slow?'Velocitat normal':'Més a poc a poc'}</button></div>`
+ $('#dCtl').innerHTML=DI.hv?`<p class="note" style="margin:0 0 8px">Tros <b>${DI.i+1}</b> de ${n}</p><div class="row"><button class="btn" id="dPlay">${SPK} Repetix</button><button class="btn alt" id="dPrev" ${DI.i?'':'disabled'}>Anterior</button><button class="btn" id="dNext">${DI.i+1<n?'Següent tros':'Escolta-ho tot'}</button><button class="btn alt" id="dSlow">${DI.slow?'Velocitat normal':'Més a poc a poc'}</button></div>`
  :`<p class="note" style="margin:0 0 8px">Tros <b>${DI.i+1}</b> de ${n}</p><div class="dseg" id="dSeg">${DI.showing?esc(DI.segs[DI.i]):'<span class="note">Prem «Mostra» per a vore el tros.</span>'}</div><div class="row"><button class="btn" id="dShow">Mostra</button><button class="btn alt" id="dPrev" ${DI.i?'':'disabled'}>Anterior</button><button class="btn" id="dNext" ${DI.i+1<n?'':'disabled'}>Següent tros</button></div>`}
 function dPlay(all){if(!DI)return;const txt=all?DI.text:DI.segs[DI.i];if(!canTTS)return;try{const l=DI.t.lang;const u=new SpeechSynthesisUtterance(txt);const pref=voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(LANG[l].v));if(pref[0])u.voice=pref.find(v=>(v.lang||'').toLowerCase().replace('_','-')===LANG[l].tts.toLowerCase())||pref[0];u.lang=LANG[l].tts;u.rate=DI.slow?.6:(l==='eng'?.85:.85);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function dShow(){DI.showing=true;dCtl();const ms=1500+DI.segs[DI.i].split(' ').length*600;clearTimeout(DI.tm);DI.tm=setTimeout(()=>{DI.showing=false;if(VIEW==='dict')dCtl();$('#dTxt').focus()},ms)}
@@ -913,7 +919,7 @@ if(!canTTS)$('#voiceNote').textContent='Este navegador no pot llegir en veu alta
 if(location.hash==='#prova')window.__t={Q:()=>Q,T,start,S,V:()=>VIEW,DI:()=>DI,openUnit};
 applyFS();renderHome();
 function whoQ(add){const ns=Object.keys(PROF);
- $('#whoQO').innerHTML=add?`<form id="whoNew" class="wnew"><label for="wnN">Com et dius?</label><input id="wnN" maxlength="20" autocomplete="off" required><p class="wl2">Quin curs fas?</p><div class="wcurs"><label><input type="radio" name="wc" value="5" checked> 5é de primària</label><label><input type="radio" name="wc" value="E1"> 1r d'ESO</label></div><p class="werr" id="wnE"></p><div class="row" style="justify-content:center"><button class="btn" type="submit">Comença</button><button class="btn alt" type="button" id="wnBack">Torna</button></div></form>`
+ $('#whoQO').innerHTML=add?`<form id="whoNew" class="wnew"><label for="wnN">Com et dius?</label><input id="wnN" maxlength="20" autocomplete="off" required><p class="wl2">Quin curs fas?</p><div class="wcurs"><label><input type="radio" name="wc" value="5" checked> 5è de primària</label><label><input type="radio" name="wc" value="E1"> 1r d'ESO</label></div><p class="werr" id="wnE"></p><div class="row" style="justify-content:center"><button class="btn" type="submit">Comença</button><button class="btn alt" type="button" id="wnBack">Torna</button></div></form>`
   :ns.map(n=>`<button data-wq="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small>${n===S.who?'<span class="last">últim que l\'ha usat</span>':''}</button>`).join('')+`<button data-wq="" class="other">Un altre<small>Crea el teu perfil</small></button>`;
  $('#whoQ').hidden=false;setTimeout(()=>{const b=add?$('#wnN'):$('#whoQO button');if(b)b.focus()},50)}
 /* qui eres? en obrir la web es tria el perfil (una vegada per pestanya) */
