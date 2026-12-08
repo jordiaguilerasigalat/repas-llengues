@@ -153,6 +153,28 @@ m|Tinc molta ___ .|son|són;sòn|Son (ganes de dormir): sense accent.
 m|Ells ___ de Gandia.|són|son;sòn|Són, del verb ser.
 m|Ell ___ renta les mans.|es|és;ès|Es pronom: sense accent.
 
+## val|E1|ort|apostrof|L'apostrofació i les contraccions
+> El i la s'apostrofen davant de vocal o h (l'arbre, l'hora). La no s'apostrofa davant de i, u àtones (la idea, la història), del prefix a- negatiu (la anormalitat) ni en "la una". Davant de i, u semiconsonants no s'apostrofa res (el iogurt, la iaia). De, me, te, se, ne també s'apostrofen (d'aigua, m'agrada).
+m|___ universitat|la|l';el|U àtona: la universitat.
+m|___ ungla|l'|la;el|U tònica: l'ungla.
+m|___ història|la|l';el|I àtona (his-tò-ri-a): la història.
+m|___ illa|l'|la;el|I tònica: l'illa.
+m|___ iogurt|el|l';lo|I semiconsonant (sona com "y"): el iogurt.
+m|___ iaia|la|l';el|I semiconsonant: la iaia.
+m|___ hivern|l'|el;la|El masculí s'apostrofa sempre davant de vocal o h: l'hivern.
+m|És ___ una del migdia.|la|l';les|"La una" (hora) no s'apostrofa.
+m|___ anormalitat|la|l';el|Davant del prefix negatiu a-, la no s'apostrofa.
+m|___ ONU|l'|la;el|Les sigles que es llegeixen com una paraula s'apostrofen: l'ONU.
+m|Un got ___ aigua|d'|de;del|De s'apostrofa davant de vocal: d'aigua.
+m|Un got ___ iogurt|de|d';del|Davant de i semiconsonant no s'apostrofa: de iogurt.
+m|___ agrada la música.|M'|Me;Em|Me s'apostrofa davant de vocal: m'agrada.
+m|___ hi ha molts.|N'|En;Ne|Ne s'apostrofa davant de vocal: n'hi ha.
+m|Vaig ___ hort.|a l'|al;a el|Si l'article s'apostrofa, no hi ha contracció: a l'hort.
+m|Vinc ___ institut.|de l'|del;d'el|De + l'institut: no es contrau.
+w|Escriu amb l'article (el o la) i apostrofa si cal: "humitat"|la humitat|U àtona: no s'apostrofa.
+w|Escriu amb l'article (el o la) i apostrofa si cal: "hora"|l'hora|
+w|Escriu amb l'article (el o la) i apostrofa si cal: "hiena"|la hiena|Hi + vocal sona com a consonant: la hiena.
+
 ## val|E1|voc|formacio|Formació de paraules
 > El lexema és l'arrel (fruit-). Els prefixos van davant (des-fer, re-llegir) i els sufixos darrere (flor-ista, pan-et). Derivades: lexema + prefix o sufix. Compostes: dues paraules juntes (para-sol, grata-cel).
 m|Quin és el lexema de "fruiteria"?|fruit|-eria;fruite|

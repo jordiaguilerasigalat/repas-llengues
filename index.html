@@ -129,6 +129,10 @@ details.rule p{margin:6px 0 0;font-size:15px}
 .log li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}
 footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 .note{font-size:14px;color:var(--mute)}
+.th{margin:0;padding-left:1.2em;display:grid;gap:12px;font-size:18px;line-height:1.5}
+.th li::marker{color:var(--c)}
+.th b{color:var(--c)}
+@media print{header,footer,.qtop,#thLabel,.row{display:none!important}.sheet{border:0;background:none;padding:0}body{background:#fff;color:#000}}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.langs3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.today{grid-template-columns:minmax(0,1fr)}.today svg{display:none}.sheet{padding:18px 14px 18px 40px;background-image:linear-gradient(90deg,transparent 26px,var(--margin) 26px,var(--margin) 28px,transparent 28px),repeating-linear-gradient(var(--paper) 0 35px,var(--rule) 35px 37px)}.tab{padding:10px 14px;font-size:16px}}
@@ -189,6 +193,15 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
   </div>
  </section>
 
+ <section id="theory" hidden>
+  <div class="sheet">
+   <div class="qtop"><span class="qlabel" id="thLabel"></span><button class="btn alt" id="thBack" style="min-height:44px;padding:6px 14px">Torna</button></div>
+   <h2 class="q" id="thTitle" style="margin-top:14px"></h2>
+   <ul class="th" id="thList"></ul>
+   <div class="row" style="margin-top:18px"><button class="btn" id="thGo">Practica este tema</button><button class="btn alt" id="thPrint">Imprimeix</button></div>
+  </div>
+ </section>
+
  <section id="quiz" hidden>
   <div class="sheet">
    <div class="qtop"><span class="qlabel" id="qLabel"></span><button class="btn alt" id="quit" style="min-height:44px;padding:6px 14px">Eixir</button></div>
@@ -216,6 +229,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 <footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span></footer>
 
 <script src="data.js"></script>
+<script src="teoria.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -229,7 +243,8 @@ const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escri
 const SK={ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
 const LV={'5':'5é','6':'6é','E1':'1r ESO','E2':'2n ESO'};
 const PROF={Marc:{curs:'5é',base:'5',plus:'6'},Emma:{curs:'1r ESO',base:'E1',plus:'E2'}};
-const T=[];
+const T=[];const TH=window.TEORIA||{};
+const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 {let cur=null,txt=null;
  for(const raw of (window.BANC||'').split('\n')){const ln=raw.trim();if(!ln)continue;
   if(ln.startsWith('## ')){const [lang,lv,sk,id,name]=ln.slice(3).split('|');cur={lang,lv,sk,id:lang+lv+'-'+id,name,rule:'',items:[],text:null};T.push(cur);txt=null;continue}
@@ -300,7 +315,7 @@ function renderHome(){
    return `<article class="tp"><h3>${esc(t.name)}${plus?`<span class="badge p">Plus</span>`:''}</h3>
    <div class="bar" title="${m}% dominat"><i style="width:${m}%"></i></div><p class="meta">${m}% dominat · ${t.items.length} preguntes</p>
    ${t.rule?`<details class="rule"><summary>Regla</summary><p>${esc(t.rule)}</p></details>`:''}
-   <div class="row"><button class="btn" data-t="${t.id}">Practica</button></div></article>`}).join('')+'</div>'}
+   <div class="row"><button class="btn" data-t="${t.id}">Practica</button>${TH[t.id]?`<button class="btn alt" data-th="${t.id}">Teoria</button>`:''}</div></article>`}).join('')+'</div>'}
  const dic=dicPool(S.lang).length;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">L'ordinador diu una paraula i l'has d'escriure. ${hasV(S.lang)?`${dic} paraules dels teus temes.`:'Este navegador no té veu per a esta llengua: prova-ho amb Chrome o Edge, o instal·la la veu al sistema.'}</p>
  <div class="row"><button class="btn" data-dic="1" ${hasV(S.lang)&&dic?'':'disabled'}>Practica</button></div></article></div>`;
@@ -335,7 +350,7 @@ function start(kind,arg){
  if(!list.length)return;
  Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null};
  show('quiz');renderQ()}
-function show(v){for(const s of ['home','quiz','end'])$('#'+s).hidden=s!==v;window.scrollTo(0,0)}
+function show(v){for(const s of ['home','quiz','end','theory'])$('#'+s).hidden=s!==v;window.scrollTo(0,0)}
 function renderQ(){
  const it=Q.list[Q.i],l=it.tp.lang,L=LANG[l];Q.done=false;Q.built=[];
  document.body.dataset.l=l;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
@@ -381,13 +396,19 @@ function finish(){
  $('#eMiss').innerHTML=Q.miss.length?'<li><b>Per a repassar</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='d'?'Dictat':i.k==='o'?'Ordena la frase':(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b>${i.e?`<br><small>${esc(i.e)}</small>`:''}</li>`).join(''):'';
  show('end')}
 
+function showTheory(id){const t=T.find(x=>x.id===id);if(!t)return;document.body.dataset.l=t.lang;
+ $('#thLabel').textContent=`Teoria · ${LANG[t.lang].n} · ${LV[t.lv]}`;$('#thTitle').textContent=t.name;
+ $('#thList').innerHTML=(TH[id]||[]).map(x=>`<li>${md(x)}</li>`).join('');$('#thGo').dataset.t=id;show('theory')}
 /* ---------- esdeveniments ---------- */
+$('#thBack').addEventListener('click',()=>{show('home');renderHome()});
+$('#thGo').addEventListener('click',e=>start('topic',e.target.dataset.t));
+$('#thPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 $('#who').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.who=b.dataset.p;save();renderHome()});
 $('#plus').addEventListener('change',e=>{S.plus[S.who]=e.target.checked;save();renderHome()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();show('home');renderHome()});
 $('#goDaily').addEventListener('click',()=>start('daily'));
 $('#goErr').addEventListener('click',()=>start('err'));
-$('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);if(e.target.closest('[data-dic]'))start('dic')});
+$('#topics').addEventListener('click',e=>{const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);if(e.target.closest('[data-dic]'))start('dic')});
 $('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
 $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
@@ -397,7 +418,7 @@ $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];
  if(e.target.id==='oClear'){Q.built=[];$('#built').innerHTML='';document.querySelectorAll('#pool .wd').forEach(b=>b.classList.remove('used'));return}
  if(e.target.id==='oCheck'){if(!Q.built.length)return;const got=Q.built.map(x=>Q.words[x]).join(' ');document.querySelectorAll('.wd').forEach(b=>b.disabled=true);answer(norm(got)===norm(it.a))}});
 $('#qA').addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.done)return;const it=Q.list[Q.i];const v=$('#wi').value;if(!v.trim())return;
- const x=strip(v),al=it.alts||[it.a];const ok=al.some(a=>strip(a)===x);const near=!ok&&al.some(a=>deacc(strip(a))===deacc(x));answer(ok,near)});
+ const al=it.alts||[it.a];const keep=al.some(a=>/^(el|la|els|les|l') ?/i.test(a));const f=keep?norm:strip;const x=f(v);const ok=al.some(a=>f(a)===x);const near=!ok&&al.some(a=>deacc(f(a))===deacc(x));answer(ok,near)});
 $('#fb').addEventListener('click',e=>{if(e.target.closest('#sayAns')){const it=Q.list[Q.i];say(spoken(it),it.tp.lang)}});
 $('#next').addEventListener('click',()=>{Q.i++;if(Q.i<Q.list.length)renderQ();else finish()});
 $('#quit').addEventListener('click',()=>{if(Q&&Q.i>0){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label+' (sense acabar)',ok:Q.ok,n:Q.i+(Q.done?1:0)});save()}Q=null;show('home');renderHome()});
