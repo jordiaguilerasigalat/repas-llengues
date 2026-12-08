@@ -56,7 +56,9 @@ table.cl td{border:1px solid var(--line);height:24px}
 .sol .s{break-inside:avoid;margin-bottom:7px;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .sol .s b{color:var(--c)}
 .cols{columns:2;column-gap:10mm}
-@media print{
+.backf{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px 10px 14px;min-height:48px;font-weight:900;font-size:17px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.backf svg{width:20px;height:20px}
+@media print{.backf{display:none!important}
  @page{size:A4;margin:0}
  body{background:#fff}
  .bar,.info{display:none}
@@ -80,6 +82,7 @@ table.cl td{border:1px solid var(--line);height:24px}
 </div>
 <p class="info" id="info"></p>
 <div id="out"></div>
+<a class="backf" href="./" id="backF" aria-label="Torna a la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</a>
 
 <script src="fitxes-data.js"></script>
 <script>
@@ -185,6 +188,7 @@ if(q.get('l')&&LN[q.get('l')])$('#lang').value=q.get('l');
 fillRange();if(q.get('r'))$('#range').value=q.get('r');
 $('#who').addEventListener('change',()=>{fillRange();render()});$('#lang').addEventListener('change',()=>{fillRange();render()});
 $('#range').addEventListener('change',render);$('#sol').addEventListener('change',render);
+$('#backF').addEventListener('click',e=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}});
 $('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
 render();
 }

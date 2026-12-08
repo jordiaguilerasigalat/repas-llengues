@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612081800">
+<meta name="app-version" content="202612081840">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -148,6 +148,13 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 @media print{header,footer,.qtop,#thLabel,.row{display:none!important}.sheet{border:0;background:none;padding:0}body{background:#fff;color:#000}}
 [hidden]{display:none!important}
 /* millores */
+.backf{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 18px 10px 14px;min-height:48px;font:inherit;font-weight:900;font-size:17px;background:var(--c);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.backf[hidden]{display:none}.backf svg{width:20px;height:20px}
+@media(prefers-color-scheme:dark){.backf{color:#14162a}}
+.resume{border:2px solid var(--c);border-radius:16px;padding:12px 16px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--paper)}
+.resume[hidden]{display:none}.resume p{margin:0;flex:1 1 260px;font-weight:700}
+footer{padding-bottom:80px}
+@media print{.backf{display:none!important}}
 .upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25);font-weight:700;max-width:calc(100% - 24px)}
 .upd[hidden]{display:none}.upd .btn{min-height:40px;padding:6px 14px}
 .unitrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;font-weight:700}
@@ -181,6 +188,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 
 <main class="wrap">
  <section id="home">
+  <div class="resume" id="resume" hidden></div>
   <div class="hero">
    <div class="card today">
     <div>
@@ -244,7 +252,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 
  <section id="quiz" hidden>
   <div class="sheet">
-   <div class="qtop"><span class="qlabel" id="qLabel"></span><button class="btn alt" id="quit" style="min-height:44px;padding:6px 14px">Eixir</button></div>
+   <div class="qtop"><span class="qlabel" id="qLabel"></span><span class="row"><button class="btn alt" id="pause" style="min-height:44px;padding:6px 14px">Guarda i continua després</button><button class="btn alt" id="quit" style="min-height:44px;padding:6px 14px">Eixir</button></span></div>
    <div class="prog"><i id="qProg"></i></div>
    <details class="rule" id="qRule" hidden><summary>Recorda la regla</summary><p></p></details>
    <div class="text" id="qText" hidden><h4></h4><p></p><button class="listen" id="sayText" hidden>Escolta el text</button></div>
@@ -266,6 +274,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
   </div>
  </section>
 </main>
+<button class="backf" id="backF" hidden aria-label="Torna a la pàgina anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</button>
 <div class="upd" id="upd" hidden role="status"><span>Hi ha una versió nova de la web.</span><button class="btn" id="updGo">Actualitza</button></div>
 <footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span></footer>
 
@@ -391,6 +400,7 @@ function renderHead(){
 }
 function renderHome(){
  renderHead();
+ {const z=P().paused;const rc=$('#resume');rc.hidden=!z;if(z){const d=new Date(z.when);rc.innerHTML=`<p>Tens una sessió a mitges: <b>${esc(z.label)}</b>, pregunta ${z.i+1} de ${z.ids.length} (guardada el ${d.getDate()}/${d.getMonth()+1} a les ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}).</p><button class="btn" id="resGo">Continua</button><button class="btn alt" id="resDel">Descarta-la</button>`}}
  const p=P(),due=dueItems().length,errs=errItems().length;
  $('#todayTxt').textContent=due?`${Math.min(due,7)} per repassar i ${10-Math.min(due,7)} de noves, de les tres llengües. Uns 5 minuts.`:'10 preguntes de les tres llengües, uns 5 minuts.';
  $('#goErr').textContent=`Les meues errades (${errs})`;$('#goErr').disabled=!errs;
@@ -453,7 +463,19 @@ function start(kind,arg){
  if(!list.length)return;
  Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  show('quiz');renderQ()}
-function show(v){for(const s of ['home','quiz','end','theory','report'])$('#'+s).hidden=s!==v;window.scrollTo(0,0)}
+let VIEW='home';
+function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','end','theory','report'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);
+ $('#backF').hidden=v==='home';
+ if(!fromPop){try{if(v==='home'){if(history.state&&history.state.v)history.replaceState({v:'home'},'')}else if(prev==='home')history.pushState({v},'');else history.replaceState({v},'')}catch(e){}}}
+/* sessió a mitges: es guarda en local per a reprendre-la */
+const byId=id=>{if(id.startsWith('dic.')){const [,l,...r]=id.split('.');const a=r.join('.');return {id,k:'d',a,alts:[a],e:'',q:'',tp:{lang:l,sk:'dic',name:LANG[l].dic,rule:''},text:null}}
+ for(const t of T)for(const i of t.items)if(i.id===id)return i;return null};
+function pauseQ(){if(!Q||Q.i>=Q.list.length)return;const i=Q.i+(Q.done?1:0);if(i>=Q.list.length)return;
+ P().paused={kind:Q.kind,arg:Q.arg,label:Q.label,ids:Q.list.map(x=>x.id),i,ok:Q.ok,miss:Q.miss.map(x=>x.id),when:Date.now()};save()}
+function resume(){const z=P().paused;if(!z)return;const list=z.ids.map(byId).filter(Boolean);if(!list.length){delete P().paused;save();return renderHome()}
+ Q={kind:z.kind,arg:z.arg,list,i:Math.min(z.i,list.length-1),ok:z.ok,miss:z.miss.map(byId).filter(Boolean),label:z.label,done:false,topic:z.kind==='topic'?T.find(x=>x.id===z.arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
+ delete P().paused;save();show('quiz');renderQ()}
+function goBack(){if(VIEW==='quiz'&&Q){pauseQ();Q=null}show('home',true);renderHome()}
 function renderQ(){
  const it=Q.list[Q.i],l=it.tp.lang,L=LANG[l];Q.done=false;Q.built=[];
  document.body.dataset.l=l;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
@@ -527,10 +549,10 @@ function showTheory(id){const t=T.find(x=>x.id===id);if(!t)return;document.body.
  $('#thList').innerHTML=(TH[id]||[]).map(x=>`<li>${md(x)}</li>`).join('');$('#thGo').dataset.t=id;show('theory')}
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
-$('#repBack').addEventListener('click',()=>{show('home');renderHome()});
+$('#repBack').addEventListener('click',()=>$('#backF').click());
 $('#repPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 $('#updGo').addEventListener('click',()=>location.reload());
-$('#thBack').addEventListener('click',()=>{show('home');renderHome()});
+$('#thBack').addEventListener('click',()=>$('#backF').click());
 $('#thGo').addEventListener('click',e=>start('topic',e.target.dataset.t));
 $('#thPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 $('#who').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.who=b.dataset.p;save();renderHome()});
@@ -563,9 +585,14 @@ $('#qA').addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.done)return;c
 $('#sayText').addEventListener('click',()=>{const it=Q&&Q.list[Q.i];if(it&&it.text)say(it.text.title+'. '+it.text.body,it.tp.lang)});
 $('#fb').addEventListener('click',e=>{if(e.target.closest('#sayAns')){const it=Q.list[Q.i];say(spoken(it),it.tp.lang)}});
 $('#next').addEventListener('click',()=>{clearTimeout(Q.tm);try{speechSynthesis.cancel()}catch(e){}Q.i++;if(Q.i<Q.list.length)renderQ();else finish()});
+$('#pause').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}pauseQ();Q=null;show('home');renderHome()});
+$('#backF').addEventListener('click',()=>{if(history.state&&history.state.v&&history.state.v!=='home')history.back();else goBack()});
+window.addEventListener('popstate',()=>{if(VIEW!=='home')goBack()});
+$('#resume').addEventListener('click',e=>{if(e.target.id==='resGo')resume();else if(e.target.id==='resDel'){delete P().paused;save();renderHome()}});
 $('#quit').addEventListener('click',()=>{if(Q&&Q.i>0){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label+' (sense acabar)',ok:Q.ok,n:Q.i+(Q.done?1:0)});save()}Q=null;show('home');renderHome()});
 $('#again').addEventListener('click',()=>start(Q.kind,Q.arg));
 $('#home2').addEventListener('click',()=>{show('home');renderHome()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&VIEW==='quiz'&&Q&&Q.i<Q.list.length){pauseQ()}else if(!document.hidden&&VIEW==='quiz'&&Q&&P().paused){delete P().paused;save()}});
 document.addEventListener('keydown',e=>{if($('#quiz').hidden||!Q)return;
  if(!Q.done&&/^[1-4]$/.test(e.key)&&document.activeElement.tagName!=='INPUT'){const b=document.querySelector(`.opt[data-o="${+e.key-1}"]`);if(b)b.click()}
  else if(Q.done&&e.key==='Enter'&&document.activeElement!==$('#next')){e.preventDefault();$('#next').click()}});
