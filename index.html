@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612091400">
+<meta name="app-version" content="202612091500">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -117,6 +117,16 @@ details.rule p{margin:6px 0 0;font-size:15px}
 .built{border:2px dashed var(--line);margin-bottom:10px}
 .wd{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 14px;min-height:44px;font-size:18px;font-weight:800}
 .wd.used{visibility:hidden}
+.tk{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 12px;min-height:44px;font-size:19px;font-weight:800;font-family:inherit;color:var(--ink);cursor:pointer}
+.tk.on{border-color:var(--c);background:var(--soft);box-shadow:0 0 0 2px var(--c) inset}
+.tk.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.tk.ko{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.tone .tk{min-width:44px;font-size:24px;padding:6px 8px}
+.exam .tk.ok,.exam .tk.ko{background:var(--soft);border-color:var(--c);color:var(--ink)}
+.gbank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin:0 0 12px}
+.gbank span{background:var(--soft);border-radius:10px;padding:4px 10px;font-weight:800}
+.gbt{font-size:19px;line-height:2.1}.gbt select{font:inherit;font-size:17px;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:3px 6px;min-height:40px;background:var(--paper);color:var(--ink)}
+.gbt select.ok{border-color:var(--ok);background:var(--okbg)}.gbt select.ko{border-color:var(--bad);background:var(--badbg)}.exam .gbt select.ok,.exam .gbt select.ko{border-color:var(--line);background:var(--paper)}
+.big-listen{font-size:20px}
 .fb{margin-top:16px;border-radius:14px;padding:14px 16px;display:none}
 .fb.show{display:block}
 .fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
@@ -462,6 +472,12 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const CATN={val:{v:'verbs',adj:'adjectius',n:'noms',adv:'adverbis'},cas:{v:'verbos',adj:'adjetivos',n:'sustantivos',adv:'adverbios'}};
  const MSQ={val:['Tria el sinònim.','Tria el contrari.'],cas:['Elige el sinónimo.','Elige el antónimo.'],eng:['Choose the synonym.','Choose the opposite.']};
  const LQ={val:'Llig el text i tria la resposta.',cas:'Lee el texto y elige la respuesta.',eng:'Read the text and choose the answer.'};
+ const LSN={val:'Escolta el text (no el veuràs) i tria la resposta.',cas:'Escucha el texto (no lo verás) y elige la respuesta.',eng:'Listen to the text (you won\'t see it) and choose the answer.'};
+ const VFL={val:['Vertader','Fals','No ho diu'],cas:['Verdadero','Falso','No lo dice'],eng:['True','False','Doesn\'t say']};
+ const VFI={val:'Segons el text, és vertader, fals o el text no ho diu?',cas:'Según el texto, ¿es verdadero, falso o el texto no lo dice?',eng:'According to the text, is it true, false or doesn\'t it say?'};
+ const VFN={val:'El text no en diu res: no ho podem saber.',cas:'El texto no dice nada de eso: no lo podemos saber.',eng:'El text no en diu res: no ho podem saber.'};
+ const INF={val:'Pensa i dedueix: la resposta no està escrita tal qual en el text.',cas:'Piensa y deduce: la respuesta no está escrita tal cual en el texto.',eng:'Think: the answer is not written word for word in the text.'};
+ const qparse=s0=>s0.split(';').filter(z=>z.trim()).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();let ex='';const ei=a.indexOf('~');if(ei>=0){ex=a.slice(ei+1).trim();a=a.slice(0,ei).trim()}let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d,ex]});
  let cur=null;
  for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
@@ -473,8 +489,19 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   if(k==='e'){cur.wr=(cur.wr||[]).concat(p.slice(1).filter(Boolean));continue}
   if(k==='W'){cur.model=p[1];continue}
   if(k==='D'){cur.dict=[p[1],p[2]];continue}
-  if(k==='R'){const rd={title:p[1],body:p[2]};cur.read=rd;const pr=p[3].split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d]});
-   pr.forEach(([q,a,d],j)=>cur.items.push({id:cur.id+'.R.'+j,tp:cur,k:'m',q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:'',text:rd,ins:LQ[lang],src:'R'}));continue}
+  if(k==='R'){const rd={title:p[1],body:p[2]};cur.read=rd;const pr=qparse(p[3]);
+   pr.forEach(([q,a,d,ex],j)=>cur.items.push({id:cur.id+'.R.'+j,tp:cur,k:'m',q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:ex||'',text:rd,ins:LQ[lang],src:'R'}));
+   pr.slice(0,2).forEach(([q,a,d,ex],j)=>cur.items.push({id:cur.id+'.L.'+j,tp:cur,k:'m',listen:1,q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:ex||'',text:null,ltext:rd,ins:LSN[lang],src:'R'}));
+   (p[4]||'').split(';').map(x=>x.trim()).filter(Boolean).forEach((x,j)=>{const i=x.lastIndexOf('#');const st=x.slice(0,i).trim(),v='VFN'.indexOf(x.slice(i+1).trim());if(v<0)return;const lb=VFL[lang];
+    cur.items.push({id:cur.id+'.V.'+j,tp:cur,k:'m',vf:1,lbl:lb,q:st,a:lb[v],w:lb.filter((z,k2)=>k2!==v),e:v===2?VFN[lang]:'',text:rd,ins:VFI[lang],src:'R'})});
+   qparse(p[5]||'').forEach(([q,a,d,ex],j)=>{if(d&&d.length)cur.items.push({id:cur.id+'.I.'+j,tp:cur,k:'m',inf:1,q,a,w:d,e:ex||'',text:rd,ins:INF[lang],src:'R'})});continue}
+  if(k==='T'){const pn2=cur.pn++;(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).forEach((x,j)=>{const i=x.indexOf('=');const q=x.slice(0,i).trim();const al=x.slice(i+1).split(' / ').map(z=>z.trim()).filter(Boolean);
+    cur.items.push({id:cur.id+'.'+pn2+'.T'+j,tp:cur,k:'w',tr:1,q,a:al[0],alts:al,w:[],e:'',text:null,ins:p[1],src:'T'})});continue}
+  if(k==='K'){const pn2=cur.pn++;(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).forEach((x,j)=>{const toks=[],tg=[];x.replace(/\{([^}]*)\}|(\S+)/g,(m0,g1,g2)=>{if(g1!==undefined)g1.split(/\s+/).filter(Boolean).forEach(z=>{tg.push(toks.length);toks.push(z)});else toks.push(g2);return ''});
+    if(tg.length)cur.items.push({id:cur.id+'.'+pn2+'.K'+j,tp:cur,k:'tp',q:toks.join(' '),toks,tg,a:tg.map(z=>toks[z]).join(' '),w:[],e:'',text:null,ins:p[1],src:'K'})});continue}
+  if(k==='M'){const pn2=cur.pn++;qparse(p[2]||'').forEach(([q,a,d,ex],j)=>{if(d&&d.length)cur.items.push({id:cur.id+'.'+pn2+'.M'+j,tp:cur,k:'m',md:1,q,a,w:d,e:ex||'',text:null,ins:p[1],src:'M'})});continue}
+  if(k==='E'){const pn2=cur.pn++;(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).forEach((x,j)=>{const m=x.match(/^(.*?)\{([^=}]+)=([^}]+)\}(.*)$/);if(!m)return;const pre=m[1].trim().split(/\s+/).filter(Boolean),post=m[4].trim().split(/\s+/).filter(Boolean);
+    const toks=[...pre,m[2].trim(),...post];cur.items.push({id:cur.id+'.'+pn2+'.E'+j,tp:cur,k:'fe',toks,bad:pre.length,fix:m[3].trim(),q:toks.join(' '),a:[...pre,m[3].trim(),...post].join(' '),w:[],e:'',text:null,ins:p[1],src:'E'})});continue}
   const pn=cur.pn++;
   const add=(kk,q,a,w,extra)=>cur.items.push(Object.assign({id:cur.id+'.'+pn+'.'+cur.items.length,tp:cur,k:kk,q,a,w:w||[],e:'',text:null,ins,src:k},extra||{}));
   const list=(k==='c'?p[3]:p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
@@ -520,12 +547,13 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 /* ---------- explicació pròpia per a cada pregunta (quan el banc no en porta) ---------- */
 {const dac=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const VOW='aeiouàèéíòóúáïü';
- const nuclei=(w,L)=>{const c=[...w.toLowerCase().replace(/([qg])u(?=[eiéíèï])/g,'$1')].filter(ch=>ch!=='h');const isV=ch=>VOW.includes(ch);const strong=ch=>'aeoàèéòóá'.includes(ch);const out=[];
+ const nuclei=(w,L)=>{const c=[...w.toLowerCase()];const isV=ch=>VOW.includes(ch);const strong=ch=>'aeoàèéòóá'.includes(ch);const out=[],sil=new Set();
+  const vAt=k=>k>=0&&isV(c[k])&&!sil.has(k);
   for(let k=0;k<c.length;k++){const ch=c[k];if(!isV(ch))continue;const pv=c[k-1],nx=c[k+1];
-   if((ch==='u'||ch==='ü')&&(pv==='q'||pv==='g')&&nx&&isV(nx))continue;
+   if((ch==='u'||ch==='ü')&&(pv==='q'||pv==='g')&&nx&&isV(nx)){sil.add(k);continue}
    if(ch==='ï'||ch==='ü'||ch==='í'||ch==='ú'||strong(ch)){out.push(k);continue}
-   if(L==='cas'){if((pv&&strong(pv))||(nx&&strong(nx)))continue;if(pv&&(pv==='i'||pv==='u')&&out[out.length-1]===k-1){out.push(k);continue}if(nx&&(nx==='i'||nx==='u'))continue;out.push(k);continue}
-   if(pv&&isV(pv))continue;if(k===0&&nx&&isV(nx))continue;out.push(k)}
+   if(L==='cas'){if((vAt(k-1)&&strong(pv))||(nx&&strong(nx)))continue;if(vAt(k-1)&&out[out.length-1]===k-1){out.push(k);continue}if(nx&&(nx==='i'||nx==='u'))continue;out.push(k);continue}
+   if(vAt(k-1))continue;if(k===0&&nx&&isV(nx))continue;out.push(k)}
   return {nu:out,c}};
  const ACC=/[àèéíòóúá]/;
  window.accExpl=(w,L)=>{const lw=w.toLowerCase();const NN=nuclei(lw,L);const nu=NN.nu,c=NN.c;const n=nu.length;
@@ -542,6 +570,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   if(cas&&ai>=0&&/[íú]/.test(c[ai])&&(VOW.includes(c[ai-1]||'')||VOW.includes(c[ai+1]||'')))return `«${w}» lleva tilde para marcar el hiato: la ${c[ai]==='í'?'i':'u'} tónica se pronuncia separada de la vocal de al lado.`;
   if(n<=1)return ai>=0?(cas?`«${w}» es monosílaba, pero lleva tilde diacrítica para distinguirla de otra palabra que se escribe igual.`:`«${w}» és monosíl·laba, però porta accent diacrític per a distingir-la d'una altra paraula que s'escriu igual.`):(cas?`«${w}» es monosílaba: los monosílabos no llevan tilde (salvo la diacrítica).`:`«${w}» és monosíl·laba: els monosíl·labs no porten accent (llevat dels diacrítics).`);
   let pos;if(ai>=0){pos=n-nu.filter(k=>k<=ai).length+1;if(!nu.includes(ai))pos=1}else pos=endOk?2:1;
+  if(accExpl.want)return n<=1?nu[0]:nu[n-pos];
   const tipus=cas?['','aguda','llana','esdrújula','sobresdrújula'][Math.min(pos,4)]:['','aguda','plana','esdrúixola','esdrúixola'][Math.min(pos,4)];
   let s;
   if(pos>=3)s=cas?`«${w}» es ${tipus}: las esdrújulas llevan tilde siempre.`:`«${w}» és ${tipus}: les esdrúixoles porten accent sempre.`;
@@ -587,7 +616,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   if(/tema/i.test(ins))return cas?`El tema de «${q}» es: ${a}.`:`El tema de «${q}» és: ${a}.`;
   return T3[L].gen(q,a)};
  for(const t of T)for(const i of t.items){if(i.e||i.k!=='m')continue;const L=t.lang,X=T3[L]||T3.val;let e='';
-  if(i.text&&i.text.body){const s=sentFor(i.text.body,i.q,i.a);e=s?X.txt+'«'+s+'»':''}
+  const tx=i.text||i.ltext;if(tx&&tx.body){if(i.vf&&i.e){}else{const s=sentFor(tx.body,i.q,i.a);e=s?X.txt+'«'+s+'»':''}}
   else if(i.sub==='alf')e=alfE(i.a,L);
   else if(i.sub==='cmp')e=cmpE(i.q,i.a);
   else if(i.src==='x')e=xE(i.a,i.w[0]||'',L);
@@ -598,6 +627,34 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   else if(i.src==='p')e=keyE(i,L);
   if(e)i.e=e}}
 
+/* ---------- tipus nous derivats: text amb buits, troba l'error, toca la tònica ---------- */
+{const GBI={val:'Completa el text amb les paraules del requadre. N\'hi ha alguna de sobra.',cas:'Completa el texto con las palabras del recuadro. Sobra alguna.',eng:'Complete the text with the words in the box. There are extra words.'};
+ const FEI={val:'Hi ha una paraula equivocada. Toca-la i escriu-la bé.',cas:'Hay una palabra equivocada. Tócala y escríbela bien.',eng:'One word is wrong. Tap it and write it correctly.'};
+ const TPI={val:'Toca la vocal de la síl·laba tònica (la que sona més forta).',cas:'Toca la vocal de la sílaba tónica (la que suena más fuerte).'};
+ const FEX={val:a=>`La forma correcta és «${a}».`,cas:a=>`La forma correcta es «${a}».`,eng:a=>`La forma correcta és «${a}».`};
+ const dac=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const STOP=new Set('el la els les los las un una uns unes the a an and i y o or de del en in on at to per para por amb con with is are es és són son was were has have he she it we they jo tu yo you que què qué but però pero this that'.split(' '));
+ for(const t of T){const add=[];let fe=0;const seen=new Set();
+  if(t.model&&t.book){const words=t.model.split(/(\s+)/);const ans=new Set();t.items.forEach(i=>{(i.blanks||[i.a]).forEach(x=>{if(x&&!/\s/.test(x))ans.add(dac(x))})});
+   const cand=[];words.forEach((w,k)=>{const core=w.replace(/^[«"(¿¡]+|[.,;:!?»")]+$/g,'');if(!core||/\s/.test(w))return;const d=dac(core);if(STOP.has(d)||core.length<3)return;cand.push({k,core,d,hit:ans.has(d)})});
+   let pick=cand.filter(x=>x.hit);const seenW=new Set();pick=pick.filter(x=>!seenW.has(x.d)&&seenW.add(x.d));
+   if(pick.length<6){const more=cand.filter(x=>!x.hit&&x.core.length>=5&&!seenW.has(x.d)).sort((a,b)=>b.core.length-a.core.length);for(const x of more){if(pick.length>=6)break;if(!seenW.has(x.d)){seenW.add(x.d);pick.push(x)}}}
+   pick=pick.sort((a,b)=>a.k-b.k);if(pick.length>6){const st=pick.length/6;pick=[0,1,2,3,4,5].map(z=>pick[Math.floor(z*st)])}
+   if(pick.length>=4){
+    const W2=t.model.split(/(\s+)/);const parts=[];let buf='';const set=new Map(pick.map(x=>[x.k,x.core]));W2.forEach((w,k)=>{if(set.has(k)){const core=set.get(k);const i0=w.indexOf(core);buf+=w.slice(0,i0);parts.push(buf);buf=w.slice(i0+core.length)}else buf+=w});parts.push(buf);
+    const extra=[...ans].filter(x=>!seenW.has(x)&&x.length>=3&&!STOP.has(x)).slice(0,40);const ex=[];const blankD=new Set(pick.map(x=>x.d));for(const x of shuf(extra)){if(ex.length>=2)break;const orig=t.items.flatMap(i=>i.blanks||[i.a]).find(z=>z&&dac(z)===x);if(orig&&!blankD.has(x))ex.push(orig)}
+    add.push({id:t.id+'.G',tp:t,k:'gb',parts,gbl:pick.map(x=>x.core),bank:shuf(pick.map(x=>x.core).concat(ex)),q:'',a:t.model,w:[],e:'',text:null,ins:GBI[t.lang],src:'G'})}}
+  t.items.forEach((i,n)=>{
+   if(i.k==='m'&&!i.text&&!i.ltext&&!i.md&&i.w.length&&/(^|\s)___(\s|$|[.,?!])/.test(i.q)&&i.a.split(' ').length<=3){
+    fe++;if(fe%2)return;const d=i.w.find(x=>x.split(' ').length<=3&&!/_/.test(x));if(!d)return;
+    const hint=(i.q.match(/\s*(\([^)]*\))\s*$/)||[])[1]||'';const q=i.q.replace(/\s*\([^)]*\)\s*$/,'');const [pre,post]=q.split('___');
+    const P1=pre.trim()?pre.trim().split(/\s+/):[];let post2=post.trim();const pm=post2.match(/^([.,?!]+)(.*)$/);let glue='';if(pm){glue=pm[1];post2=pm[2].trim()}
+    const P2=post2?post2.split(/\s+/):[];const toks=[...P1,d+glue,...P2];
+    add.push({id:i.id+'.E',tp:t,k:'fe',toks,bad:P1.length,fix:i.a,glue,hint,q:toks.join(' '),a:[...P1,i.a+glue,...P2].join(' '),w:[],e:FEX[t.lang](i.a)+(i.e?' '+i.e:''),text:null,ins:FEI[t.lang],src:'Eauto'})}
+   if(i.src==='a'&&t.lang!=='eng'){const w=i.a;if(/\s/.test(w)||seen.has(w))return;seen.add(w);accExpl.want=1;let ti;try{ti=accExpl(w,t.lang)}finally{accExpl.want=0}
+    if(typeof ti!=='number'||ti<0)return;const letters=[...w.toLowerCase().normalize('NFD').replace(/[̀́]/g,'').normalize('NFC')];
+    add.push({id:t.id+'.TP.'+dac(w),tp:t,k:'tp',tone:1,toks:letters,tg:[ti],q:letters.join(''),a:letters.map((c,k)=>k===ti?c.toUpperCase():c).join(''),w:[],e:accExpl(w,t.lang),text:null,ins:TPI[t.lang],src:'TP'})}});
+  t.items.push(...add)}}
 /* ---------- guardat ---------- */
 const KEY='repas-llengues-v1';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -615,8 +672,8 @@ const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d
 const levels=()=>{const f=PROF[S.who];return S.plus[S.who]?[f.base,f.plus]:[f.base]};
 const myTopics=l=>T.filter(t=>levels().includes(t.lv)&&(!l||t.lang===l));
 const GAP=[1,1,2,4,7,15,30];
-const KINDS={'':'Tots els tipus',m:'Test',f:'Emplenar buits',w:'Escriure',cl:'Classificar',mt:'Relacionar',o:'Ordenar frases'};
-const kindOf=i=>i.blanks?'f':i.k;
+const KINDS={'':'Tots els tipus',m:'Test',f:'Emplenar buits',w:'Escriure',cl:'Classificar',mt:'Relacionar',o:'Ordenar frases',ls:'Escolta i respon',fe:'Troba l\'error',tr:'Transforma la frase',tp:'Toca i marca',vf:'Vertader o fals',inf:'Dedueix',gb:'Text amb buits',md:'Mediació'};
+const kindOf=i=>i.blanks?'f':i.listen?'ls':i.vf?'vf':i.inf?'inf':i.md?'md':i.tr?'tr':i.k;
 const GOAL=5;
 const FS={1:'Normal',1.15:'Gran',1.3:'Molt gran'};
 const applyFS=()=>{const z=S.fs||1;document.querySelector('main').style.zoom=z;document.querySelector('header').style.zoom=z>1?Math.min(z,1.15):1};const weekNo=()=>Math.floor((today()+3)/7);
@@ -642,6 +699,8 @@ if(canTTS){loadV();try{speechSynthesis.addEventListener('voiceschanged',()=>{loa
 const hasV=l=>canTTS&&voices.some(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(LANG[l].v));
 function say(t,l){if(!canTTS)return;try{const u=new SpeechSynthesisUtterance(t);const pref=voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(LANG[l].v));
  const v=pref.find(v=>(v.lang||'').toLowerCase().replace('_','-')===LANG[l].tts.toLowerCase())||pref[0];if(v)u.voice=v;u.lang=LANG[l].tts;u.rate=l==='eng'?.85:.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const FEM={val:['Toca primer la paraula equivocada.','Escriu la paraula corregida.','Omple tots els buits abans de comprovar.'],cas:['Toca primero la palabra equivocada.','Escribe la palabra corregida.','Rellena todos los huecos antes de comprobar.'],eng:['First tap the wrong word.','Write the correct word.','Fill in all the gaps first.']};
+function sayRate(t,l,r){if(!canTTS)return;try{const u=new SpeechSynthesisUtterance(t);const pref=voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(LANG[l].v));const v=pref.find(v=>(v.lang||'').toLowerCase().replace('_','-')===LANG[l].tts.toLowerCase())||pref[0];if(v)u.voice=v;u.lang=LANG[l].tts;u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const spoken=it=>{let t=it.blanks?it.blanks.reduce((q,b)=>q.replace('___',b),it.q):it.k==='m'&&it.q.includes('___')?it.q.replace(/_{2,}/,it.a):it.a;return t.replace(/\s*\([^)]*\)/g,'').replace(/\s+([.,!?])/g,'$1')};
 
@@ -760,14 +819,19 @@ function renderQ(){
  else if(it.k==='d'){ins=L.dic;q=''}
  else if(it.tp.sk!=='lec'){ins=Q.kind==='topic'?'':it.tp.name}
  if(it.ins&&it.k!=='o')ins=(Q.kind==='topic'?'':it.tp.name+' · ')+it.ins;
- $('#qIns').textContent=ins;$('#qQ').textContent=q;$('#qQ').hidden=!q;
+ $('#qIns').textContent=ins;$('#qQ').textContent=q;$('#qQ').hidden=!q;if(['fe','tp','gb'].includes(it.k))$('#qQ').hidden=true;
  const A=$('#qA');
+ if(it.listen){if(hasV(l)){A.dataset.ls='1';setTimeout(()=>{if(Q&&Q.list[Q.i]===it)say(it.ltext.body,l)},300)}else{tx.hidden=false;tx.querySelector('h4').textContent=it.ltext.title;tx.querySelector('p').textContent=it.ltext.body;$('#sayText').hidden=true;$('#qIns').textContent=(LANG[l].n)+' · Este aparell no té veu: llig el text i respon.'}}
  if(it.blanks){$('#qQ').hidden=true;const parts=esc(it.q).split('___');
   A.innerHTML=`<form id="ff"><p class="fillq">${parts.map((x,j)=>x+(j<parts.length-1?`<input class="bl" data-b="${j}" style="width:${Math.max(4,it.blanks[j].length+2)}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Buit ${j+1}">`:'')).join('')}</p><button class="btn">Comprova</button></form>`;
   setTimeout(()=>{const i=document.querySelector('.bl');if(i)i.focus()},50)}
  else if(it.k==='cl'){Q.sel={};A.innerHTML=it.pairs.map((x,j)=>`<div class="clrow" data-r="${j}"><span>${esc(x[0])}</span><div class="seg">${it.cats.map((c,k)=>`<button data-r="${j}" data-c="${k}"><span class="n">${k+1}</span>${esc(c)}</button>`).join('')}</div></div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn" id="clCheck">Comprova</button></div>`}
  else if(it.k==='mt'){const rs=shuf(it.pairs.map(x=>x[1]));A.innerHTML=it.pairs.map((x,j)=>`<div class="mtrow" data-r="${j}"><span>${esc(x[0])}</span><select data-r="${j}" aria-label="${esc(x[0])}"><option value="">Tria…</option>${rs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn" id="mtCheck">Comprova</button></div>`}
- else if(it.k==='m'){const o=shuf([it.a,...it.w]);Q.opts=o;A.innerHTML=`<div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${j+1}</b><span>${esc(x)}</span></button>`).join('')}</div>`}
+ else if(it.k==='fe'){Q.feSel=null;A.innerHTML=`<div class="chips">${it.toks.map((w,j)=>`<button class="tk fe-t" data-i="${j}">${esc(w)}</button>`).join('')}</div>${it.hint?`<p class="note">${esc(it.hint)}</p>`:''}<form class="wform" id="feF"><input id="feIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Paraula corregida" placeholder="Escriu-la bé…"><button class="btn" id="feCheck" type="button">Comprova</button></form>`}
+ else if(it.k==='tp'){A.innerHTML=`<div class="chips${it.tone?' tone':''}">${it.toks.map((w,j)=>`<button class="tk tp-t" data-i="${j}">${esc(w)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" id="tpCheck">Comprova</button></div>`}
+ else if(it.k==='gb'){$('#qQ').hidden=true;let h='';it.parts.forEach((p0,j)=>{h+=esc(p0);if(j<it.gbl.length)h+=`<select class="gbs" data-b="${j}" aria-label="Buit ${j+1}"><option value="">…</option>${it.bank.map(b=>`<option>${esc(b)}</option>`).join('')}</select>`});
+  A.innerHTML=`<div class="gbank">${it.bank.map(b=>`<span>${esc(b)}</span>`).join('')}</div><p class="gbt">${h}</p><div class="row"><button class="btn" id="gbCheck">Comprova</button></div>`}
+ else if(it.k==='m'){const o=it.vf?it.lbl.slice():shuf([it.a,...it.w]);Q.opts=o;A.innerHTML=`<div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${j+1}</b><span>${esc(x)}</span></button>`).join('')}</div>`}
  else if(it.k==='w'||it.k==='d'){A.innerHTML=`${it.k==='d'?`<p><button class="listen big-listen" id="sayBtn">${SPK} Escolta</button></p>`:''}<form class="wform" id="wf"><input id="wi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Resposta"><button class="btn">Comprova</button></form>`;
   if(it.k==='d'&&hasV(l))setTimeout(()=>say(it.a,l),250);
   if(it.k==='d'&&!hasV(l)){const sb=$('#sayBtn');if(sb)sb.remove();const wi=$('#wi');wi.disabled=true;$('#qIns').textContent='Mira-ho bé: s\'amagarà i l\'hauràs d\'escriure';$('#qQ').hidden=false;$('#qQ').textContent=it.a;
@@ -775,6 +839,7 @@ function renderQ(){
   else setTimeout(()=>{const i=$('#wi');if(i)i.focus()},50)}
  else if(it.k==='o'){Q.words=shuf(it.a.split(' '));if(Q.words.join(' ')===it.a&&Q.words.length>2)Q.words.reverse();
   A.innerHTML=`<div class="chips built" id="built" aria-label="La teua frase"></div><div class="chips" id="pool">${Q.words.map((w,j)=>`<button class="wd" data-w="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" id="oCheck">Comprova</button><button class="btn alt" id="oClear">Esborra</button></div>`}
+ if(it.listen&&hasV(l))A.insertAdjacentHTML('afterbegin',`<p class="row" style="margin:0 0 12px"><button class="listen big-listen" id="sayL">${SPK} Escolta</button><button class="listen" id="sayLs">Més a poc a poc</button></p>`);
  const KH={m:'Teclat: 1-4 per a triar, Intro per a continuar.',cl:'Teclat: 1-'+((it.cats||[]).length)+' classifica la paraula marcada, Retrocés desfà, Intro comprova.',o:'Teclat: els números trien les paraules en l\'ordre en què apareixen, Retrocés desfà, Intro comprova.',mt:'Teclat: Tab per a passar d\'una a altra, fletxes per a triar, Intro comprova.',w:'Teclat: escriu i prem Intro.'};
  if(KH[it.k])A.insertAdjacentHTML('beforeend',`<p class="kbd">${KH[it.k]}</p>`);if(it.k==='cl')markRow();
  const fb=$('#fb');fb.className='fb';fb.innerHTML='';$('#next').hidden=true;
@@ -789,6 +854,9 @@ function gotAns(it){try{
  if(it.k==='w'){const i=$('#wi');return i?i.value.trim():''}
  if(it.k==='o')return (Q.built||[]).map(x=>Q.words[x]).join(' ');
  if(it.k==='cl')return it.pairs.map((x,j)=>x[0]+' → '+(Q.sel[j]!==undefined?it.cats[Q.sel[j]]:'—')).filter((x,j)=>it.cats[Q.sel[j]]!==it.pairs[j][1]).join(' · ');
+ if(it.k==='fe'){const v=($('#feIn')||{}).value||'';return (Q.feSel!=null?it.toks[Q.feSel]:'—')+' → '+(v.trim()||'—')}
+ if(it.k==='tp')return [...document.querySelectorAll('#qA .tp-t.on')].map(b=>it.toks[+b.dataset.i]).join(' ')||'—';
+ if(it.k==='gb')return [...document.querySelectorAll('#qA .gbs')].map(x=>x.value||'—').join(' · ');
  if(it.k==='mt')return [...document.querySelectorAll('#qA .mtrow select')].map((x,j)=>x.value!==it.pairs[j][1]?it.pairs[j][0]+' → '+(x.value||'—'):'').filter(Boolean).join(' · ');
  }catch(e){}return ''}
 function answer(ok,near){
@@ -800,13 +868,13 @@ function answer(ok,near){
  const sol=it.k==='m'?it.a:it.a;
  fb.innerHTML=`<strong class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:near?'Quasi! Revisa els accents.':'No és correcte.'}</strong>
  ${ok?'':`<p>La resposta és: <b>${esc(sol)}</b></p>`}${it.e?`<p>${esc(it.e)}</p>`:''}
- ${hasV(l)&&it.tp.sk!=='lec'&&!['cl','mt'].includes(it.k)?`<p><button class="listen" id="sayAns">${SPK} Escolta-ho</button></p>`:''}`;
+ ${hasV(l)&&it.tp.sk!=='lec'&&!it.vf&&!it.inf&&!['cl','mt','tp','gb'].includes(it.k)?`<p><button class="listen" id="sayAns">${SPK} Escolta-ho</button></p>`:''}`;
  if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}
  const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba';n.focus();
- if(l==='eng'&&hasV(l)&&it.tp.sk!=='lec'&&!['d','cl','mt'].includes(it.k))say(spoken(it),l)}
+ if(l==='eng'&&hasV(l)&&it.tp.sk!=='lec'&&!it.listen&&!it.vf&&!it.inf&&!['d','cl','mt','tp','gb'].includes(it.k))say(spoken(it),l)}
 function corList(){if(!Q.list.length)return'';const miss=new Set(Q.miss.map(i=>i.id));
  return `<li><b>Correccions</b> <small>(${Q.ok} bé, ${Q.miss.length} malament)</small></li>`+Q.list.map((i,n)=>{const bad=miss.has(i.id);const g=(Q.got||{})[i.id];
-  return `<li class="${bad?'':'okl'}"><small>${n+1}.</small> ${esc(i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||i.ins||LANG[i.tp.lang].ort))}${i.text?` <small>(${esc(i.text.title)})</small>`:''}<br>`+
+  return `<li class="${bad?'':'okl'}"><small>${n+1}.</small> ${esc(qTxt(i,LANG[i.tp.lang]))}${i.text||i.ltext?` <small>(${esc((i.text||i.ltext).title)})</small>`:''}<br>`+
   (bad?`${g?`<small>Vas respondre:</small> <span class="g">${esc(g)}</span><br>`:''}<small>Correcta:</small> <span class="r">${esc(i.a)}</span>`:`<span class="ok">✓ Correcta:</span> <b>${esc(i.a)}</b>`)+
   (i.e?`<br><small>${esc(i.e)}</small>`:(bad&&i.tp.rule?`<br><small>Recorda: ${esc(i.tp.rule.slice(0,160))}${i.tp.rule.length>160?'…':''}</small>`:''))+`</li>`}).join('')}
 function finish(){
@@ -858,7 +926,7 @@ const DSZ={s:'Curt',m:'Mitjà',l:'Llarg'};
 const dictText=(t,z)=>z==='s'?t.dict&&t.dict[0]:z==='m'?t.dict&&t.dict[1]:t.read&&t.read.body;
 let UTAB='res';
 const UTABS={res:'Resultats',cor:'Correccions',err:'Errades freqüents',th:'Teoria i exercicis',rd:'Lectura',di:'Dictats',wr:'Escriu',fx:'Fitxes'};
-const qTxt=(i,L)=>i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||i.ins||L.ort);
+const qTxt=(i,L)=>i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'||i.k==='gb'?i.ins:i.k==='fe'||i.k==='tp'?i.ins+' '+i.q:(i.q||i.ins||L.ort);
 function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q=null;document.body.dataset.l=t.lang;
  const p=P(),st=p.it,L=LANG[t.lang];const m=Math.round(mastery(t)*100);const plus=t.lv===PROF[S.who].plus;const med=t.items.length&&mastery(t)>=.8;
  const base=t.items.filter(i=>!i.text||!t.read||i.text!==t.read);
@@ -978,9 +1046,9 @@ $('#dOut').addEventListener('click',e=>{if(e.target.id==='dAgain'){try{localStor
 
 /* ---------- pràctica a mida ---------- */
 const DIFN={f:'Fàcil',m:'Mitjana',d:'Difícil','':'Totes'};
-const CFGK=['m','f','w','cl','mt','o'];
+const CFGK=['m','f','w','cl','mt','o','ls','fe','tr','tp','vf','inf','gb','md'];
 let CFG=null;
-const kW={m:0,mt:1,cl:1,o:2,f:2,w:3,d:2};
+const kW={m:0,mt:1,cl:1,o:2,f:2,w:3,d:2,vf:1,tp:1,ls:2,gb:2,inf:3,fe:3,tr:3,md:3};
 function dScore(i){const st=P().it[i.id];let s=kW[kindOf(i)]||1;const L=((i.q||'')+(i.a||'')).length;if(L>60)s++;if(L>110)s++;if(i.tp.lv===PROF[S.who].plus)s+=2;if(i.text)s+=1;if(st&&st.ko>st.ok)s++;return s}
 function cfgPool(){const scope=CFG.scope;let ts=scope?[T.find(x=>x.id===scope)]:myTopics(S.lang);return ts.flatMap(t=>t.items).filter(i=>i.tp.lang===(scope?i.tp.lang:S.lang))}
 function cfgFilter(){const pool=cfgPool().filter(i=>!CFG.kinds.length||CFG.kinds.includes(kindOf(i)));if(!CFG.dif)return pool;
@@ -1035,6 +1103,15 @@ $('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetB
 $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];setTimeout(()=>{if(it.k==='cl'&&!Q.done)markRow()},0);
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
  if(e.target.closest('#sayBtn'))return say(it.a,it.tp.lang);
+ if(e.target.closest('#sayL'))return say(it.ltext.body,it.tp.lang);
+ if(e.target.closest('#sayLs'))return sayRate(it.ltext.body,it.tp.lang,.65);
+ const ft=e.target.closest('.fe-t');if(ft){Q.feSel=+ft.dataset.i;document.querySelectorAll('.fe-t').forEach(b=>b.classList.toggle('on',b===ft));const fi=$('#feIn');if(fi)fi.focus();return}
+ if(e.target.id==='feCheck'){const fi=$('#feIn');if(Q.feSel==null){$('#fb').className='fb show';$('#fb').textContent=FEM[it.tp.lang][0];return}if(!fi.value.trim()){fi.focus();$('#fb').className='fb show';$('#fb').textContent=FEM[it.tp.lang][1];return}
+  const okS=Q.feSel===it.bad,okW=norm(fi.value)===norm(it.fix);document.querySelectorAll('.fe-t').forEach((b,j)=>{b.disabled=true;if(j===it.bad){b.classList.add('ok');b.textContent=it.fix+(it.glue||'')}else if(j===Q.feSel)b.classList.add('ko')});fi.disabled=true;e.target.disabled=true;return answer(okS&&okW,okS&&!okW&&deacc(norm(fi.value))===deacc(norm(it.fix)))}
+ const tt=e.target.closest('.tp-t');if(tt){if(it.tone)document.querySelectorAll('.tp-t').forEach(b=>{if(b!==tt)b.classList.remove('on')});tt.classList.toggle('on');return}
+ if(e.target.id==='tpCheck'){const on=[...document.querySelectorAll('.tp-t.on')].map(b=>+b.dataset.i);if(!on.length)return;const tg=new Set(it.tg);const ok=on.length===tg.size&&on.every(x=>tg.has(x));
+  document.querySelectorAll('.tp-t').forEach(b=>{const j=+b.dataset.i;b.disabled=true;if(tg.has(j))b.classList.add('ok');else if(b.classList.contains('on'))b.classList.add('ko')});e.target.disabled=true;return answer(ok)}
+ if(e.target.id==='gbCheck'){const ss=[...document.querySelectorAll('.gbs')];if(ss.some(x=>!x.value)){$('#fb').className='fb show';$('#fb').textContent=FEM[it.tp.lang][2];return}let ok=true;ss.forEach((x,j)=>{const g=x.value===it.gbl[j];ok=ok&&g;x.classList.add(g?'ok':'ko');x.disabled=true});e.target.disabled=true;return answer(ok)}
  const sg=e.target.closest('.seg button');if(sg){const r=sg.dataset.r;Q.sel[r]=+sg.dataset.c;sg.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sg));return}
  if(e.target.id==='clCheck'){if(Object.keys(Q.sel).length<it.pairs.length){$('#fb').className='fb show';$('#fb').textContent='Classifica totes les paraules abans de comprovar.';return}
   let ok=true;it.pairs.forEach((x,j)=>{const g=it.cats[Q.sel[j]]===x[1];ok=ok&&g;const row=document.querySelector(`.clrow[data-r="${j}"]`);row.classList.add(g?'ok':'ko');if(!g)row.querySelector('span').insertAdjacentHTML('beforeend',`<span class="cmark">→ ${esc(x[1])}</span>`)});
@@ -1046,7 +1123,7 @@ $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];
   $('#built').innerHTML=Q.built.map(x=>`<button class="wd" data-w="${x}">${esc(Q.words[x])}</button>`).join('');return}
  if(e.target.id==='oClear'){Q.built=[];$('#built').innerHTML='';document.querySelectorAll('#pool .wd').forEach(b=>b.classList.remove('used'));return}
  if(e.target.id==='oCheck'){if(!Q.built.length)return;const got=Q.built.map(x=>Q.words[x]).join(' ');document.querySelectorAll('.wd').forEach(b=>b.disabled=true);answer(norm(got)===norm(it.a))}});
-$('#qA').addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.done)return;const it=Q.list[Q.i];
+$('#qA').addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.done)return;const it=Q.list[Q.i];if(it.k==='fe'){const b=$('#feCheck');if(b)b.click();return}
  if(it.blanks){const ins=[...document.querySelectorAll('.bl')];if(ins.some(x=>!x.value.trim())){const f=ins.find(x=>!x.value.trim());f.focus();return}
   let ok=true,near=true;ins.forEach((x,j)=>{const a=it.blanks[j];const g=norm(x.value)===norm(a);const n=deacc(norm(x.value))===deacc(norm(a));ok=ok&&g;near=near&&n;x.classList.add(g?'ok':'ko');x.disabled=true});return answer(ok,!ok&&near)}
  const v=$('#wi').value;if(!v.trim())return;
