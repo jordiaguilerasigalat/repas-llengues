@@ -9,11 +9,11 @@
 window.BANC = `
 ## val|5|ort|accent|L'accent: agudes, planes i esdrúixoles
 > La síl·laba tònica és la que sona més forta. Agudes (tònica l'última): porten accent si acaben en vocal, vocal + s, -en o -in (camió, cançó). Planes (tònica la penúltima): porten accent quan NO acaben així (fàcil, telèfon). Esdrúixoles: sempre porten accent (música, pàgina).
-m||camió|camio;càmio|Camió és aguda i acaba en vocal: porta accent.
-m||fàcil|facil;facíl|Fàcil és plana i acaba en -l: porta accent.
-m||examen|exàmen;examén|Examen és plana acabada en -en: no porta accent.
-m||pàgina|pagina;pagína|Pàgina és esdrúixola: sempre porta accent.
-m||dimarts|dimàrts;dímarts|Dimarts és aguda acabada en -ts: no porta accent.
+m||camió|camio;càmio;cámio|Camió és aguda i acaba en vocal: porta accent.
+m||fàcil|facil;facíl;fácil|Fàcil és plana i acaba en -l: porta accent.
+m||examen|exàmen;examén;exámen|Examen és plana acabada en -en: no porta accent.
+m||pàgina|pagina;pagína;página|Pàgina és esdrúixola: sempre porta accent.
+m||dimarts|dimàrts;dimárts;dímarts|Dimarts és aguda acabada en -ts: no porta accent.
 m|"Cançó" és una paraula...|aguda|plana;esdrúixola|Can-çó: la tònica és l'última síl·laba.
 m|"Telèfon" és una paraula...|plana|aguda;esdrúixola|Te-lè-fon: la tònica és la penúltima. És plana acabada en -n, per això porta accent.
 m|"Màquina" és una paraula...|esdrúixola|plana;aguda|Mà-qui-na: la tònica és l'antepenúltima.
@@ -21,24 +21,24 @@ w|Escriu-la bé (amb accent si cal): sofa|sofà|Sofà és aguda acabada en vocal
 
 ## val|5|ort|bvgj|B/V i G/J/TG/TJ
 > Algunes paraules porten v en valencià però b en castellà: cavall (caballo), govern (gobierno), advocat (abogado). El so de "j" davant de a, o, u s'escriu j (pujar, platja); davant de e, i, g (gent, girar). Després de vocal sovint s'escriu tj o tg: platja, rellotge, metge.
-m||cavall|caball;cabal|En valencià, cavall s'escriu amb v (en castellà, caballo amb b).
-m||vaixell|baixell;vaixel|Vaixell: v i ix.
-m||rellotge|rellotje;relloge|Davant de e, després de vocal: tg.
-m||platja|plaja;platxa|Davant de a, després de vocal: tj.
-m||metge|metje;mege|Davant de e, després de vocal: tg.
-m||pujar|pugar;putjar|Davant de a: j.
-m||gent|jent;tgent|Davant de e, a principi de paraula: g.
-m||advocat|abogat;avocat|En valencià: advocat, amb dv.
-m||govern|gobern;goverm|Govern s'escriu amb v (en castellà, gobierno amb b).
+m||cavall|caball;caval;cabal|En valencià, cavall s'escriu amb v (en castellà, caballo amb b).
+m||vaixell|baixell;vaixel;vaishell|Vaixell: v i ix.
+m||rellotge|rellotje;relloje;rellotxe|Davant de e, després de vocal: tg.
+m||platja|plaja;platga;plattja|Davant de a, després de vocal: tj.
+m||metge|metje;mege;metxe|Davant de e, després de vocal: tg.
+m||pujar|pugar;putjar;pujjar|Davant de a: j.
+m||gent|jent;tgent;xent|Davant de e, a principi de paraula: g.
+m||advocat|abogat;avocat;abocat|En valencià: advocat, amb dv.
+m||govern|gobern;goverm;gobernn|Govern s'escriu amb v (en castellà, gobierno amb b).
 
 ## val|5|ort|sibil|S, SS, C, Ç i Z
 > Entre vocals, el so suau s'escriu s (casa, rosa) i el so fort ss (passar, pissarra). El so fort davant de e, i pot ser c (cel, ciutat); davant de a, o, u, o a final de paraula, ç (plaça, cançó, braç). La z sona suau: zero, dotze.
-m||pissarra|pisarra;pizarra|Entre vocals, so fort: ss.
-m||casa|cassa;caza|Entre vocals, so suau: una s.
-m||plaça|plasa;plaza|Davant de a, so fort: ç.
-m||braç|bras;braz|A final de paraula, so fort: ç.
-m||dotze|dosse;doce|El so suau de dotze s'escriu tz.
-m||ciutat|siutat;ziutat|Davant de i, so fort: c.
+m||pissarra|pisarra;pisara;pissara|Entre vocals, so fort: ss.
+m||casa|cassa;caça;kasa|Entre vocals, so suau: una s.
+m||plaça|plasa;plassa;plaza|Davant de a, so fort: ç.
+m||braç|bras;brass;brac|A final de paraula, so fort: ç.
+m||dotze|dosse;dose;dodze|El so suau de dotze s'escriu tz.
+m||ciutat|siutat;ciudat;ciutad|Davant de i, so fort: c.
 
 ## val|5|gra|article|L'article, l'apostrofació i les contraccions
 > El i la s'apostrofen davant de vocal o h: l'arbre, l'hora. La NO s'apostrofa davant de i, u àtones: la idea, la universitat. Contraccions: a + el = al, de + el = del, per + el = pel (i als, dels, pels).
@@ -111,10 +111,10 @@ m|Els meus amics ___ al cine.|van|va;vaig|Subjecte plural, verb plural.
 
 ## val|6|ort|dieresi6|Diftongs, hiats i dièresi
 > La dièresi (¨) indica que dues vocals es pronuncien en síl·labes separades (ve-ï-na, ra-ïm) o que la u sona en gue, gui, que, qui (pingüí, aigües).
-m||veïna|veina;vèina|Ve-ï-na: la i fa síl·laba a part.
-m||raïm|raim;raìm|Ra-ïm: dues síl·labes separades.
-m||pingüí|pingui;pingüi|La u sona: porta dièresi. A més, és aguda acabada en vocal.
-m||aigües|aigues;aígues|La u sona: porta dièresi.
+m||veïna|veina;vehina;veína|Ve-ï-na: la i fa síl·laba a part.
+m||raïm|raim;rahim;raím|Ra-ïm: dues síl·labes separades.
+m||pingüí|pingui;pingüi;pinguí|La u sona: porta dièresi. A més, és aguda acabada en vocal.
+m||aigües|aigues;aigúes;aiguës|La u sona: porta dièresi.
 m|Quantes síl·labes té "cuina"?|2|3;1|Cui-na: ui és un diftong.
 m|Quantes síl·labes té "veïna"?|3|2;4|Ve-ï-na.
 
@@ -145,13 +145,13 @@ m|En "la casa blanca", "blanca" és...|adjectiu|nom;adverbi|
 
 ## val|E1|ort|diacritic|L'accent diacrític
 > Distingix paraules que s'escriuen igual: és (verb ser) / es (pronom); més (quantitat) / mes (de l'any); sí (afirmació) / si (condició); té (verb tindre) / te (pronom); són (verb ser) / son (ganes de dormir).
-m|La meua germana ___ dos gats.|té|te;tè|Té, del verb tindre.
-m|___ vens, avisa'm.|Si|Sí;Sì|Si condicional: sense accent.
-m|Vull un poc ___ de sopa.|més|mes;mès|Més de quantitat.
-m|El ___ de maig fa calor.|mes|més;mès|Mes de l'any: sense accent.
-m|Tinc molta ___ .|son|són;sòn|Son (ganes de dormir): sense accent.
-m|Ells ___ de Gandia.|són|son;sòn|Són, del verb ser.
-m|Ell ___ renta les mans.|es|és;ès|Es pronom: sense accent.
+m|La meua germana ___ dos gats.|té|te;tens|Té, del verb tindre.
+m|___ vens, avisa'm.|Si|Sí;Sé|Si condicional: sense accent.
+m|Vull un poc ___ de sopa.|més|mes;mé|Més de quantitat.
+m|El ___ de maig fa calor.|mes|més;mé|Mes de l'any: sense accent.
+m|Tinc molta ___ .|son|són;sons|Son (ganes de dormir): sense accent.
+m|Ells ___ de Gandia.|són|son;sou|Són, del verb ser.
+m|Ell ___ renta les mans.|es|és;se|Es pronom: sense accent.
 
 ## val|E1|ort|apostrof|L'apostrofació i les contraccions
 > El i la s'apostrofen davant de vocal o h (l'arbre, l'hora). La no s'apostrofa davant de i, u àtones (la idea, la història), del prefix a- negatiu (la anormalitat) ni en "la una". Davant de i, u semiconsonants no s'apostrofa res (el iogurt, la iaia). De, me, te, se, ne també s'apostrofen (d'aigua, m'agrada).
@@ -252,28 +252,28 @@ m|Quin argument contrari esmenta?|que complica la circulació|que les bicis són
 
 ## cas|5|ort|acento|Acentuación: agudas, llanas y esdrújulas
 > Agudas (tónica la última): llevan tilde si acaban en vocal, n o s (canción, sofá). Llanas (tónica la penúltima): llevan tilde si NO acaban en vocal, n o s (árbol, lápiz). Esdrújulas: siempre (música, pájaro).
-m||canción|cancion;cánción|Aguda acabada en n: lleva tilde.
-m||árbol|arbol;arból|Llana acabada en l: lleva tilde.
-m||examen|exámen;examén|Llana acabada en n: no lleva tilde.
-m||pájaro|pajaro;pajáro|Esdrújula: siempre lleva tilde.
-m||reloj|relój;réloj|Aguda acabada en j: no lleva tilde.
+m||canción|cancion;cánción;canciòn|Aguda acabada en n: lleva tilde.
+m||árbol|arbol;arból;árbor|Llana acabada en l: lleva tilde.
+m||examen|exámen;examén;exsamen|Llana acabada en n: no lleva tilde.
+m||pájaro|pajaro;pajáro;pájáro|Esdrújula: siempre lleva tilde.
+m||reloj|relój;réloj;relog|Aguda acabada en j: no lleva tilde.
 m|"Lápiz" es una palabra...|llana|aguda;esdrújula|Lá-piz: la tónica es la penúltima.
 w|Escribe con tilde si hace falta: cafe|café|Aguda acabada en vocal: lleva tilde.
 
 ## cas|5|ort|bvh|B/V, G/J y H
 > Con b: verbos en -bir (escribir; excepto hervir, servir y vivir) y el imperfecto en -aba (cantaba). Con v: después de n (enviar) y adjetivos en -avo, -ivo (bravo, activo). Con h: palabras que empiezan por hie-, hue- (hielo, huevo).
-m||escribir|escrivir;escrebir|Verbos en -bir con b.
-m|Antes yo ___ en el parque. (jugar)|jugaba|jugava;hujaba|Imperfecto en -aba: con b.
-m||enviar|embiar;enbiar|Después de n: v.
-m||huevo|uevo;güevo|Las palabras que empiezan por hue- llevan h.
-m||activo|actibo;áctivo|Adjetivos en -ivo: con v.
-m||jirafa|girafa;jiraffa|
-m||caballo|cavallo;caballio|En castellano con b (en valenciano, cavall con v).
+m||escribir|escrivir;escrebir;escribír|Verbos en -bir con b.
+m|Antes yo ___ en el parque. (jugar)|jugaba|jugava;jugó|Imperfecto en -aba: con b.
+m||enviar|embiar;enbiar;emviar|Después de n: v.
+m||huevo|uevo;güevo;huebo|Las palabras que empiezan por hue- llevan h.
+m||activo|actibo;aktivo;áctivo|Adjetivos en -ivo: con v.
+m||jirafa|girafa;jiraffa;jiráfa|
+m||caballo|cavallo;cabayo;caballlo|En castellano con b (en valenciano, cavall con v).
 
 ## cas|5|gra|sustantivo|Sustantivo, adjetivo y determinante
 > Sustantivo: nombra (perro). Adjetivo: dice cómo es (grande). Determinante: acompaña al sustantivo (el, este, mi, dos). Concuerdan en género y número.
-m|Plural de "pez"|peces|pezes;pezs|La z cambia a c delante de e.
-m|Femenino de "actor"|actriz|actora;actrís|
+m|Plural de "pez"|peces|pezes;pez|La z cambia a c delante de e.
+m|Femenino de "actor"|actriz|actora;actriza|
 m|En "mi perro marrón", "marrón" es...|adjetivo|sustantivo;determinante|
 m|En "estos libros", "estos" es...|determinante|adjetivo;sustantivo|
 m|Superlativo de "grande"|grandísimo|más grande que;grandote|
@@ -319,21 +319,21 @@ m|¿Qué tipo de texto es?|narrativo|instructivo;poético|
 
 ## cas|6|ort|diptongo|Diptongo, hiato y tilde
 > Diptongo: dos vocales en la misma sílaba (cie-lo). Hiato: en sílabas distintas (po-e-ta). Si la vocal cerrada (i, u) es tónica y va junto a una abierta, hay hiato y lleva tilde: país, río, baúl.
-m||país|pais;paìs|Pa-ís: hiato con i tónica.
-m||río|rio;ríó|Rí-o: hiato con i tónica.
-m||baúl|baul;baùl|Ba-úl: hiato con u tónica.
+m||país|pais;paìs;paíss|Pa-ís: hiato con i tónica.
+m||río|rio;rió;ríó|Rí-o: hiato con i tónica.
+m||baúl|baul;bául;baùl|Ba-úl: hiato con u tónica.
 m|¿Cuántas sílabas tiene "ciudad"?|2|3;1|Ciu-dad.
 m|"Poeta" tiene...|hiato|diptongo;triptongo|Po-e-ta.
 m|"Cuento" tiene...|diptongo|hiato;triptongo|Cuen-to.
 
 ## cas|6|ort|diacritica|Tilde diacrítica
 > él (pronombre) / el (artículo); tú / tu; mí / mi; sí / si; té (bebida) / te; más / mas; sé / se.
-m|___ dijo que vendría.|Él|El;Èl|Pronombre: con tilde.
-m|¿Quieres un ___ con limón?|té|te;tè|Bebida: con tilde.
-m|Esto es para ___ .|mí|mi;mì|Pronombre: con tilde.
-m|___ libro es azul.|Tu|Tú;Tù|Posesivo: sin tilde.
-m|Quiero ___ chocolate.|más|mas;màs|Cantidad: con tilde.
-m|No ___ dónde está.|sé|se;sè|Verbo saber: con tilde.
+m|___ dijo que vendría.|Él|El;Ella|Pronombre: con tilde.
+m|¿Quieres un ___ con limón?|té|te;tens|Bebida: con tilde.
+m|Esto es para ___ .|mí|mi;me|Pronombre: con tilde.
+m|___ libro es azul.|Tu|Tú;Su|Posesivo: sin tilde.
+m|Quiero ___ chocolate.|más|mas;mes|Cantidad: con tilde.
+m|No ___ dónde está.|sé|se;sabe|Verbo saber: con tilde.
 
 ## cas|6|gra|sujeto|Sujeto, predicado y pronombres
 > Sujeto: quien realiza la acción; concuerda con el verbo. Predicado: lo que se dice del sujeto; su núcleo es el verbo. Pronombres personales: yo, tú, él, ella, nosotros, vosotros, ellos...
@@ -354,11 +354,11 @@ m|Si yo ___ alas, volaría. (tener)|tuviera|tendría;tengo|
 
 ## cas|6|voc|homofonos|Homófonos y polisemia
 > Homófonos: suenan igual pero se escriben distinto (ola/hola, vaca/baca, tubo/tuvo). Polisemia: una palabra con varios significados (banco).
-m|Saltamos una ___ enorme en la playa.|ola|hola;olá|Ola (del mar) sin h.
-m|La ___ da leche.|vaca|baca;vacca|
-m|El agua sale por el ___ .|tubo|tuvo;tuvó|Tuvo es del verbo tener.
-m|Lo he ___ yo solo.|hecho|echo;hechó|Hecho, del verbo hacer.
-m|Mañana vamos a ___ en las elecciones.|votar|botar;vottar|Votar (dar el voto) con v.
+m|Saltamos una ___ enorme en la playa.|ola|hola;hora|Ola (del mar) sin h.
+m|La ___ da leche.|vaca|baca;baya|
+m|El agua sale por el ___ .|tubo|tuvo;tuve|Tuvo es del verbo tener.
+m|Lo he ___ yo solo.|hecho|echo;echado|Hecho, del verbo hacer.
+m|Mañana vamos a ___ en las elecciones.|votar|botar;volar|Votar (dar el voto) con v.
 m|¿En qué frase "banco" es para sentarse?|Me senté en un banco del parque.|Abrió una cuenta en el banco.;Vimos un banco de peces.|
 
 ## cas|6|lec|lec6|Lectura: Los volcanes de Canarias
@@ -379,12 +379,12 @@ m|"¡Ay!" es...|interjección|adverbio;conjunción|
 
 ## cas|E1|ort|interrog|Tilde en interrogativos y exclamativos
 > Qué, quién, cuál, cómo, cuándo, dónde y cuánto llevan tilde en preguntas y exclamaciones, también indirectas (No sé dónde está). No la llevan como relativos o conjunciones (La casa donde vivo).
-m|¿___ hora es?|Qué|Que;Qüé|
-m|No sé ___ vendrá.|cuándo|cuando;cúando|Pregunta indirecta: con tilde.
-m|La casa ___ vivo es grande.|donde|dónde;dondé|Relativo: sin tilde.
-m|¡___ bonito!|Qué|Que;Quê|Exclamación: con tilde.
-m|Dime ___ te llamas.|cómo|como;cómó|Pregunta indirecta: con tilde.
-m|Lo haré ___ pueda.|cuando|cuándo;cuandó|No es pregunta: sin tilde.
+m|¿___ hora es?|Qué|Que;Cuál|
+m|No sé ___ vendrá.|cuándo|cuando;cuánto|Pregunta indirecta: con tilde.
+m|La casa ___ vivo es grande.|donde|dónde;adonde|Relativo: sin tilde.
+m|¡___ bonito!|Qué|Que;Cuán|Exclamación: con tilde.
+m|Dime ___ te llamas.|cómo|como;cuál|Pregunta indirecta: con tilde.
+m|Lo haré ___ pueda.|cuando|cuándo;cuanto|No es pregunta: sin tilde.
 
 ## cas|E1|voc|formacion|Formación de palabras
 > Lexema (raíz) + morfemas. Prefijos delante (des-hacer, re-leer, in-capaz) y sufijos detrás (jardin-ero, pan-adería). Compuestas: dos palabras (saca-puntas).
@@ -491,12 +491,12 @@ m|"cama" en anglés|leg|arm;foot|
 
 ## eng|5|ort|spell5|Spelling
 > Moltes paraules en anglés no s'escriuen com sonen. Escolta-les i fixa't en les lletres que no sonen.
-m||friend|freind;frend|
-m||because|becouse;becuase|
-m||school|scool;shool|
-m||beautiful|beatiful;beutiful|
-m||yellow|yelow;yellou|
-m||teacher|ticher;teatcher|
+m||friend|freind;frend;frient|
+m||because|becouse;becuase;becose|
+m||school|scool;shool;schol|
+m||beautiful|beatiful;beutiful;beautifull|
+m||yellow|yelow;yellou;yelloe|
+m||teacher|ticher;teatcher;teacer|
 
 ## eng|5|esc|write5|Write in English
 > Escriu la paraula en anglés. Recorda: els dies de la setmana van en majúscula.
