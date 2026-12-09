@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612091330">
+<meta name="app-version" content="202612091400">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -466,7 +466,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');cur=null;
-   if(lv&&(h[1]||'').split(',').includes('web')){cur={lang,lv,sk:'uni',id:lang+lv+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
+   const fl=(h[1]||'').split(',');if(lv&&fl.includes('web')){const L2=fl.includes('P')?{'5':'6','E1':'E2'}[lv]:lv;cur={lang,lv:L2,sk:'uni',id:lang+L2+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
   if(!cur)continue;
   if(ln.startsWith('> ')){cur.rule+=ln.slice(2);continue}
   const p=ln.split('|'),k=p[0],ins=p[1];
