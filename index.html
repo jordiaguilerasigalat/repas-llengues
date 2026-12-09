@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612090000">
+<meta name="app-version" content="202612090600">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -612,8 +612,8 @@ function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','e
 const byId=id=>{if(id.startsWith('dic.')){const [,l,...r]=id.split('.');const a=r.join('.');return {id,k:'d',a,alts:[a],e:'',q:'',tp:{lang:l,sk:'dic',name:LANG[l].dic,rule:''},text:null}}
  for(const t of T)for(const i of t.items)if(i.id===id)return i;return null};
 function pauseQ(){if(!Q||Q.i>=Q.list.length)return;const i=Q.i+(Q.done?1:0);if(i>=Q.list.length)return;
- P().paused={kind:Q.kind,arg:Q.arg,label:Q.label,ids:Q.list.map(x=>x.id),i,ok:Q.ok,miss:Q.miss.map(x=>x.id),when:Date.now()};save()}
-function resume(){const z=P().paused;if(!z)return;const list=z.ids.map(byId).filter(Boolean);if(!list.length){delete P().paused;save();return renderHome()}
+ P().paused={kind:Q.kind,lang:S.lang,arg:Q.arg,label:Q.label,ids:Q.list.map(x=>x.id),i,ok:Q.ok,miss:Q.miss.map(x=>x.id),when:Date.now()};save()}
+function resume(){const z=P().paused;if(!z)return;if(z.lang)S.lang=z.lang;let list=z.ids.map(byId).filter(Boolean);if(z.kind==='daily'||z.kind==='err'){list=list.filter(i=>i.tp.lang===S.lang)}if(!list.length){delete P().paused;save();return renderHome()}
  Q={kind:z.kind,arg:z.arg,list,i:Math.min(z.i,list.length-1),ok:z.ok,miss:z.miss.map(byId).filter(Boolean),label:z.label,done:false,topic:z.kind==='topic'?T.find(x=>x.id===z.arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  delete P().paused;save();show('quiz');renderQ()}
 function goBack(){if(VIEW==='quiz'&&Q){if(!Q.exam)pauseQ();Q=null}if(VIEW!=='unit'&&VIEW!=='home'&&HUB&&T.find(x=>x.id===HUB))return openUnit(HUB,true);HUB=null;show('home',true);renderHome()}
@@ -932,7 +932,7 @@ $('#whoQO').addEventListener('click',e=>{if(e.target.id==='wnBack')return whoQ()
 const APPV=document.querySelector('meta[name=app-version]').content;
 async function checkV(){try{const r=await fetch('index.html',{cache:'no-store'});const t=await r.text();const m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APPV)$('#upd').hidden=false}catch(e){}}
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>{r.update().catch(()=>{});checkV()},30*60e3)}).catch(()=>{});
- navigator.serviceWorker.addEventListener('controllerchange',checkV);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV()})}}catch(e){}
+ let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;if(VIEW==='home'){rl=true;location.reload()}else checkV()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV()})}}catch(e){}
 }
 </script>
 </body>
