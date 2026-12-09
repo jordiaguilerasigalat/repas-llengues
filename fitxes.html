@@ -107,10 +107,10 @@ function parse(){const G={};let g=null,t=null;
   if(!t)continue;
   if(ln.startsWith('> ')){t.rule+=ln.slice(2);continue}
   const p=ln.split('|'),k=p[0];
-  if(k==='R'||k==='W'||k==='D')continue;
+  if(k==='R'||k==='W'||k==='D'||k==='K'||k==='M'||k==='E')continue;
   if(k==='e'){t.e.push(p[1],p[2]);continue}
   if(k==='r'){t.r.push({title:p[1],text:p[2],qs:(p[3]||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]})});continue}
-  const ex={k,ins:p[1]};
+  const ex={k:k==='T'?'p':k,ins:p[1]};
   if(k==='c'){ex.cats=p[2].split(',');ex.items=p[3].split(';').filter(Boolean)}else ex.items=(p[2]||'').split(';').map(s=>s.trim().replace(/\{[^}]*\}|#\w+$/g,'')).filter(Boolean);
   t.ex.push(ex)}
  return G}

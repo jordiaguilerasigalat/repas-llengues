@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612091500">
+<meta name="app-version" content="202612091600">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -701,6 +701,14 @@ function say(t,l){if(!canTTS)return;try{const u=new SpeechSynthesisUtterance(t);
  const v=pref.find(v=>(v.lang||'').toLowerCase().replace('_','-')===LANG[l].tts.toLowerCase())||pref[0];if(v)u.voice=v;u.lang=LANG[l].tts;u.rate=l==='eng'?.85:.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const FEM={val:['Toca primer la paraula equivocada.','Escriu la paraula corregida.','Omple tots els buits abans de comprovar.'],cas:['Toca primero la palabra equivocada.','Escribe la palabra corregida.','Rellena todos los huecos antes de comprobar.'],eng:['First tap the wrong word.','Write the correct word.','Fill in all the gaps first.']};
 function sayRate(t,l,r){if(!canTTS)return;try{const u=new SpeechSynthesisUtterance(t);const pref=voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(LANG[l].v));const v=pref.find(v=>(v.lang||'').toLowerCase().replace('_','-')===LANG[l].tts.toLowerCase())||pref[0];if(v)u.voice=v;u.lang=LANG[l].tts;u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);let REC=null;
+function recStart(t){if(REC)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const mr=new MediaRecorder(st);const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());REC=null;const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));const o=$('#raOut');if(!o)return;
+  o.innerHTML=`<p style="margin:10px 0 6px"><b>Escolta't:</b></p><audio controls src="${url}" style="width:100%"></audio>${hasV(t.lang)?`<p><button class="btn alt" data-usay>${SPK} Escolta el model</button></p>`:''}<p style="margin:10px 0 6px"><b>Com t'ha eixit?</b></p><div class="row"><button class="btn alt" data-rarate="3">Molt bé</button><button class="btn alt" data-rarate="2">Bé, però puc millorar</button><button class="btn alt" data-rarate="1">M'he embussat</button></div>`;
+  const a=document.querySelector('[data-rarec]'),b=document.querySelector('[data-rastop]');if(a)a.hidden=false;if(b)b.hidden=true};
+ mr.start();REC=mr;const a=document.querySelector('[data-rarec]'),b=document.querySelector('[data-rastop]');if(a)a.hidden=true;if(b)b.hidden=false;const o=$('#raOut');if(o)o.innerHTML='<p class="note">Gravant… llig a poc a poc i amb bona entonació.</p>'})
+ .catch(()=>{const o=$('#raOut');if(o)o.innerHTML='<p class="note">No s\'ha pogut usar el micròfon. Cal donar permís al navegador.</p>'})}
+function recStop(){try{if(REC)REC.stop()}catch(e){REC=null}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const spoken=it=>{let t=it.blanks?it.blanks.reduce((q,b)=>q.replace('___',b),it.q):it.k==='m'&&it.q.includes('___')?it.q.replace(/_{2,}/,it.a):it.a;return t.replace(/\s*\([^)]*\)/g,'').replace(/\s+([.,!?])/g,'$1')};
 
@@ -777,7 +785,7 @@ function start(kind,arg,kd){
   list=shuf(due.concat(nw));if(list.length<N){const extra=shuf(myTopics(S.lang).flatMap(t=>t.items).filter(i=>!list.includes(i)&&!i.text));list=list.concat(extra.slice(0,N-list.length))}
   label="Sessió de hui · "+LANG[S.lang].n}
  else if(kind==='err'){list=shuf(errItems()).slice(0,S.len||10);label='Les meues errades · '+LANG[S.lang].n}
- else if(kind==='topic'){const t=T.find(x=>x.id===arg);let its=t.items.filter(i=>!i.text||!t.read||i.text!==t.read);kd=kd||'';let note='';
+ else if(kind==='topic'){const t=T.find(x=>x.id===arg);kd=kd||'';let its=(kd==='vf'||kd==='inf')?t.items.slice():t.items.filter(i=>!i.text||!t.read||i.text!==t.read);let note='';
   if(kd){const f=its.filter(i=>kindOf(i)===kd);if(f.length){its=f;note=' · '+KINDS[kd]}else note=' · (sense '+KINDS[kd].toLowerCase()+': tots els tipus)'}
   list=t.text&&!kd?its.slice():shuf(its).slice(0,S.len&&S.len>10?12:8);label=t.name+note}
  else if(kind==='terr'){const t=T.find(x=>x.id===arg);const st=P().it;list=shuf(t.items.filter(i=>st[i.id]&&st[i.id].ko)).sort((a,b)=>st[b.id].ko-st[a.id].ko).slice(0,10);label='Errades · '+t.name}
@@ -913,6 +921,8 @@ function renderReport(){const cur=S.who;let h='';const wk=weekNo();
    h+=`<table><tr><th>Tema</th><th class="n">Dominat</th><th class="n">Encerts</th><th class="n">Errades</th></tr>${ts.map(t=>{let ok=0,ko=0;t.items.forEach(i=>{const s=st[i.id];if(s){ok+=s.ok;ko+=s.ko}});return `<tr><td>${esc(t.name)}${mastery(t)>=.8?' 🏅':''}</td><td class="n">${Math.round(mastery(t)*100)}%</td><td class="n">${ok}</td><td class="n">${ko}</td></tr>`}).join('')}</table>`;
    const ex=(p.exams||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});
    if(ex.length)h+=`<p><b>Exàmens:</b> ${ex.slice(-10).map(x=>`${esc((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0]} ${String(x.n).replace('.',',')} (${esc(x.d)})`).join(' · ')}</p>`;
+   const wr=(p.wrs||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(wr.length)h+=`<p><b>Redaccions:</b> ${wr.slice(-6).map(x=>`${esc(x.d)} · ${esc(((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0])} · ${x.n} paraules · revisió ${x.ok}/${x.of}`).join('; ')}</p>`;
+   const ra=(p.ra||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(ra.length)h+=`<p><b>Lectura en veu alta:</b> ${ra.length} ${ra.length===1?'vegada':'vegades'} (última: ${esc(ra[ra.length-1].d)}, ${['','li ha costat','bé, pot millorar','molt bé'][ra[ra.length-1].r]})</p>`;
    const worst=myTopics(l).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].ko).sort((a,b)=>st[b.id].ko-st[a.id].ko||st[a.id].b-st[b.id].b).slice(0,8);
    if(worst.length)h+=`<p><b>Li costa més:</b></p><ul>${worst.map(i=>`<li>${esc(i.q||i.ins||LANG[l].ort)} → <b>${esc(i.a)}</b> <span class="note">(${st[i.id].ko} errades)</span></li>`).join('')}</ul>`}}
  S.who=cur;$('#repOut').innerHTML=h;show('report')}
@@ -955,7 +965,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  TB.err=errs.length?`<ul class="miss" style="margin:0">${errs.slice(0,12).map(i=>`<li>${esc(qTxt(i,L))}<br><small>Correcta:</small> <b>${esc(i.a)}</b> <small>· ${st[i.id].ko} ${st[i.id].ko===1?'errada':'errades'}${st[i.id].last?' · ja l\'encertes':''}</small></li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="btn" data-uerr>Practica estes errades</button></div>`:'<p class="note">Cap errada en este tema. Així m\'agrada!</p>';
  TB.th=(TH[id]?`<ul class="th" style="font-size:16.5px">${TH[id].map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn alt" data-uth>Obri-la en gran o imprimix-la</button></div>`:t.rule?`<p>${esc(t.rule)}</p>`:'')
   +`<h3 style="margin-top:16px">Exercicis per tipus</h3><div class="kbtns">${`<button class="btn" data-uk="">Tots els tipus<small>${base.length}</small></button>`+Object.keys(KINDS).filter(k=>k&&kc[k]).map(k=>`<button class="btn alt" data-uk="${k}">${KINDS[k]}<small>${kc[k]}</small></button>`).join('')}</div>`;
- if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>`}
+ if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>${canRec?`<div class="ra"><h3 style="margin:18px 0 4px">Llig en veu alta</h3><p class="note" style="margin:0 0 8px">Grava't llegint el text. Després escolta't${hv?' i compara amb la veu model':''}.</p><div class="row"><button class="btn alt" data-rarec>● Grava't</button><button class="btn" data-rastop hidden>■ Para</button></div><div id="raOut"></div></div>`:''}`}
  if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div><h3 style="margin-top:16px">Més dictats per extensió i dificultat</h3><p class="note" style="margin:0 0 10px">Tria curt, mitjà o llarg i fàcil, mitjana o difícil.</p><button class="btn alt" data-udb>Obri els dictats de ${LANG[t.lang].n.toLowerCase()}</button>`;
  if(t.wr&&t.wr.length)TB.wr=`${t.wr.map((x,j)=>`<p style="margin:0 0 8px">${j+1}. ${esc(x)}</p>`).join('')}<div class="row">${t.wr.map((x,j)=>`<button class="btn${j?' alt':''}" data-uwr="${j}">Tema ${j+1}</button>`).join('')}</div>${t.model?'<p class="note">El tema 1 té un model per a comparar quan acabes.</p>':''}`;
  if(t.book)TB.fx=`<p class="note" style="margin:0 0 10px">Les fitxes d'esta unitat per a imprimir, amb el solucionari al final.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">Obri les fitxes de la unitat</a>`;
@@ -977,6 +987,9 @@ $('#uOut').addEventListener('click',e=>{const t=T.find(x=>x.id===HUB);if(!t)retu
  if(e.target.closest('[data-uth]'))return showTheory(t.id);
  if(e.target.closest('[data-urd]'))return start('read',t.id);
  if(e.target.closest('[data-usay]'))return say(t.read.title+'. '+t.read.body,t.lang);
+ if(e.target.closest('[data-rarec]'))return recStart(t);
+ if(e.target.closest('[data-rastop]'))return recStop();
+ if(b=e.target.closest('[data-rarate]')){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:'Lectura en veu alta · '+t.name+' · '+b.textContent,ok:1,n:1});(p.ra=p.ra||[]).push({t:t.id,d:`${d.getDate()}/${d.getMonth()+1}`,r:+b.dataset.rarate});if(p.ra.length>100)p.ra.shift();save();$('#raOut').insertAdjacentHTML('beforeend','<p class="note">Guardat a l\'informe. Pots tornar a gravar-te quan vulgues.</p>');document.querySelectorAll('[data-rarate]').forEach(x=>x.disabled=true);return}
  if(b=e.target.closest('[data-udi]'))return openDict(t.id,b.dataset.udi);
  if(e.target.closest('[data-udb]'))return openDict('bank:'+t.lang,'s','f',0);
  if(b=e.target.closest('[data-uwr]'))return openWrite(t.id,+b.dataset.uwr);
@@ -1076,9 +1089,26 @@ $('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.ke
 $('#wPick').addEventListener('click',e=>{const b=e.target.closest('[data-wj]');if(b)openWrite(WR.t.id,+b.dataset.wj)});
 $('#wModel').addEventListener('click',()=>{$('#wOut').innerHTML=`<h3 style="margin:0 0 6px">Un model possible</h3><div class="model">${esc(WR.t.model)}</div><p class="note">No cal que el teu siga igual: compara'l i mira què pots millorar.</p>`});
 $('#wDone').addEventListener('click',()=>{const n=($('#wTxt').value.match(/\S+/g)||[]).length;if(n<10){$('#wOut').innerHTML='<p class="note">Escriu una mica més abans d\'acabar.</p>';return}
+ const rv=wReview($('#wTxt').value,WR.t);
  const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:'Redacció · '+WR.t.name,ok:n,n:n});const w0=weekN(p);p.wk={w:weekNo(),n:w0+1};save();
  const ok=[...document.querySelectorAll('#wChk input')].filter(x=>x.checked).length;
- $('#wOut').innerHTML=`<p class="fb show good" style="display:block"><strong class="t">Molt bé!</strong> Has escrit ${n} paraules i has comprovat ${ok} de ${CHK[WR.t.lang].length} punts. El text queda guardat en este aparell.</p>`});
+ (p.wrs=p.wrs||[]).push({t:WR.t.id,j:WR.j,d:`${d.getDate()}/${d.getMonth()+1}`,n,ok:rv.filter(x=>x[0]).length,of:rv.length,tx:$('#wTxt').value.slice(0,3000)});if(p.wrs.length>60)p.wrs.shift();save();
+ $('#wOut').innerHTML=`<p class="fb show good" style="display:block"><strong class="t">Molt bé!</strong> Has escrit ${n} paraules i has comprovat ${ok} de ${CHK[WR.t.lang].length} punts. El text queda guardat en este aparell i a l'informe per a pares.</p><h3 style="margin:14px 0 6px">Revisió automàtica</h3><ul class="miss" style="margin:0">${rv.map(x=>`<li class="${x[0]?'okl':''}">${x[0]?'✓':'⚠'} ${esc(x[1])}</li>`).join('')}</ul><p class="note">Esta revisió només mira coses que es poden comptar. El contingut i l'ortografia, revisa'ls tu o amb una persona adulta.</p>`});
+const CONN={val:['i','però','perquè','després','finalment','primer','a més','també','per tant','en canvi','quan','per això','mentre','al final','ja que','no obstant això'],cas:['y','pero','porque','después','finalmente','primero','además','también','por tanto','en cambio','cuando','por eso','mientras','al final','ya que','sin embargo'],eng:['and','but','because','then','finally','first','also','so','when','after that','while','however','next']};
+const CALC={val:{bueno:'bé / bo',pues:'doncs',vale:'d\'acord',entonces:'aleshores',hasta:'fins a',luego:'després',siguiente:'següent',avui:'hui',algo:'alguna cosa'},cas:{},eng:{}};
+function wReview(tx,t){const L=t.lang,r=[];const words=tx.match(/[\p{L}'’-]+/gu)||[];const n=words.length;const target=/^E/.test(t.lv)?80:50;
+ r.push([n>=target,n>=target?`Llargària: ${n} paraules (objectiu ${target}).`:`Llargària: ${n} paraules. Intenta arribar a ${target}.`]);
+ const sents=tx.trim().split(/(?<=[.!?])\s+/).filter(Boolean);const badCap=sents.filter(x=>{const c=x.replace(/^[«"¿¡(\-–—\s]+/,'').charAt(0);return c&&c!==c.toUpperCase()}).length;
+ r.push([!badCap,badCap?`${badCap} ${badCap===1?'oració no comença':'oracions no comencen'} amb majúscula.`:'Totes les oracions comencen amb majúscula.']);
+ const endOk=/[.!?…»"]\s*$/.test(tx.trim());r.push([endOk,endOk?'El text acaba amb un signe de puntuació.':'Falta el punt final.']);
+ const low=' '+tx.toLowerCase().replace(/[.,;:!?¿¡«»"()]/g,' ').replace(/\s+/g,' ')+' ';const used=CONN[L].filter(c=>low.includes(' '+c+' '));
+ r.push([used.length>=3,used.length>=3?`Has usat ${used.length} connectors (${used.slice(0,5).join(', ')}).`:`Només ${used.length} connector${used.length===1?'':'s'}${used.length?' ('+used.join(', ')+')':''}. Prova d'afegir-ne: ${CONN[L].filter(c=>!used.includes(c)).slice(0,4).join(', ')}.`]);
+ const STP=new Set((L==='eng'?'the a an and to of in is it i my he she we they was were are have has at on for with but':L==='cas'?'el la los las un una y de del en a que es por con mi se lo le al me pero':'el la els les un una i de del en a que és per amb el meu la meua es em al però').split(' '));
+ const cnt={};words.forEach(w=>{const k=w.toLowerCase();if(k.length>3&&!STP.has(k))cnt[k]=(cnt[k]||0)+1});const rep0=Object.entries(cnt).filter(([k,v])=>v>=4).map(([k])=>k);
+ r.push([!rep0.length,rep0.length?`Repetixes molt: ${rep0.slice(0,3).join(', ')}. Busca sinònims o pronoms.`:'No repetixes massa cap paraula.']);
+ const cal=Object.keys(CALC[L]).filter(k=>low.includes(' '+k+' '));if(L==='val')r.push([!cal.length,cal.length?`Revisa: ${cal.map(k=>`«${k}» → ${CALC.val[k]}`).join('; ')}.`:'No hi ha castellanismes freqüents.']);
+ if(L==='eng'){const li=/(^|[^\p{L}])i([^\p{L}'’]|$)/u.test(tx);r.push([!li,li?'Escriu «I» (jo) sempre amb majúscula.':'«I» sempre en majúscula: correcte.'])}
+ return r}
 $('#repBack').addEventListener('click',()=>$('#backF').click());
 $('#repPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 $('#updGo').addEventListener('click',()=>location.reload());
