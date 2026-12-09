@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612091600">
+<meta name="app-version" content="202612091348">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -417,7 +417,7 @@ footer{padding-bottom:80px}
 <div class="whoq" id="whoQ" hidden role="dialog" aria-modal="true" aria-labelledby="whoQT"><div class="in"><h2 id="whoQT">Qui eres?</h2><p>Tria el teu nom perquè el progrés es guarde al teu perfil.</p><div class="opts" id="whoQO"></div></div></div>
 <div class="upd" id="upd" hidden role="status"><span>Hi ha una versió nova de la web.</span><button class="btn" id="updGo">Actualitza</button></div>
 <dialog class="th" id="thDlg"><div class="in"><h3 id="thDT"></h3><ul class="th" id="thDL"></ul></div><div class="x"><button class="btn" id="thDX">Tanca</button></div></dialog>
-<footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span></footer>
+<footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span><br><span id="updTime" class="note"></span></footer>
 
 <script src="data.js"></script>
 <script src="teoria.js"></script>
@@ -1196,6 +1196,7 @@ $('#whoQO').addEventListener('submit',e=>{e.preventDefault();const n=$('#wnN').v
  S.extra[n]=c;PROF[n]=Object.assign({extra:1},KIDP[c]);S.p[n]={it:{},days:[],log:[],n:0,ok:0};S.who=n;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome()});
 $('#whoQO').addEventListener('click',e=>{if(e.target.id==='wnBack')return whoQ();const b=e.target.closest('[data-wq]');if(!b)return;if(!b.dataset.wq)return whoQ(true);S.who=b.dataset.wq;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome()});
 const APPV=document.querySelector('meta[name=app-version]').content;
+{const v=APPV,e=document.getElementById('updTime');if(e&&/^\d{12}$/.test(v))e.textContent=`Última actualització: ${+v.slice(6,8)}/${+v.slice(4,6)}/${v.slice(0,4)} a les ${v.slice(8,10)}:${v.slice(10,12)}`}
 async function checkV(){try{const r=await fetch('index.html',{cache:'no-store'});const t=await r.text();const m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APPV)$('#upd').hidden=false}catch(e){}}
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>{r.update().catch(()=>{});checkV()},30*60e3)}).catch(()=>{});
  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;if(VIEW==='home'){rl=true;location.reload()}else checkV()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV()})}}catch(e){}
