@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612090700">
+<meta name="app-version" content="202612090730">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -164,6 +164,13 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 .dtext{font-size:19px;line-height:1.7}.dtext .ok{color:var(--ok)}.dtext .ko{color:var(--bad);text-decoration:line-through}.dtext .fix{color:var(--ok);font-weight:800;margin:0 2px}.dtext .mis{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:4px;padding:0 3px}.dtext .acc{color:#c77c00;text-decoration:underline wavy}
 .dseg{font-size:clamp(20px,3vw,26px);font-weight:700;background:var(--soft);border-radius:12px;padding:14px 16px;margin:10px 0}
 #dSize,#dDif{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
+.cfgb{margin:14px 0 6px}.cfgb h3{margin:0 0 4px;font-size:18px}.cfgb .note{margin:0 0 8px}
+.wrapk{flex-wrap:wrap;overflow:visible}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.modes button{text-align:left;border:3px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:64px}
+.modes button b{display:block;font-size:18px}.modes button span{color:var(--mute);font-size:14.5px}
+.modes button.on{border-color:var(--c);background:var(--soft)}
+.ecor li{border-top:2px solid var(--line);padding:10px 0}.ecor .g{color:var(--bad);font-weight:700}.ecor .r{color:var(--ok);font-weight:800}.ecor .ok{color:var(--ok)}
 .klab{align-self:center;font-weight:800;font-size:14px;color:var(--mute);min-width:76px}
 .kchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-top:6px;scrollbar-width:thin}
 .kchips button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:800;font-size:15px;color:var(--ink)}
@@ -268,7 +275,7 @@ footer{padding-bottom:80px}
      <h2>Sessió de hui</h2>
      <p id="todayTxt">10 preguntes, uns 5 minuts.</p>
      <div class="lenrow" id="lenRow"></div>
-     <div class="row"><button class="btn" id="goDaily">Comença</button><button class="btn alt" id="goErr">Les meues errades</button></div>
+     <div class="row"><button class="btn" id="goDaily">Comença</button><button class="btn alt" id="goErr">Les meues errades</button><button class="btn alt" id="goCfg">Pràctica a mida</button></div>
     </div>
     <svg viewBox="0 0 150 130" aria-hidden="true">
      <g><rect x="18" y="86" width="118" height="26" rx="5" fill="#2e8b3a"/><rect x="18" y="86" width="118" height="6" rx="3" fill="#fff" opacity=".25"/><rect x="24" y="92" width="16" height="20" fill="#fff" opacity=".35"/></g>
@@ -335,6 +342,20 @@ footer{padding-bottom:80px}
   <div class="hub" id="uOut"></div>
  </section>
 
+ <section id="cfg" hidden>
+  <div class="sheet">
+   <div class="qtop"><span class="qlabel" id="cfgLabel">Pràctica a mida</span></div>
+   <h2 class="q" style="margin:10px 0 4px">Pràctica a mida</h2>
+   <p class="note" id="cfgScope"></p>
+   <div class="cfgb"><h3>Quins exercicis?</h3><p class="note">Tria'n un o més.</p><div class="kchips wrapk" id="cfgK"></div></div>
+   <div class="cfgb"><h3>Quants?</h3><div class="kchips wrapk" id="cfgN"></div></div>
+   <div class="cfgb"><h3>Dificultat</h3><div class="kchips wrapk" id="cfgD"></div><p class="note" id="cfgDn"></p></div>
+   <div class="cfgb"><h3>Com els vols fer?</h3><div class="modes" id="cfgM"></div></div>
+   <p class="note" id="cfgInfo"></p>
+   <div class="row"><button class="btn" id="cfgGo">Comença</button></div>
+  </div>
+ </section>
+
  <section id="dict" hidden>
   <div class="sheet">
    <div class="qtop"><span class="qlabel" id="dLabel"></span></div>
@@ -377,7 +398,7 @@ footer{padding-bottom:80px}
    <p class="qlabel" id="eLabel"></p>
    <p class="score" id="eScore"></p>
    <p class="q" id="eMsg" style="font-size:26px"></p>
-   <ul class="miss" id="eMiss"></ul>
+   <ul class="miss ecor" id="eMiss"></ul>
    <div class="row"><button class="btn" id="again">Una altra ronda</button><button class="btn alt" id="home2">Torna a l'inici</button></div>
   </div>
  </section>
@@ -617,14 +638,15 @@ function start(kind,arg,kd){
   if(kd){const f=its.filter(i=>kindOf(i)===kd);if(f.length){its=f;note=' · '+KINDS[kd]}else note=' · (sense '+KINDS[kd].toLowerCase()+': tots els tipus)'}
   list=t.text&&!kd?its.slice():shuf(its).slice(0,S.len&&S.len>10?12:8);label=t.name+note}
  else if(kind==='terr'){const t=T.find(x=>x.id===arg);const st=P().it;list=shuf(t.items.filter(i=>st[i.id]&&st[i.id].ko)).sort((a,b)=>st[b.id].ko-st[a.id].ko).slice(0,10);label='Errades · '+t.name}
+ else if(kind==='custom'){const c=CFG||{kinds:[],n:10,dif:'',mode:'bat',scope:arg};list=shuf(cfgFilter()).slice(0,c.n);const t=arg&&T.find(x=>x.id===arg);label=(c.mode==='exam'?'Examen a mida':'Pràctica a mida')+' · '+(t?t.name:LANG[S.lang].n)}
  else if(kind==='exam'){const t=T.find(x=>x.id===arg);list=shuf(t.items.filter(i=>!i.text)).slice(0,15);label='Examen · '+t.name}
  else if(kind==='read'){const t=T.find(x=>x.id===arg);list=t.items.filter(i=>i.text&&i.text===t.read);label='Lectura · '+t.name}
  else if(kind==='dic'){list=shuf(dicPool(S.lang,arg)).slice(0,8);label=LANG[S.lang].dic+(arg==='s'?' (frases)':'')}
  if(!list.length)return;
- Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,exam:kind==='exam',kd:kd||'',med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
+ Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,topic:kind==='topic'?T.find(x=>x.id===arg):null,exam:kind==='exam'||(kind==='custom'&&CFG&&CFG.mode==='exam'),kd:kd||'',med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  show('quiz');renderQ()}
 let VIEW='home',HUB=null;
-function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','end','theory','report','write','unit','dict'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write'||v==='dict');
+function show(v,fromPop){const prev=VIEW;VIEW=v;for(const s of ['home','quiz','end','theory','report','write','unit','dict','cfg'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write'||v==='dict');
  $('#backF').hidden=v==='home';if(v==='end')$('#home2').textContent=HUB?'Torna al tema':"Torna a l'inici";
  if(!fromPop){try{if(v==='home'){if(history.state&&history.state.v)history.replaceState({v:'home'},'')}else if(prev==='home'||(prev==='unit'&&v!=='home'))history.pushState({v},'');else history.replaceState({v},'')}catch(e){}}}
 /* sessió a mitges: es guarda en local per a reprendre-la */
@@ -687,7 +709,7 @@ function gotAns(it){try{
  }catch(e){}return ''}
 function answer(ok,near){
  if(Q.done)return;Q.done=true;const it=Q.list[Q.i],l=it.tp.lang;
- record(it,ok);if(ok)Q.ok++;else{Q.miss.push(it);if(it.k!=='d'){const p=P(),d=new Date();(p.cor=p.cor||[]).push({id:it.id,g:gotAns(it),d:`${d.getDate()}/${d.getMonth()+1}`});if(p.cor.length>200)p.cor.shift();save()}}
+ record(it,ok);if(ok)Q.ok++;else{Q.miss.push(it);const gg=it.k==='d'?'':gotAns(it);(Q.got=Q.got||{})[it.id]=gg;if(it.k!=='d'){const p=P(),d=new Date();(p.cor=p.cor||[]).push({id:it.id,g:gg,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.cor.length>200)p.cor.shift();save()}}
  const fb=$('#fb');
  if(Q.exam){fb.className='fb show';fb.innerHTML='<strong class="t">Resposta guardada.</strong>';if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba i mira la nota';n.focus();return}
  fb.className='fb show '+(ok?'good':'bad');
@@ -698,20 +720,25 @@ function answer(ok,near){
  if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}
  const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba';n.focus();
  if(l==='eng'&&hasV(l)&&it.tp.sk!=='lec'&&!['d','cl','mt'].includes(it.k))say(spoken(it),l)}
+function corList(){if(!Q.list.length)return'';const miss=new Set(Q.miss.map(i=>i.id));
+ return `<li><b>Correccions</b> <small>(${Q.ok} bé, ${Q.miss.length} malament)</small></li>`+Q.list.map((i,n)=>{const bad=miss.has(i.id);const g=(Q.got||{})[i.id];
+  return `<li class="${bad?'':'okl'}"><small>${n+1}.</small> ${esc(i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||i.ins||LANG[i.tp.lang].ort))}${i.text?` <small>(${esc(i.text.title)})</small>`:''}<br>`+
+  (bad?`${g?`<small>Vas respondre:</small> <span class="g">${esc(g)}</span><br>`:''}<small>Correcta:</small> <span class="r">${esc(i.a)}</span>`:`<span class="ok">✓ Correcta:</span> <b>${esc(i.a)}</b>`)+
+  (i.e?`<br><small>${esc(i.e)}</small>`:(bad&&i.tp.rule?`<br><small>Recorda: ${esc(i.tp.rule.slice(0,160))}${i.tp.rule.length>160?'…':''}</small>`:''))+`</li>`}).join('')}
 function finish(){
  const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label,ok:Q.ok,n:Q.list.length});if(p.log.length>60)p.log.shift();
  const w0=weekN(p);if(Q.list.length>=5){p.wk={w:weekNo(),n:w0+1}}save();
  const r=Q.ok/Q.list.length;
- if(Q.exam){const nota=Math.round(r*100)/10;(p.exams=p.exams||[]).push({t:Q.arg,n:nota,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.exams.length>80)p.exams.shift();save();
+ if(Q.exam){const nota=Math.round(r*100)/10;p.exams=p.exams||[];if(Q.arg)p.exams.push({t:Q.arg,n:nota,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.exams.length>80)p.exams.shift();save();
   $('#eLabel').textContent=Q.label;$('#eScore').innerHTML=`<span class="nota">${String(nota).replace('.',',')}</span><br><small>${Q.ok} de ${Q.list.length} correctes</small>`;
   $('#eMsg').textContent=nota>=9?'Excel·lent!':nota>=7?'Notable. Molt bé!':nota>=5?'Aprovat. Repassa les errades.':'Encara cal repassar esta unitat.';
-  $('#eMiss').innerHTML=Q.miss.length?'<li><b>Errades</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b></li>`).join(''):'';
+  $('#eMiss').innerHTML=corList();
   return show('end')}
  $('#eLabel').textContent=Q.label;$('#eScore').textContent=`${Q.ok}/${Q.list.length}`;
  const extra=[];if(w0<GOAL&&weekN(p)>=GOAL)extra.push('Objectiu de la setmana aconseguit! 🎉');
  const newMed=[...new Set(Q.list.map(i=>i.tp))].filter(t=>t.items&&Q.med0&&!Q.med0.has(t.id)&&mastery(t)>=.8);if(newMed.length)extra.push('Nova medalla 🏅: '+newMed.map(t=>t.name).join(', '));
  $('#eMsg').textContent=(r===1?'Perfecte! Ho domines.':r>=.8?'Molt bé! Quasi tot correcte.':r>=.5?'Bé! Repassa les que has fallat.':'Cal repassar-ho una mica més. Les errades tornaran a eixir.')+(extra.length?' '+extra.join(' '):'');
- $('#eMiss').innerHTML=Q.miss.length?'<li><b>Per a repassar</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='d'?'Dictat':i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b>${i.e?`<br><small>${esc(i.e)}</small>`:''}</li>`).join(''):'';
+ $('#eMiss').innerHTML=Q.kind==='custom'?corList():Q.miss.length?'<li><b>Per a repassar</b></li>'+Q.miss.map(i=>`<li>${esc(i.k==='d'?'Dictat':i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'?i.ins:(i.q||LANG[i.tp.lang].ort))}<br><small>Resposta:</small> <b>${esc(i.a)}</b>${i.e?`<br><small>${esc(i.e)}</small>`:''}</li>`).join(''):'';
  show('end')}
 
 let WR=null;
@@ -784,7 +811,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  const h=`<div class="card wide uhead"><p class="qlabel" style="margin:0 0 4px">${L.n} · ${LV[t.lv]}${t.sk!=='uni'?' · '+SK[t.sk]:''}</p><h2>${esc(t.name)}${plus?` <span class="badge p">Plus</span>`:''}${isCur?` <span class="badge cur">A classe</span>`:''}${med?` <span class="badge m">🏅 Medalla</span>`:''}</h2>
   <div class="bar"><i style="width:${m}%"></i></div>
   <div class="ustats"><div><b>${m}%</b><span>dominat</span></div><div><b>${t.items.length}</b><span>exercicis</span></div><div><b>${ok+ko?Math.round(ok/(ok+ko)*100)+'%':'–'}</b><span>encerts</span></div><div><b>${lastEx}</b><span>última nota d'examen</span></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repetix les errades${errs.length?` (${errs.length})`:''}</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button><button class="btn alt" data-ucfg>Pràctica a mida</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repetix les errades${errs.length?` (${errs.length})`:''}</button></div>
   ${canCur?`<label class="clsw"><input type="checkbox" id="uCur"${isCur?' checked':''}> És la unitat que fem ara a classe</label>`:''}
   <p class="next">Què faig ara? ${esc(next)}</p></div>
   <div class="wide"><div class="kchips utabs" role="tablist">${Object.keys(UTABS).filter(k=>TB[k]).map(k=>`<button role="tab" class="${k===UTAB?'on':''}" data-utab="${k}">${UTABS[k]}${k==='err'&&errs.length?`<small>${errs.length}</small>`:''}</button>`).join('')}</div>
@@ -794,6 +821,7 @@ $('#uOut').addEventListener('click',e=>{const t=T.find(x=>x.id===HUB);if(!t)retu
  if(b=e.target.closest('[data-utab]')){UTAB=b.dataset.utab;const y=scrollY;openUnit(t.id,true);scrollTo(0,y);return}
  if(b=e.target.closest('[data-uk]'))return start('topic',t.id,b.dataset.uk);
  if(e.target.closest('[data-uex]'))return start('exam',t.id);
+ if(e.target.closest('[data-ucfg]'))return openCfg(t.id);
  if(e.target.closest('[data-uth]'))return showTheory(t.id);
  if(e.target.closest('[data-urd]'))return start('read',t.id);
  if(e.target.closest('[data-usay]'))return say(t.read.title+'. '+t.read.body,t.lang);
@@ -863,6 +891,33 @@ $('#dChk').addEventListener('click',()=>{if(!DI)return;const got=$('#dTxt').valu
   <div class="row"><button class="btn" id="dAgain">Torna a fer-lo</button>${DI.bank?`<button class="btn alt" id="dNew">Un altre text</button>`:''}<button class="btn alt" id="dHub">${DI.bank&&!HUB?'Torna':'Torna al tema'}</button></div>`;
  $('#dTxt').disabled=true;$('#dChk').hidden=true;try{localStorage.removeItem(DI.key)}catch(e){}});
 $('#dOut').addEventListener('click',e=>{if(e.target.id==='dAgain'){try{localStorage.removeItem(DI.key)}catch(x){}openDict(DI.t.id,DI.z,DI.df,DI.k)}else if(e.target.id==='dNew')openDict(DI.t.id,DI.z,DI.df,DI.k+1);else if(e.target.id==='dHub')$('#backF').click()});
+
+/* ---------- pràctica a mida ---------- */
+const DIFN={f:'Fàcil',m:'Mitjana',d:'Difícil','':'Totes'};
+const CFGK=['m','f','w','cl','mt','o'];
+let CFG=null;
+const kW={m:0,mt:1,cl:1,o:2,f:2,w:3,d:2};
+function dScore(i){const st=P().it[i.id];let s=kW[kindOf(i)]||1;const L=((i.q||'')+(i.a||'')).length;if(L>60)s++;if(L>110)s++;if(i.tp.lv===PROF[S.who].plus)s+=2;if(i.text)s+=1;if(st&&st.ko>st.ok)s++;return s}
+function cfgPool(){const scope=CFG.scope;let ts=scope?[T.find(x=>x.id===scope)]:myTopics(S.lang);return ts.flatMap(t=>t.items).filter(i=>i.tp.lang===(scope?i.tp.lang:S.lang))}
+function cfgFilter(){const pool=cfgPool().filter(i=>!CFG.kinds.length||CFG.kinds.includes(kindOf(i)));if(!CFG.dif)return pool;
+ const sc=pool.map(dScore).sort((a,b)=>a-b);if(!sc.length)return [];const t1=sc[Math.floor(sc.length/3)],t2=sc[Math.floor(sc.length*2/3)];
+ return pool.filter(i=>{const x=dScore(i);return CFG.dif==='f'?x<=t1:CFG.dif==='d'?x>=t2&&x>t1:x>t1&&x<t2||(t1===t2&&x===t1)})}
+function openCfg(scope){const t=scope&&T.find(x=>x.id===scope);if(t){HUB=scope;document.body.dataset.l=t.lang}else document.body.dataset.l=S.lang;
+ CFG=Object.assign({kinds:[],n:10,dif:'',mode:'bat'},S.cfg||{},{scope:scope||''});renderCfg();show('cfg')}
+function renderCfg(){const t=CFG.scope&&T.find(x=>x.id===CFG.scope);const pool=cfgPool();const kc={};pool.forEach(i=>{const k=kindOf(i);kc[k]=(kc[k]||0)+1});
+ $('#cfgScope').textContent=t?`Unitat: ${t.name}`:`Tots els temes de ${LANG[S.lang].n} de ${S.who}${S.plus[S.who]?' (amb el nivell Plus)':''}.`;
+ $('#cfgK').innerHTML=`<button class="${CFG.kinds.length?'':'on'}" data-ck="">Tots</button>`+CFGK.filter(k=>kc[k]).map(k=>`<button class="${CFG.kinds.includes(k)?'on':''}" data-ck="${k}">${KINDS[k]}<small>${kc[k]}</small></button>`).join('');
+ $('#cfgN').innerHTML=[5,10,15,20,30].map(n=>`<button class="${CFG.n===n?'on':''}" data-cn="${n}">${n}</button>`).join('');
+ $('#cfgD').innerHTML=['','f','m','d'].map(d=>`<button class="${CFG.dif===d?'on':''}" data-cd="${d}">${DIFN[d]}</button>`).join('');
+ $('#cfgDn').textContent='La dificultat depén del tipus d\'exercici, de la llargària, del nivell (Plus) i de les preguntes que més et costen.';
+ $('#cfgM').innerHTML=`<button class="${CFG.mode==='bat'?'on':''}" data-cm="bat"><b>Bateria</b><span>Un a un, amb la correcció i l'explicació després de cada exercici.</span></button><button class="${CFG.mode==='exam'?'on':''}" data-cm="exam"><b>Tipus examen</b><span>Tots seguits, sense ajudes. Al final, la nota, les correccions i les explicacions.</span></button>`;
+ const n=cfgFilter().length;$('#cfgInfo').textContent=n?`Hi ha ${n} exercicis que compleixen el que has triat${n<CFG.n?`: en faràs ${n}`:''}.`:'No hi ha cap exercici amb esta combinació. Prova amb un altre tipus o una altra dificultat.';
+ $('#cfgGo').disabled=!n;$('#cfgGo').textContent=CFG.mode==='exam'?'Comença l\'examen':'Comença'}
+$('#cfg').addEventListener('click',e=>{if(!CFG)return;let b;
+ if(b=e.target.closest('[data-ck]')){const k=b.dataset.ck;if(!k)CFG.kinds=[];else CFG.kinds=CFG.kinds.includes(k)?CFG.kinds.filter(x=>x!==k):CFG.kinds.concat(k)}
+ else if(b=e.target.closest('[data-cn]'))CFG.n=+b.dataset.cn;else if(b=e.target.closest('[data-cd]'))CFG.dif=b.dataset.cd;else if(b=e.target.closest('[data-cm]'))CFG.mode=b.dataset.cm;
+ else if(e.target.id==='cfgGo'){S.cfg={kinds:CFG.kinds,n:CFG.n,dif:CFG.dif,mode:CFG.mode};save();return start('custom',CFG.scope,'')}else return;
+ renderCfg()});
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
 $('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.key,$('#wTxt').value)}catch(e){}});
@@ -883,6 +938,7 @@ $('#plus').addEventListener('change',e=>{S.plus[S.who]=e.target.checked;save();r
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();show('home');renderHome()});
 $('#goDaily').addEventListener('click',()=>start('daily'));
 $('#goErr').addEventListener('click',()=>start('err'));
+$('#goCfg').addEventListener('click',()=>openCfg(''));
 $('#lenRow').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(b){S.len=+b.dataset.len;save();renderHome()}});
 $('#fsRow').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){S.fs=+b.dataset.fs;save();applyFS();renderHome()}});
 $('#qKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b&&Q)start('topic',Q.arg,b.dataset.kd)});
