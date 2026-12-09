@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612090730">
+<meta name="app-version" content="202612091330">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -449,7 +449,10 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   if(acc>=0){const sw={è:'é',é:'è',ò:'ó',ó:'ò'}[w[acc]];if(sw&&lang!=='cas')out.add(w.slice(0,acc)+sw+w.slice(acc+1))}
   const isV=c=>'aeiou'.includes(c);const nuc=[];for(let k=0;k<base.length;k++){if(!isV(base[k]))continue;if(k>0&&isV(base[k-1]))continue;if(k+1<base.length&&isV(base[k+1])&&!(('iu'.includes(base[k])&&!'iu'.includes(base[k+1]))))continue;nuc.push(k)}
   for(const k of nuc.slice(-3)){if(k===acc)continue;if(nuc.length>=3&&k===nuc[nuc.length-1]&&acc!==k&&/[aeiou][sn]?$/.test(base))continue;if(k===base.length-1&&!/[aeiou]$/.test(base))continue;for(const x of V[base[k]]||[])out.add(base.slice(0,k)+x+base.slice(k+1))}
-  out.delete(w);return shuf([...out]).slice(0,3)};
+  out.delete(w);
+  if(out.size<3){const SW=lang==='cas'?[[/b/,'v'],[/v/,'b'],[/ll/,'y'],[/y(?=[aeiouáéíóú])/,'ll'],[/c(?=[eiéí])/,'z'],[/z/,'s'],[/g(?=[eiéí])/,'j'],[/j/,'g'],[/^h/,''],[/^(?=[aeiouáéíóú])/,'h']]:[[/b/,'v'],[/v/,'b'],[/tg/,'tj'],[/tj/,'tg'],[/g(?=[eiéèí])/,'j'],[/j/,'g'],[/ss/,'s'],[/ç/,'s'],[/l·l/,'l'],[/^h/,'']];
+   for(const [re,r] of shuf(SW)){if(out.size>=3)break;if(re.test(w)){const v=w.replace(re,r);if(v!==w)out.add(v)}}}
+  return shuf([...out]).slice(0,3)};
  const plainW=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
  const pick=(pool,a,n)=>shuf([...new Set(pool.filter(x=>x&&x!==a))]).slice(0,n);
  const alts=a=>{const m=a.match(/^([^()]+?)\s*\((?:o\s+)?([^()]+)\)$/);return m?[m[1].trim(),m[2].trim()]:a.split(/\s+o\s+|\s*\/\s*/).map(x=>x.trim()).filter(Boolean)};
@@ -471,9 +474,9 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   if(k==='W'){cur.model=p[1];continue}
   if(k==='D'){cur.dict=[p[1],p[2]];continue}
   if(k==='R'){const rd={title:p[1],body:p[2]};cur.read=rd;const pr=p[3].split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d]});
-   pr.forEach(([q,a,d],j)=>cur.items.push({id:cur.id+'.R.'+j,tp:cur,k:'m',q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:'',text:rd,ins:LQ[lang]}));continue}
+   pr.forEach(([q,a,d],j)=>cur.items.push({id:cur.id+'.R.'+j,tp:cur,k:'m',q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:'',text:rd,ins:LQ[lang],src:'R'}));continue}
   const pn=cur.pn++;
-  const add=(kk,q,a,w,extra)=>cur.items.push(Object.assign({id:cur.id+'.'+pn+'.'+cur.items.length,tp:cur,k:kk,q,a,w:w||[],e:'',text:null,ins},extra||{}));
+  const add=(kk,q,a,w,extra)=>cur.items.push(Object.assign({id:cur.id+'.'+pn+'.'+cur.items.length,tp:cur,k:kk,q,a,w:w||[],e:'',text:null,ins,src:k},extra||{}));
   const list=(k==='c'?p[3]:p[2]||'').split(';').map(s=>s.trim()).filter(Boolean);
   if(k==='p'||k==='m'){const meta={};const pr=list.map(x=>{const i=x.indexOf('=');const q=x.slice(0,i).trim();let a=x.slice(i+1).trim();const mm=a.match(/^(.*?)(?:\{([^}]*)\})?(?:#(\w+))?$/);a=mm[1].trim();meta[q]={d:mm[2]?mm[2].split(',').map(z=>z.trim()):null,c:mm[3]};return [q,a]});const ans=pr.map(x=>x[1]);
    const ant=/contrari|antónimo|antònim|opposite/i.test(ins),syn=/sinònim|sinónimo|synonym/i.test(ins);
@@ -487,14 +490,14 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
    if(k==='m')continue;
    for(const [q,a] of pr){
     if(igp){const b=a.split(/,\s*/);const lb=lang==='cas'?['infinitivo','gerundio','participio']:['infinitiu','gerundi','participi'];add('w',`${q} → ${lb[0]}: ___ · ${lb[1]}: ___ · ${lb[2]}: ___`,b.join(' … '),null,{alts:[b.join(' … ')],blanks:b});continue}
-    if(alf){const ws=q.split(/,\s*/),sorted=a.split(/,\s*/);const cand=new Set([ws.join(', '),sorted.slice().reverse().join(', ')]);for(let z=0;z+1<sorted.length;z++){const t=sorted.slice();[t[z],t[z+1]]=[t[z+1],t[z]];cand.add(t.join(', '))}cand.delete(a);add('m',q,a,shuf([...cand]).slice(0,3));continue}
-    if(cmp){const ms=a.match(/^(.+?), the (.+)$/);if(ms){const bw=q.trim();const c=new Set([`more ${bw}, the most ${bw}`,(/e$/.test(bw)?`${bw}r, the ${bw}st`:`${bw}er, the ${bw}est`),`${ms[1]}, the most ${bw}`,`more ${bw}, the ${ms[2]}`,`${ms[2]}, the ${ms[1]}`]);c.delete(a);add('m',q,a,shuf([...c]).slice(0,3));continue}}
+    if(alf){const ws=q.split(/,\s*/),sorted=a.split(/,\s*/);const cand=new Set([ws.join(', '),sorted.slice().reverse().join(', ')]);for(let z=0;z+1<sorted.length;z++){const t=sorted.slice();[t[z],t[z+1]]=[t[z+1],t[z]];cand.add(t.join(', '))}cand.delete(a);add('m',q,a,shuf([...cand]).slice(0,3),{sub:'alf'});continue}
+    if(cmp){const ms=a.match(/^(.+?), the (.+)$/);if(ms){const bw=q.trim();const c=new Set([`more ${bw}, the most ${bw}`,(/e$/.test(bw)?`${bw}r, the ${bw}st`:`${bw}er, the ${bw}est`),`${ms[1]}, the most ${bw}`,`more ${bw}, the ${ms[2]}`,`${ms[2]}, the ${ms[1]}`,`${bw}er, the most ${bw}`,`more ${bw}, the ${bw}est`]);c.delete(a);add('m',q,a,shuf([...c]).slice(0,3),{sub:'cmp'});continue}}
     const short=(a.length<=28&&(sa||!/,/.test(a)))&&!/tradu|translate/i.test(ins);
     if(short&&!free){add('w',q,alts(a)[0],null,{alts:alts(a)});continue}
     const sep=a.includes(' / ')?' / ':a.includes(', ')?', ':null;
     if(sep){const F=a.split(sep);const oth=ans.filter(x=>x!==a&&x.split(sep).length===F.length).map(x=>x.split(sep));
      if(oth.length>=2){const c=new Set();for(let tries=0;tries<40&&c.size<3;tries++){const o=oth[Math.floor(Math.random()*oth.length)];const z=Math.floor(Math.random()*F.length);if(o[z]===F[z]||F.includes(o[z]))continue;const g=F.slice();g[z]=o[z];c.add(g.join(sep))}
-      if(c.size>=2){add('m',q,a,[...c]);continue}}}
+      if(c.size>=2){add('m',q,a,[...c],{sub:'fld'});continue}}}
     const w=pick(ans,a,3);if(!w.length)continue;
     const dac=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');const stems=(dac(q.toLowerCase()).match(/[a-z]{4,}/g)||[]).map(x=>x.slice(0,4));const A=dac(a.toLowerCase());
     if(stems.some(st=>A.includes(st)&&w.every(x=>!dac(x.toLowerCase()).includes(st)))){doMt();continue}
@@ -507,12 +510,93 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
     if(!/[()→=]/.test(full)&&nw>=4&&nw<=10&&/[.?!]$/.test(full))add('o',LS[lang].ord,full.replace(/[.?!]$/,''))}}
   else if(k==='l'){const ans=list.map(x=>(x.match(/\[(.+?)\]/)||[])[1]);list.forEach((x,j)=>{const b=x.match(/\[(.+?)\]/g)||[];if(b.length!==1)return;const a=b[0].slice(1,-1);
     const word=x.replace(/\[(.+?)\]/,'$1');const q=x.replace(/\[.+?\]/,'___');
-    if(j%2===0)add('w',q,word.replace(/\s*\(.*\)$/,''),null,{alts:[word.replace(/\s*\(.*\)$/,''),a],ins:ins+' '+LS[lang].whole});else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}})}
+    const nOpt=new Set(ans.filter(Boolean)).size;if(j%2===0||nOpt<=2)add('w',q,word.replace(/\s*\(.*\)$/,''),null,{alts:[word.replace(/\s*\(.*\)$/,''),a],ins:ins+' '+LS[lang].whole});else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}})}
   else if(k==='a'){list.forEach((x,j)=>{if(j%2===0)add('w',plainW(x),x,null,{alts:[x],acc:1,ins:ins.split('(')[0].trim()+' '+LS[lang].well});else{const w=accVar(x);if(w.length)add('m','',x,w)}})}
   else if(k==='x'){for(const x of list){const i=x.indexOf('=');const bad=x.slice(0,i).trim();let good=x.slice(i+1).trim();if(good.startsWith('('))continue;if(bad===good)continue;
-    if(nrm(bad)!==nrm(good)&&good.length<=60)add('w',bad,good,null,{alts:[good],ins:ins+' '+LS[lang].corr});else add('m',LS[lang].which,good,[bad])}}
+    if(nrm(bad)!==nrm(good)&&good.length<=60)add('w',bad,good,null,{alts:[good],ins:ins+' '+LS[lang].corr});else{const vs=new Set([bad]);if(/,/.test(good))vs.add(good.replace(/,/g,''));if(lang==='cas'&&/[¿¡]/.test(good))vs.add(good.replace(/[¿¡]/g,''));if(lang!=='cas'&&/[?!]$/.test(good))vs.add((/\?$/.test(good)?'¿':'¡')+good);vs.add(good.charAt(0).toLowerCase()+good.slice(1));if(/:/.test(good))vs.add(good.replace(':',','));if(/[.?!]$/.test(good))vs.add(good.replace(/[.?!]+$/,''));vs.delete(good);const ws=[bad,...shuf([...vs].filter(z=>z!==bad))].slice(0,3);add('m',LS[lang].which,good,ws)}}}
   else if(k==='o'){for(const x of list)add('o',ins,x.replace(/[.?!]$/,''))}
  }}
+
+/* ---------- explicació pròpia per a cada pregunta (quan el banc no en porta) ---------- */
+{const dac=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const VOW='aeiouàèéíòóúáïü';
+ const nuclei=(w,L)=>{const c=[...w.toLowerCase().replace(/([qg])u(?=[eiéíèï])/g,'$1')].filter(ch=>ch!=='h');const isV=ch=>VOW.includes(ch);const strong=ch=>'aeoàèéòóá'.includes(ch);const out=[];
+  for(let k=0;k<c.length;k++){const ch=c[k];if(!isV(ch))continue;const pv=c[k-1],nx=c[k+1];
+   if((ch==='u'||ch==='ü')&&(pv==='q'||pv==='g')&&nx&&isV(nx))continue;
+   if(ch==='ï'||ch==='ü'||ch==='í'||ch==='ú'||strong(ch)){out.push(k);continue}
+   if(L==='cas'){if((pv&&strong(pv))||(nx&&strong(nx)))continue;if(pv&&(pv==='i'||pv==='u')&&out[out.length-1]===k-1){out.push(k);continue}if(nx&&(nx==='i'||nx==='u'))continue;out.push(k);continue}
+   if(pv&&isV(pv))continue;if(k===0&&nx&&isV(nx))continue;out.push(k)}
+  return {nu:out,c}};
+ const ACC=/[àèéíòóúá]/;
+ window.accExpl=(w,L)=>{const lw=w.toLowerCase();const NN=nuclei(lw,L);const nu=NN.nu,c=NN.c;const n=nu.length;
+  const ai=c.findIndex(ch=>ACC.test(ch));const cas=L==='cas';
+  const last=c[c.length-1],last2=c.slice(-2).join(''),last3=c.slice(-3).join('');const lastIsGlide=VOW.includes(last)&&!nu.includes(c.length-1);
+  let end,endOk;
+  if(cas){end=VOW.includes(last)&&!lastIsGlide?'vocal':last==='n'?'-n':last==='s'?'-s':'-'+last;endOk=(VOW.includes(last)&&!lastIsGlide)||last==='n'||last==='s'}
+  else{const v=ch=>VOW.includes(ch);
+   if(v(last)&&!lastIsGlide){end='vocal';endOk=true}
+   else if(last==='s'&&v(c[c.length-2])&&nu.includes(c.length-2)){end='vocal + s';endOk=true}
+   else if(/^(en|in)$/.test(last2)||/^(ens|ins)$/.test(last3)){end='-'+(last==='s'?last3:last2);endOk=true}
+   else{let k=c.length-1;while(k>0&&!nu.includes(k-1)&&!v(c[k-1]))k--;end='-'+c.slice(lastIsGlide?c.length-2:k).join('');endOk=false}}
+  const R=cas?'vocal, -n o -s':'vocal, vocal + s, -en o -in';
+  if(cas&&ai>=0&&/[íú]/.test(c[ai])&&(VOW.includes(c[ai-1]||'')||VOW.includes(c[ai+1]||'')))return `«${w}» lleva tilde para marcar el hiato: la ${c[ai]==='í'?'i':'u'} tónica se pronuncia separada de la vocal de al lado.`;
+  if(n<=1)return ai>=0?(cas?`«${w}» es monosílaba, pero lleva tilde diacrítica para distinguirla de otra palabra que se escribe igual.`:`«${w}» és monosíl·laba, però porta accent diacrític per a distingir-la d'una altra paraula que s'escriu igual.`):(cas?`«${w}» es monosílaba: los monosílabos no llevan tilde (salvo la diacrítica).`:`«${w}» és monosíl·laba: els monosíl·labs no porten accent (llevat dels diacrítics).`);
+  let pos;if(ai>=0){pos=n-nu.filter(k=>k<=ai).length+1;if(!nu.includes(ai))pos=1}else pos=endOk?2:1;
+  const tipus=cas?['','aguda','llana','esdrújula','sobresdrújula'][Math.min(pos,4)]:['','aguda','plana','esdrúixola','esdrúixola'][Math.min(pos,4)];
+  let s;
+  if(pos>=3)s=cas?`«${w}» es ${tipus}: las esdrújulas llevan tilde siempre.`:`«${w}» és ${tipus}: les esdrúixoles porten accent sempre.`;
+  else if(pos===1)s=ai>=0?(cas?`«${w}» es aguda y termina en ${end}: las agudas llevan tilde si terminan en ${R}.`:`«${w}» és aguda i acaba en ${end}: les agudes porten accent si acaben en ${R}.`)
+   :(cas?`«${w}» es aguda y termina en ${end}: no lleva tilde, porque las agudas solo la llevan si terminan en ${R}.`:`«${w}» és aguda i acaba en ${end}: no porta accent, perquè les agudes només en porten si acaben en ${R}.`);
+  else s=ai>=0?(cas?`«${w}» es llana y termina en ${end}: las llanas llevan tilde cuando NO terminan en ${R}.`:`«${w}» és plana i acaba en ${end}: les planes porten accent quan NO acaben en ${R}.`)
+   :(cas?`«${w}» es llana y termina en ${end}: no lleva tilde.`:`«${w}» és plana i acaba en ${end}: no porta accent.`);
+  if(!cas&&ai>=0){const ch=c[ai];s+=ch==='à'?' La a sempre porta accent obert (à).':ch==='è'||ch==='ò'?` La ${ch==='è'?'e':'o'} sona oberta: accent obert (${ch}).`:ch==='é'||ch==='ó'?` La ${ch==='é'?'e':'o'} sona tancada: accent tancat (${ch}).`:' La i i la u sempre porten accent tancat (í, ú).'}
+  if(!cas&&/[ïü]/.test(lw))s+=/ï/.test(lw)?' La dièresi (ï) indica que la i es pronuncia a part de la vocal del costat.':' La dièresi (ü) indica que la u es pronuncia.';
+  return s};
+ const sentFor=(body,q,a)=>{const ss=(body.match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(Boolean);
+  const W=x=>(dac(x).match(/[a-z0-9]{3,}/g)||[]).map(z=>z.slice(0,5));const aw=W(a),qw=W(q);let best=null,bs=0;
+  for(const s of ss){const sw=new Set(W(s));let sc=0;for(const z of aw)if(sw.has(z))sc+=2;for(const z of qw)if(sw.has(z))sc+=1;if(sc>bs){bs=sc;best=s}}
+  return bs>=2?best:null};
+ const diffSeg=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;return [a.slice(i,a.length-j),b.slice(i,b.length-j)]};
+ const T3={val:{txt:'Ho diu el text: ',sp:(w,x,y)=>`S'escriu «${w}»`+(x&&y?`, amb «${x}» i no amb «${y}».`:x?`, amb «${x}».`:`, sense «${y}».`),gen:(q,a)=>`«${q}» → «${a}».`},
+  cas:{txt:'Lo dice el texto: ',sp:(w,x,y)=>`Se escribe «${w}»`+(x&&y?`, con «${x}» y no con «${y}».`:x?`, con «${x}».`:`, sin «${y}».`),gen:(q,a)=>`«${q}» → «${a}».`}};
+ T3.eng=T3.val;
+ const alfE=(a,L)=>{const ws=a.split(/,\s*/);for(let z=0;z+1<ws.length;z++){const x=dac(ws[z]),y=dac(ws[z+1]);let k=0;while(k<x.length&&x[k]===y[k])k++;
+   if(k>0){const ord=['primera','segona','tercera','quarta','cinquena','sisena'][k]||(k+1)+'a';const ordc=['primera','segunda','tercera','cuarta','quinta','sexta'][k]||(k+1)+'.ª';
+    if(k>=x.length)return L==='cas'?`«${ws[z]}» va antes que «${ws[z+1]}» porque es más corta y empieza igual. Orden: ${a}.`:`«${ws[z]}» va abans que «${ws[z+1]}» perquè és més curta i comença igual. Ordre: ${a}.`;
+    return L==='cas'?`Si la primera letra es igual, se mira la siguiente: «${ws[z]}» va antes que «${ws[z+1]}» por la ${ordc} letra (${x[k]} antes que ${y[k]}). Orden: ${a}.`:`Si la primera lletra és igual, es mira la següent: «${ws[z]}» va abans que «${ws[z+1]}» per la ${ord} lletra (${x[k]} abans que ${y[k]}). Ordre: ${a}.`}}
+  return L==='cas'?`Se ordena por la primera letra, como en el diccionario: ${a}.`:`S'ordena per la primera lletra, com en el diccionari: ${a}.`};
+ const cmpE=(q,a)=>{const w=q.trim();if(/^more /.test(a))return `«${w}» és un adjectiu llarg: more ${w}, the most ${w}.`;
+  if(/^(good|bad|far)$/.test(w))return `«${w}» és irregular: ${a}.`;
+  if(/y$/.test(w))return `«${w}» acaba en consonant + y: la y canvia a i (${a}).`;
+  if(/[^aeiou][aeiou][^aeiouwy]$/.test(w)&&a.includes(w+w.slice(-1)))return `«${w}» acaba en una vocal + una consonant: doblem la consonant (${a}).`;
+  if(/e$/.test(w))return `«${w}» ja acaba en e: només afegim -r i -st (${a}).`;
+  return `«${w}» és un adjectiu curt: -er i the -est (${a}).`};
+ const xE=(g,b,L)=>{const h=[];const cas=L==='cas';
+  if(/[¿¡]/.test(g)&&!/[¿¡]/.test(b))h.push(cas?'En castellano, las preguntas y exclamaciones llevan signo de apertura (¿ ¡) y de cierre (? !).':'Cal el signe d\'obertura (¿ ¡).');
+  if(!/[¿¡]/.test(g)&&/[¿¡]/.test(b))h.push('En valencià només es posa el signe del final (? !), no el d\'obertura.');
+  if((g.match(/,/g)||[]).length!==(b.match(/,/g)||[]).length)h.push(cas?'Hay que poner coma en las enumeraciones y para separar el nombre de la persona a quien hablamos.':'Cal coma en les enumeracions i per a separar el nom de la persona a qui parlem.');
+  if(g.includes(':')&&!b.includes(':'))h.push(cas?'Los dos puntos anuncian una enumeración.':'Els dos punts anuncien una enumeració.');
+  if(/\.\.\.\./.test(b))h.push(cas?'Los puntos suspensivos son siempre tres.':'Els punts suspensius són sempre tres.');
+  if(g!==b&&dac(g)===dac(b)&&g.toLowerCase()===b.toLowerCase())h.push(cas?'Mayúscula al principio y en los nombres propios; los días, los meses y las lenguas van en minúscula.':'Majúscula a l\'inici i en els noms propis; els dies, els mesos i les llengües van en minúscula.');
+  return (cas?`La correcta es: ${g}`:`La correcta és: ${g}`)+(h.length?' '+h.join(' '):'')};
+ const keyE=(i,L)=>{const ins=i.ins||'',q=i.q,a=i.a,cas=L==='cas';
+  if(/significa/i.test(ins))return cas?`«${q}» tiene varios significados: ${a.split(' / ').join('; ')}.`:`«${q}» té més d'un significat: ${a.split(' / ').join('; ')}.`;
+  if(/camp sem|campo sem/i.test(ins))return cas?`Todas son palabras del campo de «${q}»: ${a}.`:`Totes són paraules del camp de «${q}»: ${a}.`;
+  if(/persona/i.test(ins))return cas?`La forma «${q}» es: ${a}.`:`La forma «${q}» és: ${a}.`;
+  if(/hiperòn|hiperón/i.test(ins))return cas?`«${a}» es la palabra general que incluye ${q}.`:`«${a}» és la paraula general que inclou ${q}.`;
+  if(/tema/i.test(ins))return cas?`El tema de «${q}» es: ${a}.`:`El tema de «${q}» és: ${a}.`;
+  return T3[L].gen(q,a)};
+ for(const t of T)for(const i of t.items){if(i.e||i.k!=='m')continue;const L=t.lang,X=T3[L]||T3.val;let e='';
+  if(i.text&&i.text.body){const s=sentFor(i.text.body,i.q,i.a);e=s?X.txt+'«'+s+'»':''}
+  else if(i.sub==='alf')e=alfE(i.a,L);
+  else if(i.sub==='cmp')e=cmpE(i.q,i.a);
+  else if(i.src==='x')e=xE(i.a,i.w[0]||'',L);
+  else if(i.src==='l'){const w=i.q.replace('___',i.a);const d=i.w[0]||'';e=X.sp(w,i.a,d)}
+  else if(!i.q&&L!=='eng'&&!/\s/.test(i.a)){const accOnly=i.w.some(x=>dac(x)===dac(i.a));
+   const d=i.w.find(x=>dac(x)!==dac(i.a));let sp='';if(d){const [x,y]=diffSeg(dac(i.a),dac(d));sp=X.sp(i.a,x,y)}
+   e=accOnly?accExpl(i.a,L)+(sp?' '+sp:''):sp}
+  else if(i.src==='p')e=keyE(i,L);
+  if(e)i.e=e}}
 
 /* ---------- guardat ---------- */
 const KEY='repas-llengues-v1';
