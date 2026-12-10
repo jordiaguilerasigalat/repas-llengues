@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612091655">
+<meta name="app-version" content="202612100722">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -270,6 +270,7 @@ body.sc-dr main,body.sc-dr header,body.sc-dr footer{padding-right:var(--scw)}bod
 @media print{.scratch{display:none!important}}
 body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
 </style>
+<script defer src="visites.js"></script>
 </head>
 <body data-l="val">
 <header>
@@ -808,7 +809,7 @@ function start(kind,arg,kd){
  show('quiz');renderQ()}
 let VIEW='home',HUB=null;
 function show(v,fromPop){const prev=VIEW;VIEW=v;if(!/^(quiz|write|dict)$/.test(v))scHide();else if(!$('#scratch').hidden)setTimeout(scOpen,0);for(const s of ['home','quiz','end','theory','report','write','unit','dict','cfg'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write'||v==='dict');
- $('#backF').hidden=v==='home';if(v==='end')$('#home2').textContent=HUB?'Torna al tema':"Torna a l'inici";
+ $('#backF').hidden=v==='home';if(window.visita&&v!=='home'&&v!==prev)visita('llengues/'+v+'/'+(S.lang||'')+(v==='unit'&&HUB?'/'+HUB:''));if(v==='end')$('#home2').textContent=HUB?'Torna al tema':"Torna a l'inici";
  if(!fromPop){try{if(v==='home'){if(history.state&&history.state.v)history.replaceState({v:'home'},'')}else if(prev==='home'||(prev==='unit'&&v!=='home'))history.pushState({v},'');else history.replaceState({v},'')}catch(e){}}}
 /* sessió a mitges: es guarda en local per a reprendre-la */
 const byId=id=>{if(id.startsWith('dic.')){const [,l,...r]=id.split('.');const a=r.join('.');return {id,k:'d',a,alts:[a],e:'',q:'',tp:{lang:l,sk:'dic',name:LANG[l].dic,rule:''},text:null}}
