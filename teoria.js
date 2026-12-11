@@ -603,6 +603,15 @@ Object.assign(window.TEORIA,{
  "**Saxon genitive:** the boy**'s** hair, the girls**'** school (plural en -s), the women**'s** photo (plural irregular). Amb coses: the colour **of** the pencil.",
  "**This / these** (a prop) · **that / those** (lluny). **Wh- words:** who, what, when, where, why, which.",
  "**To be:** I am, you are, he/she/it is. **Have got:** I/you/we/they **have got**, he/she/it **has got**. Short answers: Yes, I have. / No, she hasn't."],
+'eng5-u2':[
+ "**Have got:** I / you / we / they **have got**; he / she / it **has got**. Negativa: haven't got / hasn't got. Pregunta: Have you got...? Has she got...?",
+ "**Possessiu 's:** el nom de qui té la cosa + 's: my mum's car (el cotxe de ma mare), Ana's bag.",
+ "**Comparatiu** (comparem DOS animals o coses) + **than**: An elephant is **bigger than** a mouse. A rabbit is **faster than** a tortoise.",
+ "**Adjectius curts:** + -er (tall → taller). Acaben en e: + -r (nice → nicer). Consonant + y: y → i + -er (heavy → heavier, funny → funnier). Una vocal + una consonant: doblem la consonant (big → bigger, hot → hotter, fat → fatter).",
+ "**Adjectius llargs** (3 síl·labes o més): **more** + adjectiu: A shark is **more dangerous than** a dolphin. A dolphin is **more intelligent than** a fish.",
+ "**Superlatiu** (el més de TOTS): **the** + -est o **the most**: The cheetah is **the fastest** animal on land. The blue whale is **the biggest** animal in the world. The mosquito is **the most dangerous** animal.",
+ "**Irregulars:** good → better → the best; bad → worse → the worst.",
+ "**Compte:** no diem «more big» ni «biggest than». Comparatiu va amb **than** (no «that»); superlatiu va amb **the**."],
 'engE1-u1':[
  "**There is** + singular o incomptable (There is a sofa / some milk). **There are** + plural (There are two posters).",
  "Negativa: there isn't / there aren't. Pregunta: Is there...? / Are there...? Respostes: Yes, there is. / No, there aren't.",
