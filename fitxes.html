@@ -36,6 +36,7 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
 .grid.g3{grid-template-columns:repeat(3,1fr)}
 .it{display:flex;gap:6px;align-items:baseline;min-height:26px}
 .it .ln{flex:1;border-bottom:1px solid var(--line);min-width:20mm}
+@media screen and (max-width:600px){.it{flex-wrap:wrap}}
 .it .k{color:var(--mute);font-size:12px;min-width:16px}
 .blank{display:inline-block;border-bottom:1px solid var(--ink);min-width:16mm;height:1em}
 .blank.s{min-width:9mm}
