@@ -86,7 +86,7 @@ table.cl td{border:1px solid var(--line);height:24px}
 <div id="out"></div>
 <a class="backf" href="./" id="backF" aria-label="Torna a la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</a>
 
-<script src="fitxes-data.js"></script>
+<script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -102,14 +102,15 @@ const T={
 let NOM='';
 /* ---------- lectura de dades ---------- */
 function parse(){const G={};let g=null,t=null;
- for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
-  if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=[];t=null;continue}
+ for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+  if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=G[n+'|'+l]||[];t=null;continue}
   if(!g)continue;
-  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),rule:'',ex:[],e:[],r:[]};g.push(t);continue}
+  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),extra:fl.includes('C'),rule:'',ex:[],e:[],r:[]};g.push(t);continue}
   if(!t)continue;
   if(ln.startsWith('> ')){t.rule+=ln.slice(2);continue}
   const p=ln.split('|'),k=p[0];
-  if(k==='R'||k==='W'||k==='D'||k==='K'||k==='M'||k==='E')continue;
+  if(k==='R'&&t.extra){t.r.push({title:p[1],text:p[2],qs:[p[3],p[5]].filter(Boolean).join(';').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return[x.slice(0,i).trim(),x.slice(i+1).replace(/~.*$/,'').replace(/\{[^}]*\}/g,'').trim()]})});continue}
+  if(k==='R'||k==='W'||k==='D'||k==='K'||k==='M'||k==='E'||k==='X')continue;
   if(k==='e'){t.e.push(p[1],p[2]);continue}
   if(k==='r'){t.r.push({title:p[1],text:p[2],qs:(p[3]||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]})});continue}
   const ex={k:k==='T'?'p':k,ins:p[1]};
@@ -127,8 +128,10 @@ const N={a:12,l:12,c:12,p:8,m:7,f:7,o:4,x:5};
 const noAcc=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
 
 /* ---------- repartiment: 50 fitxes entre els temes, en ordre ---------- */
-function plan(key){const tps=G[key]||[];const n=tps.length;const out=[];
+/* els temes extra (flag C) van després de les 50, amb 3 fitxes cada un: així no canvia la numeració de les 50 de sempre */
+function plan(key){const all=G[key]||[];const tps=all.filter(t=>!t.extra),xs=all.filter(t=>t.extra);const n=tps.length;const out=[];
  tps.forEach((t,i)=>{const k=Math.floor(TOTAL/n)+(i<TOTAL%n?1:0);for(let v=0;v<k;v++)out.push({t,v,k,ti:i})});
+ xs.forEach((t,i)=>{for(let v=0;v<3;v++)out.push({t,v,k:3,ti:n+i})});
  return out}
 
 /* ---------- dibuix de cada tipus d'exercici ---------- */
@@ -167,7 +170,7 @@ function sheet(sh,num,key,L,lang,who){const t=sh.t,v=sh.v;const seed=hash(key+t.
  if(t.e.length&&!t.r.length){q++;const pr=t.e[v%t.e.length];h+=`<div class="ex"><h3><i>${q}</i>${esc(pr)}</h3>${'<div class="wl"></div>'.repeat(6)}</div>`}
  const page=`<section class="page"><div class="hd"><div><div class="n">${L.sheet} ${num} · ${LN[lang]}</div><h2>${ttl}</h2></div><div class="who">${esc(NOM||who)} · ${CURS[who]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div></div></div>
   <div class="cnt">${t.rule?`<div class="rule"><b>${lang==='eng'?'Remember':lang==='cas'?'Recuerda':'Recorda'}:</b> ${esc(t.rule)}</div>`:''}${h}</div>
-  <div class="ft"><span>Repàs de llengües · ${esc(NOM||who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${TOTAL}</span></div></section>`;
+  <div class="ft"><span>Repàs de llengües · ${esc(NOM||who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${plan(who+'|'+lang).length}</span></div></section>`;
  return {page,sol:`<div class="s"><b>${L.sheet} ${num}</b> · ${esc(t.title)}<br>${sol.map(x=>`<b>${x[0]}.</b> ${x[1]}`).join('<br>')}</div>`}}
 
 function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+lang;document.body.dataset.l=lang;
@@ -182,7 +185,7 @@ function render(){const who=$('#who').value,lang=$('#lang').value,key=who+'|'+la
  history.replaceState(null,'',`?n=${who}&l=${lang}${rg!=='all'?'&r='+rg:''}${NOM?'&nom='+encodeURIComponent(NOM):''}`)}
 function fit(){if(innerWidth<840)return;for(const pg of document.querySelectorAll('section.page:not(.solp)')){const c=pg.querySelector('.cnt');if(!c)continue;const lim=pg.getBoundingClientRect().height;let z=1;c.style.zoom=1;
   const top=pg.getBoundingClientRect().top;while(z>0.7&&c.getBoundingClientRect().bottom-top>lim-50){z-=.03;c.style.zoom=z}}}
-function fillRange(){const key=$('#who').value+'|'+$('#lang').value;const P=plan(key);const o=['<option value="all">Totes (1-50)</option>'];
+function fillRange(){const key=$('#who').value+'|'+$('#lang').value;const P=plan(key);const o=[`<option value="all">Totes (1-${P.length})</option>`];
  let i=0;const seen=[];P.forEach((x,j)=>{if(!seen.length||seen[seen.length-1].t!==x.t)seen.push({t:x.t,a:j+1,b:j+1});else seen[seen.length-1].b=j+1});
  for(const s of seen)o.push(`<option value="${s.a}-${s.b}">${s.a}-${s.b} · ${esc(s.t.title.split(' · ').slice(0,2).join(' · '))}</option>`);
  $('#range').innerHTML=o.join('')}

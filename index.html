@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612111035">
+<meta name="app-version" content="202612111234">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -436,6 +436,7 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
 <script src="data.js"></script>
 <script src="teoria.js"></script>
 <script src="fitxes-data.js"></script>
+<script src="fitxes-cur.js"></script>
 <script src="dictats.js"></script>
 <script>
 {
@@ -493,7 +494,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const INF={val:'Pensa i dedueix: la resposta no està escrita tal qual en el text.',cas:'Piensa y deduce: la respuesta no está escrita tal cual en el texto.',eng:'Think: the answer is not written word for word in the text.'};
  const qparse=s0=>s0.split(';').filter(z=>z.trim()).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();let ex='';const ei=a.indexOf('~');if(ei>=0){ex=a.slice(ei+1).trim();a=a.slice(0,ei).trim()}let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d,ex]});
  let cur=null;
- for(const raw of (window.FITXES||'').split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+ for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');cur=null;
    const fl=(h[1]||'').split(',');if(lv&&fl.includes('web')){const L2=fl.includes('P')?{'5':'6','E1':'E2'}[lv]:lv;cur={lang,lv:L2,sk:'uni',id:lang+L2+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
@@ -502,6 +503,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const p=ln.split('|'),k=p[0],ins=p[1];
   if(k==='e'){cur.wr=(cur.wr||[]).concat(p.slice(1).filter(Boolean));continue}
   if(k==='W'){cur.model=p[1];continue}
+  if(k==='X'){cur.oral=p.slice(1).map(x=>x.trim()).filter(Boolean);continue}
   if(k==='D'){cur.dict=[p[1],p[2]];continue}
   if(k==='R'){const rd={title:p[1],body:p[2]};cur.read=rd;const pr=qparse(p[3]);
    pr.forEach(([q,a,d,ex],j)=>cur.items.push({id:cur.id+'.R.'+j,tp:cur,k:'m',q,a,w:d||pick(pr.map(x=>x[1]),a,2),e:ex||'',text:rd,ins:LQ[lang],src:'R'}));
@@ -724,9 +726,9 @@ function sayRate(t,l,r){if(!canTTS)return;try{const u=new SpeechSynthesisUtteran
 const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);let REC=null;
 function recStart(t){if(REC)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const mr=new MediaRecorder(st);const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());REC=null;const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));const o=$('#raOut');if(!o)return;
-  o.innerHTML=`<p style="margin:10px 0 6px"><b>Escolta't:</b></p><audio controls src="${url}" style="width:100%"></audio>${hasV(t.lang)?`<p><button class="btn alt" data-usay>${SPK} Escolta el model</button></p>`:''}<p style="margin:10px 0 6px"><b>Com t'ha eixit?</b></p><div class="row"><button class="btn alt" data-rarate="3">Molt bé</button><button class="btn alt" data-rarate="2">Bé, però puc millorar</button><button class="btn alt" data-rarate="1">M'he embussat</button></div>`;
+  o.innerHTML=`<p style="margin:10px 0 6px"><b>Escolta't:</b></p><audio controls src="${url}" style="width:100%"></audio>${hasV(t.lang)&&UTAB!=='or'?`<p><button class="btn alt" data-usay>${SPK} Escolta el model</button></p>`:''}<p style="margin:10px 0 6px"><b>Com t'ha eixit?</b></p><div class="row"><button class="btn alt" data-rarate="3">Molt bé</button><button class="btn alt" data-rarate="2">Bé, però puc millorar</button><button class="btn alt" data-rarate="1">M'he embussat</button></div>`;
   const a=document.querySelector('[data-rarec]'),b=document.querySelector('[data-rastop]');if(a)a.hidden=false;if(b)b.hidden=true};
- mr.start();REC=mr;const a=document.querySelector('[data-rarec]'),b=document.querySelector('[data-rastop]');if(a)a.hidden=true;if(b)b.hidden=false;const o=$('#raOut');if(o)o.innerHTML='<p class="note">Gravant… llig a poc a poc i amb bona entonació.</p>'})
+ mr.start();REC=mr;const a=document.querySelector('[data-rarec]'),b=document.querySelector('[data-rastop]');if(a)a.hidden=true;if(b)b.hidden=false;const o=$('#raOut');if(o)o.innerHTML=UTAB==='or'?'<p class="note">Gravant… parla a poc a poc i segueix el guió.</p>':'<p class="note">Gravant… llig a poc a poc i amb bona entonació.</p>'})
  .catch(()=>{const o=$('#raOut');if(o)o.innerHTML='<p class="note">No s\'ha pogut usar el micròfon. Cal donar permís al navegador.</p>'})}
 function recStop(){try{if(REC)REC.stop()}catch(e){REC=null}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -943,7 +945,8 @@ function renderReport(){const cur=S.who;let h='';const wk=weekNo();
    const ex=(p.exams||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});
    if(ex.length)h+=`<p><b>Exàmens:</b> ${ex.slice(-10).map(x=>`${esc((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0]} ${String(x.n).replace('.',',')} (${esc(x.d)})`).join(' · ')}</p>`;
    const wr=(p.wrs||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(wr.length)h+=`<p><b>Redaccions:</b> ${wr.slice(-6).map(x=>`${esc(x.d)} · ${esc(((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0])} · ${x.n} paraules · revisió ${x.ok}/${x.of}`).join('; ')}</p>`;
-   const ra=(p.ra||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(ra.length)h+=`<p><b>Lectura en veu alta:</b> ${ra.length} ${ra.length===1?'vegada':'vegades'} (última: ${esc(ra[ra.length-1].d)}, ${['','li ha costat','bé, pot millorar','molt bé'][ra[ra.length-1].r]})</p>`;
+   const ora=(p.ra||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return x.o&&t&&t.lang===l});if(ora.length)h+=`<p><b>Exposicions orals:</b> ${ora.length} (última: ${esc(ora[ora.length-1].d)}, ${['','li ha costat','bé, pot millorar','molt bé'][ora[ora.length-1].r]})</p>`;
+   const ra=(p.ra||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return !x.o&&t&&t.lang===l});if(ra.length)h+=`<p><b>Lectura en veu alta:</b> ${ra.length} ${ra.length===1?'vegada':'vegades'} (última: ${esc(ra[ra.length-1].d)}, ${['','li ha costat','bé, pot millorar','molt bé'][ra[ra.length-1].r]})</p>`;
    const worst=myTopics(l).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].ko).sort((a,b)=>st[b.id].ko-st[a.id].ko||st[a.id].b-st[b.id].b).slice(0,8);
    if(worst.length)h+=`<p><b>Li costa més:</b></p><ul>${worst.map(i=>`<li>${esc(i.q||i.ins||LANG[l].ort)} → <b>${esc(i.a)}</b> <span class="note">(${st[i.id].ko} errades)</span></li>`).join('')}</ul>`}
   /* registres que es poden esborrar (p. ex. proves del pare) */
@@ -960,7 +963,8 @@ const rawId=t=>t.id.slice((t.lang+t.lv+'-').length);
 const DSZ={s:'Curt',m:'Mitjà',l:'Llarg'};
 const dictText=(t,z)=>z==='s'?t.dict&&t.dict[0]:z==='m'?t.dict&&t.dict[1]:t.read&&t.read.body;
 let UTAB='res';
-const UTABS={res:'Resultats',cor:'Correccions',err:'Errades freqüents',th:'Teoria i exercicis',rd:'Lectura',di:'Dictats',wr:'Escriu',fx:'Fitxes'};
+let ORAL=0;const OGUIDE={val:['Guió de l\'exposició',['Introducció: saluda i digues de què parlaràs.','Desenvolupament: explica tres idees, cada una amb un exemple.','Conclusió: resumix la idea principal i acomiada\'t.'],'Consells: parla a poc a poc i clar, mira el públic, fes pauses i no llisques: mira només les notes.','Escriu ací les paraules clau de cada part (no el text sencer)…'],cas:['Guion de la exposición',['Introducción: saluda y di de qué vas a hablar.','Desarrollo: explica tres ideas, cada una con un ejemplo.','Conclusión: resume la idea principal y despídete.'],'Consejos: habla despacio y claro, mira al público, haz pausas y no leas: mira solo las notas.','Escribe aquí las palabras clave de cada parte (no el texto entero)…'],eng:['Talk plan',['Introduction: say hello and what you are going to talk about.','Body: give three ideas, each one with an example.','Conclusion: sum up the main idea and say goodbye.'],'Tips: speak slowly and clearly, look at your audience, pause, and don\'t read: just look at your notes.','Write the key words for each part here (not the whole text)…']};
+const UTABS={res:'Resultats',cor:'Correccions',err:'Errades freqüents',th:'Teoria i exercicis',rd:'Lectura',di:'Dictats',wr:'Escriu',or:'Exposició oral',fx:'Fitxes'};
 const qTxt=(i,L)=>i.k==='o'?'Ordena la frase':i.k==='cl'||i.k==='mt'||i.k==='gb'?i.ins:i.k==='fe'||i.k==='tp'?i.ins+' '+i.q:(i.q||i.ins||L.ort);
 function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q=null;document.body.dataset.l=t.lang;
  const p=P(),st=p.it,L=LANG[t.lang];const m=Math.round(mastery(t)*100);const plus=t.lv===PROF[S.who].plus;const med=t.items.length&&mastery(t)>=.8;
@@ -993,6 +997,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  if(t.read){const nq=t.items.filter(i=>i.text===t.read).length;TB.rd=`<h3>${esc(t.read.title)}</h3><div class="text" style="max-height:none"><p>${esc(t.read.body)}</p></div><p class="note">${nq} preguntes de comprensió.</p><div class="row"><button class="btn" data-urd>Respon les preguntes</button>${hv?`<button class="btn alt" data-usay>${SPK} Escolta-la</button>`:''}</div>${canRec?`<div class="ra"><h3 style="margin:18px 0 4px">Llig en veu alta</h3><p class="note" style="margin:0 0 8px">Grava't llegint el text. Després escolta't${hv?' i compara amb la veu model':''}.</p><div class="row"><button class="btn alt" data-rarec>● Grava't</button><button class="btn" data-rastop hidden>■ Para</button></div><div id="raOut"></div></div>`:''}`}
  if(t.dict||t.read)TB.di=`<p class="note" style="margin:0 0 10px">${hv?'La veu del navegador et dicta el text a trossos. Pots repetir-lo i fer-lo més lent.':'Este aparell no té veu en esta llengua: el text apareix a trossos uns segons i l\'escrius de memòria.'} Després es corregix paraula per paraula.</p><div class="kbtns">${['s','m','l'].filter(z=>dictText(t,z)).map(z=>`<button class="btn${z==='s'?'':' alt'}" data-udi="${z}">${DSZ[z]}<small>${dictText(t,z).split(/\s+/).length} paraules</small></button>`).join('')}</div><h3 style="margin-top:16px">Més dictats per extensió i dificultat</h3><p class="note" style="margin:0 0 10px">Tria curt, mitjà o llarg i fàcil, mitjana o difícil.</p><button class="btn alt" data-udb>Obri els dictats de ${LANG[t.lang].n.toLowerCase()}</button>`;
  if(t.wr&&t.wr.length)TB.wr=`${t.wr.map((x,j)=>`<p style="margin:0 0 8px">${j+1}. ${esc(x)}</p>`).join('')}<div class="row">${t.wr.map((x,j)=>`<button class="btn${j?' alt':''}" data-uwr="${j}">Tema ${j+1}</button>`).join('')}</div>${t.model?'<p class="note">El tema 1 té un model per a comparar quan acabes.</p>':''}`;
+ if(t.oral&&t.oral.length){const OG=OGUIDE[t.lang]||OGUIDE.val;TB.or=`<p class="note" style="margin:0 0 10px">Tria un tema, prepara el guió amb les tres parts i grava't parlant uns dos minuts. Després escolta't i valora com t'ha eixit.</p><div class="kbtns">${t.oral.map((x,j)=>`<button class="btn${j===ORAL?'':' alt'}" data-uor="${j}">Tema ${j+1}</button>`).join('')}</div><div class="card" style="margin:12px 0;background:var(--soft,#f3f5fb)"><p style="margin:0"><b>${esc(t.oral[Math.min(ORAL,t.oral.length-1)])}</b></p></div><h3 style="margin:10px 0 4px">${OG[0]}</h3><ol style="margin:0 0 8px">${OG[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note" style="margin:0 0 8px">${esc(OG[2])}</p><textarea id="orNotes" rows="5" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line,#ccd)" placeholder="${esc(OG[3])}"></textarea>${canRec?`<div class="ra"><h3 style="margin:14px 0 4px">Grava't</h3><div class="row"><button class="btn alt" data-rarec>● Grava't</button><button class="btn" data-rastop hidden>■ Para</button></div><div id="raOut"></div></div>`:`<p class="note">Este aparell no pot gravar: fes l'exposició davant d'algú de casa.</p>`}`}
  if(t.book)TB.fx=`<p class="note" style="margin:0 0 10px">Les fitxes d'esta unitat per a imprimir, amb el solucionari al final.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">Obri les fitxes de la unitat</a>`;
  if(!TB[UTAB])UTAB='res';
  const h=`<div class="card wide uhead"><p class="qlabel" style="margin:0 0 4px">${L.n} · ${LV[t.lv]}${t.sk!=='uni'?' · '+SK[t.sk]:''}</p><h2>${esc(t.name)}${plus?` <span class="badge p">Plus</span>`:''}${isCur?` <span class="badge cur">A classe</span>`:''}${med?` <span class="badge m">🏅 Medalla</span>`:''}</h2>
@@ -1012,9 +1017,10 @@ $('#uOut').addEventListener('click',e=>{const t=T.find(x=>x.id===HUB);if(!t)retu
  if(e.target.closest('[data-uth]'))return showTheory(t.id);
  if(e.target.closest('[data-urd]'))return start('read',t.id);
  if(e.target.closest('[data-usay]'))return say(t.read.title+'. '+t.read.body,t.lang);
+ if(b=e.target.closest('[data-uor]')){ORAL=+b.dataset.uor;const y=scrollY;openUnit(t.id,true);scrollTo(0,y);return}
  if(e.target.closest('[data-rarec]'))return recStart(t);
  if(e.target.closest('[data-rastop]'))return recStop();
- if(b=e.target.closest('[data-rarate]')){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:'Lectura en veu alta · '+t.name+' · '+b.textContent,ok:1,n:1});(p.ra=p.ra||[]).push({t:t.id,d:`${d.getDate()}/${d.getMonth()+1}`,r:+b.dataset.rarate});if(p.ra.length>100)p.ra.shift();save();$('#raOut').insertAdjacentHTML('beforeend','<p class="note">Guardat a l\'informe. Pots tornar a gravar-te quan vulgues.</p>');document.querySelectorAll('[data-rarate]').forEach(x=>x.disabled=true);return}
+ if(b=e.target.closest('[data-rarate]')){const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:(UTAB==='or'?'Exposició oral · ':'Lectura en veu alta · ')+t.name+' · '+b.textContent,ok:1,n:1});(p.ra=p.ra||[]).push(Object.assign({t:t.id,d:`${d.getDate()}/${d.getMonth()+1}`,r:+b.dataset.rarate},UTAB==='or'?{o:1}:{}));if(p.ra.length>100)p.ra.shift();save();$('#raOut').insertAdjacentHTML('beforeend','<p class="note">Guardat a l\'informe. Pots tornar a gravar-te quan vulgues.</p>');document.querySelectorAll('[data-rarate]').forEach(x=>x.disabled=true);return}
  if(b=e.target.closest('[data-udi]'))return openDict(t.id,b.dataset.udi);
  if(e.target.closest('[data-udb]'))return openDict('bank:'+t.lang,'s','f',0);
  if(b=e.target.closest('[data-uwr]'))return openWrite(t.id,+b.dataset.uwr);
