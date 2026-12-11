@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612111034">
+<meta name="app-version" content="202612111035">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -907,10 +907,10 @@ function corList(){if(!Q.list.length)return'';const miss=new Set(Q.miss.map(i=>i
   (i.e?`<br><small>${esc(i.e)}</small>`:(bad&&i.tp.rule?`<br><small>Recorda: ${esc(i.tp.rule.slice(0,160))}${i.tp.rule.length>160?'…':''}</small>`:''))+`</li>`}).join('')}
 function finish(){
  if(window.SEG)try{SEG.sessio({tema:LANG[S.lang].n+' · '+Q.label,ok:Q.ok,n:Q.list.length,segons:(Date.now()-Q.t0)/1000,errades:Q.miss.map(i=>({p:i.k==='d'?'Dictat':qTxt(i,LANG[i.tp.lang]),r:(Q.got||{})[i.id]||'',c:i.a}))})}catch(e){}
- const p=P(),d=new Date();p.log.push({d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label,ok:Q.ok,n:Q.list.length});if(p.log.length>60)p.log.shift();
+ const p=P(),d=new Date(),rid=Date.now();p.log.push({id:rid,d:`${d.getDate()}/${d.getMonth()+1}`,t:Q.label,ok:Q.ok,n:Q.list.length});if(p.log.length>60)p.log.shift();
  const w0=weekN(p);if(Q.list.length>=5){p.wk={w:weekNo(),n:w0+1}}save();
  const r=Q.ok/Q.list.length;
- if(Q.exam){const nota=Math.round(r*100)/10;p.exams=p.exams||[];if(Q.arg)p.exams.push({t:Q.arg,n:nota,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.exams.length>80)p.exams.shift();save();
+ if(Q.exam){const nota=Math.round(r*100)/10;p.exams=p.exams||[];if(Q.arg)p.exams.push({id:rid,t:Q.arg,n:nota,d:`${d.getDate()}/${d.getMonth()+1}`});if(p.exams.length>80)p.exams.shift();save();
   $('#eLabel').textContent=Q.label;$('#eScore').innerHTML=`<span class="nota">${String(nota).replace('.',',')}</span><br><small>${Q.ok} de ${Q.list.length} correctes</small>`;
   $('#eMsg').textContent=nota>=9?'Excel·lent!':nota>=7?'Notable. Molt bé!':nota>=5?'Aprovat. Repassa les errades.':'Encara cal repassar esta unitat.';
   $('#eMiss').innerHTML=corList();
@@ -945,7 +945,11 @@ function renderReport(){const cur=S.who;let h='';const wk=weekNo();
    const wr=(p.wrs||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(wr.length)h+=`<p><b>Redaccions:</b> ${wr.slice(-6).map(x=>`${esc(x.d)} · ${esc(((T.find(y=>y.id===x.t)||{}).name||'').split(' · ')[0])} · ${x.n} paraules · revisió ${x.ok}/${x.of}`).join('; ')}</p>`;
    const ra=(p.ra||[]).filter(x=>{const t=T.find(y=>y.id===x.t);return t&&t.lang===l});if(ra.length)h+=`<p><b>Lectura en veu alta:</b> ${ra.length} ${ra.length===1?'vegada':'vegades'} (última: ${esc(ra[ra.length-1].d)}, ${['','li ha costat','bé, pot millorar','molt bé'][ra[ra.length-1].r]})</p>`;
    const worst=myTopics(l).flatMap(t=>t.items).filter(i=>st[i.id]&&st[i.id].ko).sort((a,b)=>st[b.id].ko-st[a.id].ko||st[a.id].b-st[b.id].b).slice(0,8);
-   if(worst.length)h+=`<p><b>Li costa més:</b></p><ul>${worst.map(i=>`<li>${esc(i.q||i.ins||LANG[l].ort)} → <b>${esc(i.a)}</b> <span class="note">(${st[i.id].ko} errades)</span></li>`).join('')}</ul>`}}
+   if(worst.length)h+=`<p><b>Li costa més:</b></p><ul>${worst.map(i=>`<li>${esc(i.q||i.ins||LANG[l].ort)} → <b>${esc(i.a)}</b> <span class="note">(${st[i.id].ko} errades)</span></li>`).join('')}</ul>`}
+  /* registres que es poden esborrar (p. ex. proves del pare) */
+  const del=(k,i)=>`<button class="btn alt rdel" style="padding:2px 10px;min-height:34px" data-rdel="${esc(who)}|${k}|${i}" title="Esborra este registre">🗑</button>`;
+  h+=`<h3 class="lh">Últimes sessions</h3>${p.log.length?`<table>${p.log.map((g,i)=>[g,i]).slice(-15).reverse().map(([g,i])=>`<tr><td>${esc(g.d)}</td><td>${esc(g.t)}</td><td class="n">${g.ok}/${g.n}</td><td>${del('log',i)}</td></tr>`).join('')}</table>`:'<p class="note">Cap sessió encara.</p>'}`;
+  const exs=(p.exams||[]).map((x,i)=>[x,i]).slice(-10).reverse();if(exs.length)h+=`<h3 class="lh">Exàmens</h3><table>${exs.map(([x,i])=>`<tr><td>${esc(x.d)}</td><td>${esc((T.find(y=>y.id===x.t)||{}).name||'')}</td><td class="n">${String(x.n).replace('.',',')}</td><td>${del('exams',i)}</td></tr>`).join('')}</table>`}
  S.who=cur;$('#repOut').innerHTML=h;show('report')}
 function showTheory(id){const t=T.find(x=>x.id===id);if(!t)return;document.body.dataset.l=t.lang;
  $('#thLabel').textContent=`Teoria · ${LANG[t.lang].n} · ${LV[t.lv]}`;$('#thTitle').textContent=t.name;
@@ -1106,6 +1110,9 @@ $('#cfg').addEventListener('click',e=>{if(!CFG)return;let b;
  renderCfg()});
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
+$('#repOut').addEventListener('click',e=>{const t=e.target.closest('[data-rdel]');if(!t)return;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Esborra?';return}
+ const fes=()=>{const[w,k,i]=t.dataset.rdel.split('|'),p=S.p[w];if(!p)return;const L={log:p.log,exams:p.exams||[]},it=L[k][+i];if(!it)return;L[k].splice(+i,1);
+ if(it.id)for(const x in L){const j=L[x].findIndex(e=>e.id===it.id);if(j>=0)L[x].splice(j,1)}save();const y=scrollY;renderReport();scrollTo(0,y)};if(window.SEG&&SEG.connectat)SEG.pare(fes);else fes()});
 $('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.key,$('#wTxt').value)}catch(e){}});
 $('#wPick').addEventListener('click',e=>{const b=e.target.closest('[data-wj]');if(b)openWrite(WR.t.id,+b.dataset.wj)});
 $('#wModel').addEventListener('click',()=>{$('#wOut').innerHTML=`<h3 style="margin:0 0 6px">Un model possible</h3><div class="model">${esc(WR.t.model)}</div><p class="note">No cal que el teu siga igual: compara'l i mira què pots millorar.</p>`});
