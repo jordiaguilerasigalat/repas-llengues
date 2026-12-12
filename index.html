@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612111234">
+<meta name="app-version" content="202612121732">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -448,7 +448,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escrita',esc:'Escriu en valencià:',dic:'Escolta i escriu en valencià'},
  cas:{n:'Castellano',tts:'es-ES',v:'es',ort:'Elige la palabra bien escrita',esc:'Escribe en castellano:',dic:'Escucha y escribe'},
  eng:{n:'English',tts:'en-GB',v:'en',ort:'Choose the correct spelling',esc:'Write in English:',dic:'Listen and write'}};
-const SK={uni:'Unitats',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
+const SK={uni:'Unitats',bas:'Repàs bàsic',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
 const LV={'5':'5è de primària','6':'6è de primària','E1':"1r d'ESO",'E2':"2n d'ESO"};
 const PROF={Marc:{curs:'5è de primària',base:'5',plus:'6'},Emma:{curs:"1r d'ESO",base:'E1',plus:'E2'}};
 const T=[];const TH=window.TEORIA||{};
@@ -497,7 +497,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');cur=null;
-   const fl=(h[1]||'').split(',');if(lv&&fl.includes('web')){const L2=fl.includes('P')?{'5':'6','E1':'E2'}[lv]:lv;cur={lang,lv:L2,sk:'uni',id:lang+L2+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
+   const fl=(h[1]||'').split(',');if(lv&&fl.includes('web')){const L2=fl.includes('P')?{'5':'6','E1':'E2'}[lv]:lv;cur={lang,lv:L2,sk:fl.includes('B')?'bas':'uni',id:lang+L2+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
   if(!cur)continue;
   if(ln.startsWith('> ')){cur.rule+=ln.slice(2);continue}
   const p=ln.split('|'),k=p[0],ins=p[1];
@@ -768,7 +768,7 @@ function renderHome(){HUB=null;
  const grp=(sk,ts,open)=>`<details class="grpd"${open?' open':''}><summary>${SK[sk]} (${ts.length})</summary><div class="topics">${ts.map(card).join('')}</div></details>`;
  if(book.length)h+=`<h3 class="grp">${SK.uni}</h3><div class="topics">${book.map(card).join('')}</div>`;
  let rest='';for(const sk of Object.keys(SK)){if(sk==='uni')continue;const ts=tps.filter(t=>t.sk===sk);if(ts.length)rest+=grp(sk,ts,!book.length)}
- if(book.length&&rest)h+=`<details class="more"><summary>Altres temes (repàs per habilitats i nivell Plus)</summary>${rest}</details>`;else h+=rest;
+ if(book.length&&rest)h+=`<details class="more"><summary>Altres temes (repàs bàsic, per habilitats i nivell Plus)</summary>${rest}</details>`;else h+=rest;
  const dw=dicPool(S.lang,'w').length,ds=dicPool(S.lang,'s').length,hv=hasV(S.lang);
  const noV=`Este aparell no té veu en ${L.n.toLowerCase()}, així que el dictat es fa de memòria: veus la paraula o la frase uns segons, s'amaga i l'escrius. Per a tindre veu: en Windows, Configuració › Hora i idioma › Veu › Afig veus; en Android, Configuració › Idioma › Text a veu; o usa Chrome o Edge.`;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">${hv?`L'ordinador diu una paraula o una frase i l'has d'escriure. ${dw} paraules i ${ds} frases dels teus temes.`:noV}</p>

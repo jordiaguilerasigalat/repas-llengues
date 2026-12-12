@@ -105,7 +105,7 @@ function parse(){const G={};let g=null,t=null;
  for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=G[n+'|'+l]||[];t=null;continue}
   if(!g)continue;
-  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),extra:fl.includes('C'),rule:'',ex:[],e:[],r:[]};g.push(t);continue}
+  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),extra:fl.includes('C')||fl.includes('B'),rule:'',ex:[],e:[],r:[]};g.push(t);continue}
   if(!t)continue;
   if(ln.startsWith('> ')){t.rule+=ln.slice(2);continue}
   const p=ln.split('|'),k=p[0];
@@ -128,7 +128,7 @@ const N={a:12,l:12,c:12,p:8,m:7,f:7,o:4,x:5};
 const noAcc=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
 
 /* ---------- repartiment: 50 fitxes entre els temes, en ordre ---------- */
-/* els temes extra (flag C) van després de les 50, amb 3 fitxes cada un: així no canvia la numeració de les 50 de sempre */
+/* els temes extra (flag C) i el repàs bàsic (flag B) van després de les 50, amb 3 fitxes cada un: així no canvia la numeració de les 50 de sempre */
 function plan(key){const all=G[key]||[];const tps=all.filter(t=>!t.extra),xs=all.filter(t=>t.extra);const n=tps.length;const out=[];
  tps.forEach((t,i)=>{const k=Math.floor(TOTAL/n)+(i<TOTAL%n?1:0);for(let v=0;v<k;v++)out.push({t,v,k,ti:i})});
  xs.forEach((t,i)=>{for(let v=0;v<3;v++)out.push({t,v,k:3,ti:n+i})});
