@@ -86,7 +86,7 @@ table.cl td{border:1px solid var(--line);height:24px}
 <div id="out"></div>
 <a class="backf" href="./" id="backF" aria-label="Torna a la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</a>
 
-<script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script>
+<script src="i18n.js"></script><script src="i18n-eng.js"></script><script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -161,13 +161,13 @@ function exHTML(ex,v,seed,L,lang){const r=rng(seed);const n=N[ex.k]||6;
 function sheet(sh,num,key,L,lang,who){const t=sh.t,v=sh.v;const seed=hash(key+t.title+v);let h='',sol=[],q=0;
  const ttl=`${t.plus?`<span style="color:var(--c)">${L.pl} · </span>`:''}${esc(t.title)}`;
  if(t.r.length){const rd=t.r[v%t.r.length];q++;
-  h+=`<div class="ex"><h3><i>${q}</i>${L.read}</h3><div class="text"><h4>${esc(rd.title)}</h4>${esc(rd.text)}</div>${rd.qs.map((x,i)=>`<div class="sent"><span class="k">${i+1}.</span><span>${esc(x[0])}</span></div><div class="wl"></div>`).join('')}</div>`;
+  h+=`<div class="ex notr"><h3><i>${q}</i>${L.read}</h3><div class="text"><h4>${esc(rd.title)}</h4>${esc(rd.text)}</div>${rd.qs.map((x,i)=>`<div class="sent"><span class="k">${i+1}.</span><span>${esc(x[0])}</span></div><div class="wl"></div>`).join('')}</div>`;
   sol.push([q,rd.qs.map((x,i)=>`${i+1}. ${esc(x[1])}`).join(' · ')])}
  const ex=t.ex;const want=t.r.length?1:3;
  const chosen=[];for(let i=0;i<Math.min(want,ex.length);i++){const j=v*want+i;chosen.push([ex[j%ex.length],Math.floor(j/ex.length)])}
  for(const [e,rep] of chosen){q++;const [hh,ss]=exHTML(e,rep,seed+q,L,lang);
-  h+=`<div class="ex"><h3><i>${q}</i>${esc(e.ins)}</h3>${hh}</div>`;sol.push([q,ss])}
- if(t.e.length&&!t.r.length){q++;const pr=t.e[v%t.e.length];h+=`<div class="ex"><h3><i>${q}</i>${esc(pr)}</h3>${'<div class="wl"></div>'.repeat(6)}</div>`}
+  h+=`<div class="ex notr"><h3><i>${q}</i>${esc(e.ins)}</h3>${hh}</div>`;sol.push([q,ss])}
+ if(t.e.length&&!t.r.length){q++;const pr=t.e[v%t.e.length];h+=`<div class="ex notr"><h3><i>${q}</i>${esc(pr)}</h3>${'<div class="wl"></div>'.repeat(6)}</div>`}
  const page=`<section class="page"><div class="hd"><div><div class="n">${L.sheet} ${num} · ${LN[lang]}</div><h2>${ttl}</h2></div><div class="who">${esc(NOM||who)} · ${CURS[who]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div></div></div>
   <div class="cnt">${t.rule?`<div class="rule"><b>${lang==='eng'?'Remember':lang==='cas'?'Recuerda':'Recorda'}:</b> ${esc(t.rule)}</div>`:''}${h}</div>
   <div class="ft"><span>Repàs de llengües · ${esc(NOM||who)} · ${LN[lang]}</span><span>${L.sheet} ${num}/${plan(who+'|'+lang).length}</span></div></section>`;
@@ -198,7 +198,7 @@ $('#who').addEventListener('change',()=>{fillRange();render()});$('#lang').addEv
 $('#range').addEventListener('change',render);$('#sol').addEventListener('change',render);
 $('#backF').addEventListener('click',e=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}});
 $('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
-render();
+render();if(window.I18N)I18N.start();
 }
 </script>
 </body>
