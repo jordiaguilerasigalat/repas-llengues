@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exàmens per imprimir · Repàs de llengües</title>
+<meta name="theme-color" content="#d23b2a">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2033;--mute:#5d6280;--line:#c9cede;--soft:#f4f5fa;--val:#d23b2a;--cas:#7a3fd6;--eng:#2e8b3a;--c:var(--val);--sol:#1a7f37}
+body[data-l=cas]{--c:var(--cas)}body[data-l=eng]{--c:var(--eng)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--c);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h1{font-size:20px;margin:0 12px 0 0;font-weight:900}
+.bar select,.bar button,.bar a{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;min-height:40px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+.bar label{font-weight:700;display:flex;gap:6px;align-items:center}
+.bar .go{background:#1d2033;color:#fff}
+.mix{max-width:210mm;margin:14px auto 0;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.mix summary{font-weight:900;cursor:pointer;font-size:16px}
+.mix p{margin:6px 0;color:var(--mute);font-size:14px}
+.mix .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px;margin-top:8px}
+.mrow{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--soft)}
+.mrow span.t{flex:1;font-size:14px}
+.mrow.on span.t{font-weight:800}
+.mrow button{font:inherit;font-weight:900;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.mrow b{min-width:20px;text-align:center}
+.mrow .pl{font-size:11px;font-weight:900;color:var(--c);border:1.5px solid var(--c);border-radius:6px;padding:0 4px}
+.tot{font-weight:900;margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tot.ko{color:#b3261e}
+.tot button{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer}
+.info{max-width:210mm;margin:10px auto 0;padding:0 8px;color:var(--mute);font-size:14px}
+.page{background:#fff;width:210mm;min-height:297mm;margin:14px auto;padding:13mm 14mm 14mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:4px solid var(--c);padding-bottom:6px;margin-bottom:10px}
+.hd .n{font-size:13px;font-weight:900;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.hd h2{margin:2px 0 0;font-size:19px;line-height:1.2;font-weight:900}
+.hd .tp{font-size:12px;color:var(--mute);margin-top:3px}
+.hd .who{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.hd .who div{margin-top:5px}
+.fill{display:inline-block;border-bottom:1px solid var(--ink);min-width:44mm}
+.nota{display:inline-block;border:2px solid var(--c);border-radius:8px;padding:2px 10px;font-weight:900;color:var(--ink);font-size:15px}
+.q{margin:12px 0 4px;break-inside:avoid;page-break-inside:avoid}
+.q h3{font-size:15px;margin:0 0 6px;font-weight:800;display:flex;gap:8px;align-items:baseline}
+.q h3 i{font-style:normal;background:var(--c);color:#fff;border-radius:50%;width:23px;height:23px;display:inline-grid;place-items:center;font-size:13px;flex:none}
+.q h3 .pt{font-weight:900;color:var(--c);white-space:nowrap}
+.q h3 .ea{font-weight:600;color:var(--mute);font-size:12px;white-space:nowrap}
+.hint{font-size:13.5px;margin:0 0 6px 31px;color:var(--mute)}
+.aps{margin-left:31px}
+.ap{display:flex;gap:6px;align-items:baseline;min-height:26px;flex-wrap:wrap}
+.ap .k{font-weight:800;color:var(--c);min-width:18px}
+.ap .ln{flex:1;border-bottom:1px solid var(--line);min-width:30mm;height:1.1em}
+.wl{border-bottom:1px solid var(--line);height:26px;margin-left:24px}
+.blank{display:inline-block;border-bottom:1px solid var(--ink);min-width:16mm;height:1em}
+.blank.s{min-width:9mm}
+.opts{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0 0 4px 24px;font-size:14px;width:100%}
+.opts span::before{content:"◯ ";color:var(--mute)}
+.mlist{display:flex;flex-wrap:wrap;gap:2px 18px;border:1.5px dashed var(--line);border-radius:8px;padding:4px 9px;margin:0 0 6px 31px;font-size:14px}
+.ans{color:var(--sol);font-weight:800;font-family:"Comic Sans MS","Segoe Print",cursive,sans-serif;font-size:14px}
+.ap .ans{flex:1}
+.ansl{color:var(--sol);font-weight:800;font-family:"Comic Sans MS","Segoe Print",cursive,sans-serif;font-size:14px;margin:0 0 4px 24px}
+.text{border-left:4px solid var(--c);padding:5px 11px;background:var(--soft);border-radius:0 8px 8px 0;font-size:14px;margin:0 0 8px 31px}
+.text h4{margin:0 0 3px;font-size:15px}
+.crit{font-size:13px;color:var(--mute);margin:4px 0 0 31px}
+.sol h2{font-size:20px;margin:0 0 8px}
+.sol .s{break-inside:avoid;margin-bottom:7px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.sol .s b{color:var(--c)}
+.ft{margin-top:14px;font-size:11px;color:var(--mute);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+.empty{max-width:210mm;margin:24px auto;background:#fff;border-radius:14px;padding:20px;text-align:center;font-weight:700;color:var(--mute)}
+.backf{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px 10px 14px;min-height:48px;font-weight:900;font-size:17px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.backf svg{width:20px;height:20px}
+@media print{.backf,.bar,.info,.mix,.empty{display:none!important}
+ @page{size:A4;margin:12mm 13mm}
+ body{background:#fff}
+ .page{margin:0;box-shadow:none;width:auto;min-height:0;padding:0;break-after:page;page-break-after:always}
+ .page:last-child{break-after:auto;page-break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:14px}.q{margin:8px 0 2px}.q h3{font-size:14px;margin-bottom:4px}.ap{min-height:22px}.wl{height:23px}.q.lg{break-inside:auto;page-break-inside:auto}.q.lg .text,.q.lg h3{break-inside:avoid;break-after:avoid}
+}
+@media screen and (max-width:840px){.bar h1{width:100%}.bar select{max-width:100%;min-width:0}.hd{flex-wrap:wrap}.hd .who{text-align:left}.page{width:auto;min-height:0;margin:10px 6px;padding:16px}.aps,.hint,.text,.mlist,.crit{margin-left:0}}
+</style>
+<script defer src="visites.js"></script>
+</head>
+<body data-l="val">
+<div class="bar">
+ <h1>Exàmens per imprimir</h1>
+ <select id="who" aria-label="Alumne"><option>Marc</option><option>Emma</option></select>
+ <select id="lang" aria-label="Llengua"><option value="val">Valencià</option><option value="cas">Castellano</option><option value="eng">English</option></select>
+ <label>Models <select id="nm" aria-label="Models"><option value="1">Només A</option><option value="2">A i B</option><option value="3">A, B i C</option><option value="4">A-D</option></select></label>
+ <label>Solucions <select id="sol" aria-label="Solucions"><option value="0">Sense</option><option value="1">Dins de l'examen</option><option value="2">En full a part</option></select></label>
+ <button id="again">Un altre examen</button>
+ <button class="go" id="print">🖨️ Imprimix</button>
+ <a href="./" id="backT">Torna a la web</a>
+</div>
+<details class="mix" id="mix">
+ <summary>Temes de l'examen</summary>
+ <p>Tria quantes preguntes vols de cada tema. En total han de ser 10: 6 preguntes d'1 punt, 2 de 0,5 i 2 d'1,5 (comprensió lectora i expressió escrita).</p>
+ <div class="rows" id="rows"></div>
+ <div class="tot" id="tot"></div>
+</details>
+<p class="info" id="info"></p>
+<div id="out"></div>
+<a class="backf" href="./" id="backF" aria-label="Torna a la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</a>
+
+<script src="i18n.js"></script><script src="i18n-eng.js"></script><script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script>
+<script>
+{
+/* Exàmens per imprimir: 10 preguntes, 10 punts.
+   2 preguntes de 0,5 (apartats a, b) + 6 d'1 punt (apartats a-d, 0,25 cada un) + comprensió lectora (1,5) + expressió escrita (1,5).
+   Es poden mesclar temes (quantes preguntes de cada un, total 10) i imprimir diversos models (A-D) amb llavor.
+   El contingut ix de fitxes-data.js i fitxes-cur.js (el mateix banc que les fitxes), en la llengua de l'examen. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LN={val:'Valencià',cas:'Castellano',eng:'English'};
+const CURS={Marc:{val:'5è de primària',cas:'5.º de primaria',eng:'Year 5'},Emma:{val:'1r d\'ESO',cas:'1.º de ESO',eng:'Year 7 (1st ESO)'}};
+const TX={
+ val:{ex:'Examen',mix:'Examen mesclat',model:'Model',name:'Nom',date:'Data',mark:'Nota',sol:'Solucionari',p1:'1 punt',p05:'0,5 punts',p15:'1,5 punts',ea:'0,25 cada apartat',ea5:'0,5 cada apartat',
+  read:'Comprensió lectora. Llig el text i respon les preguntes.',write:'Expressió escrita',wlen:'Escriu un text d\'unes 8-10 línies.',
+  crit:'Criteris: contingut i adequació al tema (0,5) · ordre, paràgrafs i connectors (0,5) · ortografia, gramàtica i vocabulari (0,5).',
+  free:'Resposta oberta: corregix-la amb els criteris.',tap:'Subratlla',cols:'Opcions',foot:'Repàs de llengües'},
+ cas:{ex:'Examen',mix:'Examen mixto',model:'Modelo',name:'Nombre',date:'Fecha',mark:'Nota',sol:'Solucionario',p1:'1 punto',p05:'0,5 puntos',p15:'1,5 puntos',ea:'0,25 cada apartado',ea5:'0,5 cada apartado',
+  read:'Comprensión lectora. Lee el texto y responde las preguntas.',write:'Expresión escrita',wlen:'Escribe un texto de unas 8-10 líneas.',
+  crit:'Criterios: contenido y adecuación al tema (0,5) · orden, párrafos y conectores (0,5) · ortografía, gramática y vocabulario (0,5).',
+  free:'Respuesta abierta: corrígela con los criterios.',tap:'Subraya',cols:'Opciones',foot:'Repaso de lenguas'},
+ eng:{ex:'Exam',mix:'Mixed exam',model:'Version',name:'Name',date:'Date',mark:'Mark',sol:'Answer key',p1:'1 point',p05:'0.5 points',p15:'1.5 points',ea:'0.25 each',ea5:'0.5 each',
+  read:'Reading comprehension. Read the text and answer the questions.',write:'Writing',wlen:'Write a text of about 8-10 lines.',
+  crit:'Criteria: content and task (0.5) · order, paragraphs and linkers (0.5) · spelling, grammar and vocabulary (0.5).',
+  free:'Open answer: mark it with the criteria.',tap:'Underline',cols:'Options',foot:'Language review'}};
+
+/* ---------- lectura de dades ---------- */
+const clean=s=>s.replace(/~.*$/,'').replace(/\{[^}]*\}/g,'').replace(/#\w+$/,'').trim();
+const qparse=s0=>(s0||'').split(';').filter(z=>z.trim()&&z.includes('=')).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();const ei=a.indexOf('~');if(ei>=0)a=a.slice(0,ei).trim();let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d]});
+const split=s=>(s||'').split(';').map(x=>x.trim()).filter(Boolean);
+function parse(){const G={};let g=null,t=null;
+ for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+  if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=G[n+'|'+l]||[];t=null;continue}
+  if(!g)continue;
+  if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),ex:[],reads:[],essays:[]};t.key=t.id||('i'+g.length);g.push(t);continue}
+  if(!t||ln.startsWith('> '))continue;
+  const p=ln.split('|'),k=p[0];
+  if(k==='R'){const qs=qparse(p[3]).map(x=>[x[0],x[1]]);if(qs.length>=3)t.reads.push({title:p[1],text:p[2],qs});continue}
+  if(k==='r'){const qs=qparse(p[3]).map(x=>[x[0],x[1]]);if(qs.length>=3)t.reads.push({title:p[1],text:p[2],qs});continue}
+  if(k==='e'){t.essays.push(...p.slice(1).map(x=>x.trim()).filter(Boolean));continue}
+  let it=[];
+  if(k==='a')it=split(p[2]).map(w=>({p:esc(noAcc(w)),a:w,ln:1}));
+  else if(k==='l')it=split(p[2]).map(w=>({p:blanks(w),a:w.replace(/\[(.+?)\]/g,'$1'),ln:0}));
+  else if(k==='c'){const cats=p[2].split(',');it=split(p[3]).map(w=>{const i=w.lastIndexOf(':');return{p:esc(w.slice(0,i)),a:w.slice(i+1),ln:1}});if(it.length>=4)t.ex.push({k,ins:p[1],cats,it});continue}
+  else if(k==='p'||k==='T')it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{p:esc(clean(x.slice(0,i))),a:clean(x.slice(i+1)),ln:1,long:x.length>60}});
+  else if(k==='m'){it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{l:x.slice(0,i).trim(),r:clean(x.slice(i+1))}});if(it.length>=4)t.ex.push({k,ins:p[1],it});continue}
+  else if(k==='f')it=split(p[2]).map(x=>({p:blanks(clean(x)),a:(x.match(/\[(.+?)\]/g)||[]).map(b=>b.slice(1,-1)).join(' / '),ln:0}));
+  else if(k==='o')it=split(p[2]).map(x=>({o:clean(x)}));
+  else if(k==='x')it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{p:esc(x.slice(0,i).trim()),a:clean(x.slice(i+1)),ln:1,long:1}});
+  else if(k==='M'){it=qparse(p[2]).filter(x=>x[2]&&x[2].length).map(([q,a,d])=>({p:esc(q),a,opts:[a,...d.slice(0,3)]}));}
+  else if(k==='E')it=split(p[2]).map(x=>{const m=x.match(/^(.*?)\{([^=}]+)=([^}]+)\}(.*)$/);return m?{p:esc(m[1]+m[2]+m[4]),a:m[2].trim()+' → '+m[3].trim(),ln:1}:null}).filter(Boolean);
+  else if(k==='K'){const ins=p[1].replace(/^(Toca|Tap)\b/,'@').replace(/\btoca'ls\b/,"subratlla'ls");if(!ins.startsWith('@'))continue;
+   it=split(p[2]).map(x=>{const tg=[];const s=x.replace(/\{([^}]*)\}/g,(m0,g1)=>{tg.push(g1);return g1});return{p:esc(s),a:tg.join(', '),ln:0}});if(it.length>=2)t.ex.push({k,ins,it});continue}
+  else continue;
+  if(it.length>=2)t.ex.push({k,ins:p[1],it})}
+ return G}
+function blanks(s){return esc(s).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank ${a.length<3?'s':''}" style="min-width:${Math.max(9,a.length*2.6)}mm"></span>`)}
+const noAcc=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
+const G=parse();
+
+/* ---------- aleatori amb llavor ---------- */
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LET='abcdefgh';
+
+/* ---------- estat ---------- */
+const st={who:'Marc',lang:'val',cnt:{},nm:1,sol:0,seed:''};
+let NOM='',KID='Marc';
+const topics=()=>G[KID+'|'+st.lang]||[];
+const total=()=>Object.values(st.cnt).reduce((a,b)=>a+b,0);
+
+/* ---------- una pregunta d'apartats ---------- */
+function shortQ(t,ex,nAp,used,r,L){
+ const u=used.get(ex)||0;used.set(ex,u+1);
+ // cua d'apartats per exercici: no es repetixen fins que s'acaben
+ const QU=used.q||(used.q=new Map());let qu=QU.get(ex);if(!qu){qu={a:shuf(ex.it,r),i:0};QU.set(ex,qu)}
+ const pool=[];while(pool.length<Math.min(nAp,ex.it.length)){if(qu.i>=qu.a.length){qu.a=shuf(ex.it,r);qu.i=0}const x=qu.a[qu.i++];if(!pool.includes(x))pool.push(x)}
+ let head='',hint='',aps=[];
+ const ins=ex.k==='K'?ex.ins.replace('@',L.tap):ex.ins;
+ if(ex.k==='c')hint=`(${ex.cats.map(esc).join(' / ')})`;
+ if(ex.k==='m'){const rs=shuf(pool.map((x,i)=>i),r);head=`<div class="mlist">${rs.map((j,n)=>`<span>${n+1}. ${esc(pool[j].r)}</span>`).join('')}</div>`;
+  aps=pool.map((x,i)=>({p:esc(x.l)+' →',a:String(rs.indexOf(i)+1),ln:1,short:1}))}
+ else if(ex.k==='o')aps=pool.map(x=>{const w=x.o.replace(/[.?!]$/,'').split(' ');let s=shuf(w,r);if(s.join(' ')===w.join(' '))s.reverse();return{p:esc(s.join(' / ')),a:x.o,ln:1,long:1}});
+ else if(ex.k==='M')aps=pool.map(x=>({p:x.p,a:x.a,opts:shuf(x.opts,r)}));
+ else aps=pool.map(x=>Object.assign({},x));
+ return {t,ins,hint,head,aps}}
+
+function apHTML(x,i,S){const ans=S===1?`<span class="ans">${esc(x.a)}</span>`:'';
+ if(x.opts)return `<div class="ap"><span class="k">${LET[i]})</span><span>${x.p}</span></div><div class="opts">${x.opts.map(o=>`<span>${esc(o)}</span>`).join('')}</div>${S===1?`<div class="ansl">${esc(x.a)}</div>`:''}`;
+ if(x.long)return `<div class="ap"><span class="k">${LET[i]})</span><span>${x.p}</span></div>${S===1?`<div class="ansl">${esc(x.a)}</div>`:'<div class="wl"></div>'}`;
+ return `<div class="ap"><span class="k">${LET[i]})</span><span>${x.p}</span>${S===1?ans:(x.ln?'<span class="ln"></span>':'')}</div>`}
+
+/* ---------- un model d'examen ---------- */
+function build(letter){const L=TX[st.lang];const r=rng(hash(st.seed+'|'+letter+'|'+KID+st.lang));
+ const T=topics();const sel=T.filter(t=>st.cnt[t.key]>0);
+ const slots=[];sel.forEach(t=>{for(let i=0;i<st.cnt[t.key];i++)slots.push(t)});
+ // comprensió lectora i expressió escrita: d'un tema triat que en tinga (si pot ser, de temes diferents)
+ const pick=(arr)=>arr.length?arr[Math.floor(r()*arr.length)]:-1;
+ let ri=pick(slots.map((t,i)=>t.reads.length?i:-1).filter(i=>i>=0));
+ // si cap tema triat té lectura o redacció, se n'agafa una d'un altre tema del mateix curs i llengua
+ const near=(f)=>{if(!slots.length)return null;const i0=T.indexOf(slots[0]);const c=T.filter(f).sort((a,b)=>Math.abs(T.indexOf(a)-i0)-Math.abs(T.indexOf(b)-i0));return c[0]||null};
+ const rT=ri<0?near(t=>t.reads.length):null,wT=near(t=>t.essays.length);
+ let wc=slots.map((t,i)=>i!==ri&&t.essays.length?i:-1).filter(i=>i>=0);const wd=wc.filter(i=>ri<0||slots[i]!==slots[ri]);if(wd.length)wc=wd;
+ let wi=pick(wc);
+ // si cap tema triat té lectura o redacció, eixa pregunta d'1,5 és d'exercicis (6 apartats)
+ const rf=ri<0,wf=wi<0;
+ if(rf)ri=pick(slots.map((t,i)=>i).filter(i=>i!==wi));
+ if(wf)wi=pick(slots.map((t,i)=>i).filter(i=>i!==ri));
+ const rest=slots.map((t,i)=>i).filter(i=>i!==ri&&i!==wi);
+ const half=new Set(shuf(rest,r).slice(0,2));
+ const used=new Map(),order=new Map();
+ const mk1=(t,n)=>{const exs=t.ex.filter(e=>e.it.length>=n);if(!exs.length)return null;
+  const o=order.get(t)||shuf(exs,rng(hash(st.seed+letter+t.title)));order.set(t,o);
+  const best=o.slice().sort((a,b)=>(used.get(a)||0)-(used.get(b)||0))[0];return shortQ(t,best,n,used,r,L)};
+ const mk=(t,n)=>mk1(t,n)||sel.reduce((a,x)=>a||mk1(x,n),null)||T.reduce((a,x)=>a||mk1(x,n),null);
+ const Q=[];
+ for(const i of rest.filter(i=>half.has(i))){const q=mk(slots[i],2);if(q)Q.push(Object.assign(q,{pts:L.p05,ea:L.ea}))}
+ for(const i of rest.filter(i=>!half.has(i))){const q=mk(slots[i],4);if(q)Q.push(Object.assign(q,{pts:L.p1,ea:L.ea}))}
+ if(!rf||rT){const t=rf?rT:slots[ri];const rd=t.reads[Math.floor(r()*t.reads.length)];const qs=shuf(rd.qs,r).slice(0,3);
+  Q.push({t,read:rd,ins:L.read,pts:L.p15,ea:L.ea5,aps:qs.map(q=>({p:esc(q[0]),a:q[1],long:1}))})}
+ else if(ri>=0){const q=mk(slots[ri],6);if(q)Q.push(Object.assign(q,{pts:L.p15,ea:L.ea}))}
+ if(!wf||wT){const t=wf?wT:slots[wi];const pr=t.essays[Math.floor(r()*t.essays.length)];Q.push({t,write:pr,ins:L.write,pts:L.p15,aps:[]})}
+ else if(wi>=0){const q=mk(slots[wi],6);if(q)Q.push(Object.assign(q,{pts:L.p15,ea:L.ea}))}
+ return Q}
+
+function render(){const L=TX[st.lang];document.body.dataset.l=st.lang;
+ document.querySelector('meta[name=theme-color]').content={val:'#d23b2a',cas:'#7a3fd6',eng:'#2e8b3a'}[st.lang];
+ renderMix();
+ const n=total();
+ if(n!==10){$('#out').innerHTML=`<div class="empty">${n<10?`Falten ${10-n} preguntes per arribar a 10.`:`Sobren ${n-10} preguntes: n'han de ser 10.`}</div>`;$('#info').textContent='';$('#mix').open=true;return}
+ const T=topics();const sel=T.filter(t=>st.cnt[t.key]>0);const mixed=sel.length>1;
+ const ttl=mixed?L.mix:esc(sel[0].title);
+ const tpl=mixed?`<div class="tp">${sel.map(t=>`${esc(t.title.split(' · ')[0])} (${st.cnt[t.key]})`).join(' · ')}</div>`:'';
+ let out='';
+ for(let m=0;m<st.nm;m++){const letter='ABCD'[m];const Q=build(letter);const S=st.sol;let h='',sol=[];
+  Q.forEach((q,i)=>{const n=i+1;
+   let body='';
+   if(q.read)body=`<div class="text"><h4>${esc(q.read.title)}</h4>${esc(q.read.text)}</div><div class="aps">${q.aps.map((x,j)=>apHTML(x,j,S)+(S===1?'':'<div class="wl"></div>')).join('')}</div>`;
+   else if(q.write)body=`<p class="hint" style="color:var(--ink)"><b>${esc(q.write)}</b>${/l[ií]ne|lines|oraci|sentence|paraul|palabr|words/i.test(q.write)?'':' '+L.wlen}</p><div class="aps">${S===1?`<div class="ansl">${L.free}</div><p class="crit" style="margin-left:24px">${L.crit}</p>`:'<div class="wl"></div>'.repeat(10)}</div>`;
+   else body=`${q.hint?`<p class="hint">${q.hint}</p>`:''}${q.head}<div class="aps">${q.aps.map((x,j)=>apHTML(x,j,S)).join('')}</div>`;
+   h+=`<div class="q${q.read||q.write?' lg':''}"><h3><i>${n}</i><span><span class="pt">(${q.pts})</span> ${esc(q.ins)}${q.ea&&q.aps.length?` <span class="ea">· ${q.ea}</span>`:''}</span></h3>${body}${q.write&&S!==1?`<p class="crit">${L.crit}</p>`:''}</div>`;
+   sol.push(`<div class="s"><b>${n}.</b> ${q.write?esc(L.free)+'<br>'+esc(L.crit):q.aps.map((x,j)=>`<b>${LET[j]})</b> ${esc(x.a)}`).join(' &nbsp; ')}</div>`)});
+  const who=NOM||st.who;
+  const head=`<div class="hd"><div><div class="n">${L.ex} · ${LN[st.lang]} · ${L.model} ${letter}</div><h2>${ttl}</h2>${tpl}</div><div class="who">${esc(who)} · ${CURS[KID][st.lang]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div><div><span class="nota">${L.mark}: ______ / 10</span></div></div></div>`;
+  out+=`<section class="page notr">${head}${h}<div class="ft"><span>${L.foot} · ${esc(who)} · ${LN[st.lang]}</span><span>${L.model} ${letter}</span></div></section>`;
+  if(S===2)out+=`<section class="page sol notr"><h2>${L.sol} · ${L.model} ${letter}</h2><p style="color:var(--mute);margin:0 0 8px">${ttl} · ${esc(who)} · ${LN[st.lang]}</p>${sol.join('')}</section>`}
+ $('#out').innerHTML=out;
+ $('#info').textContent=`${st.nm>1?st.nm+' models':'1 model'} · ${['sense solucions','solucions dins de l\'examen','solucions en full a part'][st.sol]}. 6 preguntes d'1 punt, 2 de 0,5, comprensió lectora i expressió escrita (1,5 cada una).`;
+ saveUrl()}
+
+function renderMix(){const T=topics();const n=total();
+ $('#rows').innerHTML=T.map(t=>{const c=st.cnt[t.key]||0;return `<div class="mrow${c?' on':''}"><span class="t notr">${t.plus?'<span class="pl">Plus</span> ':''}${esc(t.title)}</span><button data-d="${esc(t.key)}" aria-label="Una menys">−</button><b>${c}</b><button data-i="${esc(t.key)}" aria-label="Una més">+</button></div>`}).join('');
+ $('#tot').className='tot'+(n===10?'':' ko');$('#tot').innerHTML=`<span>Total: ${n} / 10</span><button id="clr">Buida</button>`}
+
+function saveUrl(){const t=Object.entries(st.cnt).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',');
+ history.replaceState(null,'',`?n=${KID}${NOM?'&nom='+encodeURIComponent(NOM):''}&l=${st.lang}&t=${encodeURIComponent(t)}&m=${st.nm}&sol=${st.sol}&s=${st.seed}`)}
+const newSeed=()=>Math.random().toString(36).slice(2,8);
+
+/* ---------- inici ---------- */
+const q=new URLSearchParams(location.search);NOM=(q.get('nom')||'').slice(0,20);
+if(['Marc','Emma'].includes(q.get('n')))KID=q.get('n');st.who=KID;$('#who').value=KID;
+if(NOM){const o=document.createElement('option');o.textContent=NOM;o.value='nom';$('#who').prepend(o);$('#who').value='nom'}
+if(LN[q.get('l')])st.lang=q.get('l');$('#lang').value=st.lang;
+st.nm=Math.min(4,Math.max(1,+q.get('m')||1));$('#nm').value=st.nm;
+st.sol=[0,1,2].includes(+q.get('sol'))?+q.get('sol'):0;$('#sol').value=st.sol;
+st.seed=(q.get('s')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||newSeed();
+const keys=()=>new Set(topics().map(t=>t.key));
+if(q.get('t')){const K=keys();for(const x of q.get('t').split(',')){const [k,v]=x.split(':');if(K.has(k)&&+v>0)st.cnt[k]=Math.min(10,+v)}}
+else if(q.get('u')){if(keys().has(q.get('u')))st.cnt[q.get('u')]=10}
+if(!q.get('u'))$('#mix').open=true;
+
+$('#who').addEventListener('change',()=>{const v=$('#who').value;if(v!=='nom'){KID=v;NOM='';st.who=v;const o=$('#who').querySelector('option[value=nom]');if(o)o.remove()}st.cnt={};$('#mix').open=true;render()});
+$('#lang').addEventListener('change',()=>{st.lang=$('#lang').value;st.cnt={};$('#mix').open=true;render()});
+$('#nm').addEventListener('change',()=>{st.nm=+$('#nm').value;render()});
+$('#sol').addEventListener('change',()=>{st.sol=+$('#sol').value;render()});
+$('#again').addEventListener('click',()=>{st.seed=newSeed();render()});
+$('#mix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='clr'){st.cnt={};return render()}
+ if(b.dataset.i){if(total()<10)st.cnt[b.dataset.i]=(st.cnt[b.dataset.i]||0)+1;return render()}
+ if(b.dataset.d){const k=b.dataset.d;st.cnt[k]=Math.max(0,(st.cnt[k]||0)-1);if(!st.cnt[k])delete st.cnt[k];return render()}});
+for(const id of ['#backF','#backT'])$(id).addEventListener('click',e=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}});
+$('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+render();if(window.I18N)I18N.start();
+}
+</script>
+</body>
+</html>
