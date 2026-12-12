@@ -11,3 +11,6 @@ Obri-ho ací: https://jordiaguilerasigalat.github.io/repas-llengues/
 
 ## Fitxes per imprimir
 `fitxes.html` genera 50 fitxes per alumne i llengua (ordenades per unitats) amb solucionari, a partir de `fitxes-data.js`. Els temes marcats amb `web` també apareixen a la web en el grup "Unitats". A `fitxes/` hi ha els PDF ja fets.
+
+## Cada llengua en el seu idioma
+La web està escrita en valencià. `i18n.js` canvia la interfície al castellà o a l'anglés segons la secció, i `i18n-eng.js` passa a l'anglés la teoria, les regles i les explicacions d'anglés. En anglés, el botó «En valencià» ho mostra tot en valencià (també els enunciats). Quan afiges contingut d'anglés, `node proves/falten-traduccions.js` (amb `python3 -m http.server 8765`) diu què falta traduir.
