@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612121744">
+<meta name="app-version" content="202612121908">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -330,6 +330,10 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
   <h2 class="sec">Fitxes per imprimir</h2>
   <p class="secp" id="fxSub">50 fitxes per llengua, ordenades per unitats i amb solucionari al final.</p>
   <div class="row"><a class="btn" id="fxLink" href="fitxes.html" style="text-decoration:none;display:inline-flex;align-items:center">Obri les fitxes</a></div>
+
+  <h2 class="sec">Exàmens a mida</h2>
+  <p class="secp">Exàmens de 10 punts per a imprimir, d'un tema o mesclant temes, amb models A-D i solucions dins, a part o sense.</p>
+  <div class="row"><a class="btn" id="exLink" href="examen.html" style="text-decoration:none;display:inline-flex;align-items:center">Prepara un examen mesclat</a></div>
 
   <h2 class="sec">Progrés</h2>
   <p class="secp" id="progSub"></p>
@@ -783,7 +787,7 @@ function renderHome(){HUB=null;
  h+=`<h3 class="grp">Listening</h3><div class="topics"><article class="tp"><h3>${L.dic}</h3><p class="meta">${hv?`L'ordinador diu una paraula o una frase i l'has d'escriure. ${dw} paraules i ${ds} frases dels teus temes.`:noV}</p>
  <div class="row"><button class="btn" data-dic="w" ${dw?'':'disabled'}>Paraules</button><button class="btn" data-dic="s" ${ds?'':'disabled'}>Frases</button><button class="btn" data-dbank>Dictats de textos</button></div><p class="meta" style="margin:0">Als dictats de textos tries l'extensió (curt, mitjà o llarg) i la dificultat (fàcil, mitjana o difícil).</p></article></div>`;
  $('#topics').innerHTML=h;
- $('#fxLink').href=`fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
+ $('#fxLink').href=`fitxes.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${S.lang}`;$('#exLink').href=`examen.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${S.lang}`;$('#fxSub').textContent=`50 fitxes de ${LANG[S.lang].n} per a ${S.who}, ordenades per unitats i amb solucionari al final.`;
  $('#progSub').textContent=`Domini de cada llengua per a ${S.who}: una pregunta està dominada quan s'ha encertat almenys dues vegades seguides.`;
  const col={val:'var(--val)',cas:'var(--cas)',eng:'var(--eng)'};
  $('#langs3').innerHTML=Object.keys(LANG).map(l=>{const ts=myTopics(l);const all=ts.flatMap(t=>t.items);const st=p.it;const dm=all.filter(i=>st[i.id]&&st[i.id].b>=2).length;
@@ -1012,7 +1016,7 @@ function openUnit(id,fromPop){const t=T.find(x=>x.id===id);if(!t)return;HUB=id;Q
  const h=`<div class="card wide uhead"><p class="qlabel" style="margin:0 0 4px">${L.n} · ${LV[t.lv]}${t.sk!=='uni'?' · '+SK[t.sk]:''}</p><h2>${esc(t.name)}${plus?` <span class="badge p">Plus</span>`:''}${isCur?` <span class="badge cur">A classe</span>`:''}${med?` <span class="badge m">🏅 Medalla</span>`:''}</h2>
   <div class="bar"><i style="width:${m}%"></i></div>
   <div class="ustats"><div><b>${m}%</b><span>dominat</span></div><div><b>${t.items.length}</b><span>exercicis</span></div><div><b>${ok+ko?Math.round(ok/(ok+ko)*100)+'%':'–'}</b><span>encerts</span></div><div><b>${lastEx}</b><span>última nota d'examen</span></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button><button class="btn alt" data-ucfg>Pràctica a mida</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repetix les errades${errs.length?` (${errs.length})`:''}</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-uk="">Practica tota la unitat</button><button class="btn alt" data-ucfg>Pràctica a mida</button>${canEx?`<button class="btn alt" data-uex>Examen</button>`:''}${t.book?`<a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="examen.html?n=${PROF[S.who].kid}${PROF[S.who].extra?'&nom='+encodeURIComponent(S.who):''}&l=${t.lang}&u=${encodeURIComponent(rawId(t))}">🖨️ Imprimix un examen</a>`:''}<button class="btn alt" data-uerr ${errs.length?'':'disabled'}>Repetix les errades${errs.length?` (${errs.length})`:''}</button></div>
   ${canCur?`<label class="clsw"><input type="checkbox" id="uCur"${isCur?' checked':''}> És la unitat que fem ara a classe</label>`:''}
   <p class="next">Què faig ara? ${esc(next)}</p></div>
   <div class="wide"><div class="kchips utabs" role="tablist">${Object.keys(UTABS).filter(k=>TB[k]).map(k=>`<button role="tab" class="${k===UTAB?'on':''}" data-utab="${k}">${UTABS[k]}${k==='err'&&errs.length?`<small>${errs.length}</small>`:''}</button>`).join('')}</div>
