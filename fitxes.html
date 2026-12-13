@@ -152,7 +152,7 @@ function exHTML(ex,v,seed,L,lang){const r=rng(seed);const n=N[ex.k]||6;
   s=pr.map((x,i)=>`${i+1}-${String.fromCharCode(97+rs.indexOf(i))}`).join(' · ');return [h,s]}
  else if(ex.k==='f'){h=it.map((x,i)=>`<div class="sent">${num(i)}<span>${esc(x).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank" style="min-width:${Math.max(14,a.length*2.6)}mm"></span>`)}</span></div>`).join('');
   s=it.map((x,i)=>`${i+1}. ${(x.match(/\[(.+?)\]/g)||[]).map(b=>esc(b.slice(1,-1))).join(' / ')}`).join(' · ')}
- else if(ex.k==='o'){h=it.map((x,i)=>{let w=x.replace(/[.?!]$/,'').split(' ');let sw=shuf(w,r);if(sw.join(' ')===w.join(' '))sw.reverse();return `<div class="sent">${num(i)}<span>${esc(sw.join(' / '))}</span></div><div class="wl"></div>`}).join('');s=it.map((x,i)=>`${i+1}. ${esc(x)}`).join(' · ')}
+ else if(ex.k==='o'){h=it.map((x,i)=>{let w=x.replace(/[.?!]$/,'').split(' ');let sw=shuf(w,r);if(sw.join(' ')===w.join(' '))sw.reverse();const e=(x.match(/[?!]$/)||[''])[0];return `<div class="sent">${num(i)}<span>${esc(sw.join(' / '))}${e?` <b>( ${e} )</b>`:''}</span></div><div class="wl"></div>`}).join('');s=it.map((x,i)=>`${i+1}. ${esc(x)}`).join(' · ')}
  else if(ex.k==='x'){const pr=it.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
   h=pr.map((x,i)=>`<div class="sent">${num(i)}<span>${esc(x[0])}</span></div><div class="wl"></div>`).join('');s=pr.map((x,i)=>`${i+1}. ${esc(x[1])}`).join(' · ');return [h,s]}
  if(!s)s=it.map(esc).join(', ');
