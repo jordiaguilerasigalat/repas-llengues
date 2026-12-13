@@ -79,6 +79,22 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
  body{font-size:14px}.q{margin:8px 0 2px}.q h3{font-size:14px;margin-bottom:4px}.ap{min-height:22px}.wl{height:23px}.q.lg{break-inside:auto;page-break-inside:auto}.q.lg .text,.q.lg h3{break-inside:avoid;break-after:avoid}
 }
 @media screen and (max-width:840px){.bar h1{width:100%}.bar select{max-width:100%;min-width:0}.hd{flex-wrap:wrap}.hd .who{text-align:left}.page{width:auto;min-height:0;margin:10px 6px;padding:16px}.aps,.hint,.text,.mlist,.crit{margin-left:0}}
+.mrow button.tg{width:auto;padding:0 10px}.mrow.on button.tg{background:var(--c);color:#fff;border-color:var(--c)}
+.mm{display:inline-flex;gap:6px;flex-wrap:wrap;margin-right:6px}.mm button,#errOff{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}.mm button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.corr{background:#fff;max-width:210mm;margin:14px auto;padding:14px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.corr h2{margin:0 0 4px;color:var(--c)}.corr h3{margin:14px 0 4px;color:var(--c);font-size:16px}
+.cq{border:2px solid var(--soft);border-radius:12px;padding:8px 10px;margin:6px 0}.cq.ok{border-color:var(--sol);background:#f3fbf6}.cq.ko{border-color:#c62828;background:#fff6f6}
+.cq .cp{font-weight:700}.cq .cp .blank{display:inline-block;border-bottom:1.5px solid var(--ink);min-width:40px}
+.cq input.ci{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--line);border-radius:10px;min-height:40px;width:min(420px,100%);margin:6px 0}
+.cq .co{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.cq .co button,.mk{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;min-height:38px;cursor:pointer}
+.cq .co button.pick{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.cr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}.cr .sl{color:var(--sol);flex:1;min-width:180px}.cr .st{font-size:13px;color:var(--mute)}
+.mk.on.g{border-color:var(--sol);background:#e6f5ec}.mk.on.b{border-color:#c62828;background:#fdecec}
+.ctot{position:sticky;bottom:0;background:var(--c);color:#fff;border-radius:14px 14px 0 0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:900;font-size:20px;margin-top:10px}
+.ctot button{font:inherit;font-size:16px;font-weight:900;border:0;border-radius:10px;padding:8px 14px;background:#fff;color:var(--ink);cursor:pointer}
+.clist{display:grid;gap:8px;margin:10px 0}.clist button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
+.cin{font:800 20px Nunito,system-ui,sans-serif;text-transform:uppercase;padding:8px 12px;border:2px solid var(--line);border-radius:10px;width:12ch;letter-spacing:1px}
+@media print{.mk,.ctot button{display:none}}
 </style>
 <script defer src="visites.js"></script>
 </head>
@@ -89,13 +105,15 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
  <select id="lang" aria-label="Llengua"><option value="val">Valencià</option><option value="cas">Castellano</option><option value="eng">English</option></select>
  <label>Models <select id="nm" aria-label="Models"><option value="1">Només A</option><option value="2">A i B</option><option value="3">A, B i C</option><option value="4">A-D</option></select></label>
  <label>Solucions <select id="sol" aria-label="Solucions"><option value="0">Sense</option><option value="1">Dins de l'examen</option><option value="2">En full a part</option></select></label>
+ <label>Durada <select id="dur" aria-label="Durada"></select></label>
  <button id="again">Un altre examen</button>
+ <button id="corrB">✏️ Corregix-lo</button>
  <button class="go" id="print">🖨️ Imprimix</button>
  <a href="./" id="backT">Torna a la web</a>
 </div>
 <details class="mix" id="mix">
  <summary>Temes de l'examen</summary>
- <p>Tria quantes preguntes vols de cada tema. En total han de ser 10: 6 preguntes d'1 punt, 2 de 0,5 i 2 d'1,5 (comprensió lectora i expressió escrita).</p>
+ <p id="mixP"></p>
  <div class="rows" id="rows"></div>
  <div class="tot" id="tot"></div>
 </details>
@@ -139,24 +157,26 @@ function parse(){const G={};let g=null,t=null;
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),ex:[],reads:[],essays:[]};t.key=t.id||('i'+g.length);g.push(t);continue}
   if(!t||ln.startsWith('> '))continue;
   const p=ln.split('|'),k=p[0];
+  // número d'exercici dins del tema, comptat igual que la web (per a l'examen de les errades)
+  const pnv=['R','e','W','X','D'].includes(k)?null:(t.pn=(t.pn||0)+1)-1;
   if(k==='R'){const qs=qparse(p[3]).map(x=>[x[0],x[1]]);if(qs.length>=3)t.reads.push({title:p[1],text:p[2],qs});continue}
   if(k==='r'){const qs=qparse(p[3]).map(x=>[x[0],x[1]]);if(qs.length>=3)t.reads.push({title:p[1],text:p[2],qs});continue}
   if(k==='e'){t.essays.push(...p.slice(1).map(x=>x.trim()).filter(Boolean));continue}
   let it=[];
   if(k==='a')it=split(p[2]).map(w=>({p:esc(noAcc(w)),a:w,ln:1}));
   else if(k==='l')it=split(p[2]).map(w=>({p:blanks(w),a:w.replace(/\[(.+?)\]/g,'$1'),ln:0}));
-  else if(k==='c'){const cats=p[2].split(',');it=split(p[3]).map(w=>{const i=w.lastIndexOf(':');return{p:esc(w.slice(0,i)),a:w.slice(i+1),ln:1}});if(it.length>=4)t.ex.push({k,ins:p[1],cats,it});continue}
+  else if(k==='c'){const cats=p[2].split(',');it=split(p[3]).map(w=>{const i=w.lastIndexOf(':');return{p:esc(w.slice(0,i)),a:w.slice(i+1),ln:1}});if(it.length>=4)t.ex.push({k,ins:p[1],cats,it,pn:pnv});continue}
   else if(k==='p'||k==='T')it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{p:esc(clean(x.slice(0,i))),a:clean(x.slice(i+1)),ln:1,long:x.length>60}});
-  else if(k==='m'){it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{l:x.slice(0,i).trim(),r:clean(x.slice(i+1))}});if(it.length>=4)t.ex.push({k,ins:p[1],it});continue}
+  else if(k==='m'){it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{l:x.slice(0,i).trim(),r:clean(x.slice(i+1))}});if(it.length>=4)t.ex.push({k,ins:p[1],it,pn:pnv});continue}
   else if(k==='f')it=split(p[2]).map(x=>({p:blanks(clean(x)),a:(x.match(/\[(.+?)\]/g)||[]).map(b=>b.slice(1,-1)).join(' / '),ln:0}));
   else if(k==='o')it=split(p[2]).map(x=>({o:clean(x)}));
   else if(k==='x')it=split(p[2]).filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return{p:esc(x.slice(0,i).trim()),a:clean(x.slice(i+1)),ln:1,long:1}});
   else if(k==='M'){it=qparse(p[2]).filter(x=>x[2]&&x[2].length).map(([q,a,d])=>({p:esc(q),a,opts:[a,...d.slice(0,3)]}));}
   else if(k==='E')it=split(p[2]).map(x=>{const m=x.match(/^(.*?)\{([^=}]+)=([^}]+)\}(.*)$/);return m?{p:esc(m[1]+m[2]+m[4]),a:m[2].trim()+' → '+m[3].trim(),ln:1}:null}).filter(Boolean);
   else if(k==='K'){const ins=p[1].replace(/^(Toca|Tap)\b/,'@').replace(/\btoca'ls\b/,"subratlla'ls");if(!ins.startsWith('@'))continue;
-   it=split(p[2]).map(x=>{const tg=[];const s=x.replace(/\{([^}]*)\}/g,(m0,g1)=>{tg.push(g1);return g1});return{p:esc(s),a:tg.join(', '),ln:0}});if(it.length>=2)t.ex.push({k,ins,it});continue}
+   it=split(p[2]).map(x=>{const tg=[];const s=x.replace(/\{([^}]*)\}/g,(m0,g1)=>{tg.push(g1);return g1});return{p:esc(s),a:tg.join(', '),ln:0}});if(it.length>=2)t.ex.push({k,ins,it,pn:pnv});continue}
   else continue;
-  if(it.length>=2)t.ex.push({k,ins:p[1],it})}
+  if(it.length>=2)t.ex.push({k,ins:p[1],it,pn:pnv})}
  return G}
 function blanks(s){return esc(s).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank ${a.length<3?'s':''}" style="min-width:${Math.max(9,a.length*2.6)}mm"></span>`)}
 const noAcc=w=>w.normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
@@ -169,7 +189,19 @@ const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const LET='abcdefgh';
 
 /* ---------- estat ---------- */
-const st={who:'Marc',lang:'val',cnt:{},nm:1,sol:0,seed:''};
+const st={who:'Marc',lang:'val',cnt:{},nm:1,sol:0,seed:'',N:10,rnd:null,err:null,corr:''};
+// Jordi (13/12): durada curta, mitjana o llarga (sempre 10 punts); el temps aproximat es calcula amb el que ha eixit.
+const DUR=[['Curta',5],['Mitjana',8],['Llarga',10],['Molt llarga',12]];
+const STR={5:{h:0,q:[2,2,2],pr:2},7:{h:0,q:[1,1.5,1.5,1.5,1.5],pr:1.5},8:{h:2,q:[1.5,1.5,1.5,1.5],pr:1.5},10:{h:2,q:[1,1,1,1,1,1],pr:1.5},12:{h:2,q:[.75,.75,.75,.75,.75,.75,.75,.75],pr:1.5}};
+const apN=pt=>({2:4,1.5:3,1:4,.75:3,.5:2}[pt]||4);
+const fnum=(v,l)=>{const x=String(Math.round(v*1000)/1000);return l==='eng'?x:x.replace('.',',')};
+const PTS={val:v=>`${fnum(v,'val')} ${v===1?'punt':'punts'}`,cas:v=>`${fnum(v,'cas')} ${v===1?'punto':'puntos'}`,eng:v=>`${fnum(v,'eng')} ${v===1?'point':'points'}`};
+const EACH={val:v=>`${fnum(v,'val')} cada apartat`,cas:v=>`${fnum(v,'cas')} cada apartado`,eng:v=>`${fnum(v,'eng')} each`};
+const ERRT={val:'Les meues errades',cas:'Mis errores',eng:'My mistakes'};
+// reparte n preguntes entre uns temes (almenys una a cada un si n'hi ha prou; la resta segons el pes o a l'atzar)
+function spread(keys,n,seed,w){const r=rng(hash('R'+seed+keys.join('.')));const c={};keys.forEach(k=>c[k]=0);const o=w?keys.slice().sort((a,b)=>w[b]-w[a]):shuf(keys,r);
+ for(let i=0;i<n;i++){if(i<o.length){c[o[i]]++;continue}if(w){const tw=keys.reduce((a,k)=>a+w[k],0);let x=r()*tw,k0=keys[0];for(const k of keys){x-=w[k];if(x<0){k0=k;break}}c[k0]++}else c[o[Math.floor(r()*o.length)]]++}
+ for(const k in c)if(!c[k])delete c[k];return c}
 let NOM='',KID='Marc';
 const topics=()=>G[KID+'|'+st.lang]||[];
 const total=()=>Object.values(st.cnt).reduce((a,b)=>a+b,0);
@@ -188,7 +220,7 @@ function shortQ(t,ex,nAp,used,r,L){
  else if(ex.k==='o')aps=pool.map(x=>{const w=x.o.replace(/[.?!]$/,'').split(' ');let s=shuf(w,r);if(s.join(' ')===w.join(' '))s.reverse();return{p:esc(s.join(' / ')),a:x.o,ln:1,long:1}});
  else if(ex.k==='M')aps=pool.map(x=>({p:x.p,a:x.a,opts:shuf(x.opts,r)}));
  else aps=pool.map(x=>Object.assign({},x));
- return {t,ins,hint,head,aps}}
+ aps.forEach(a=>a.k=ex.k);return {t,ins,hint,head,aps}}
 
 function apHTML(x,i,S){const ans=S===1?`<span class="ans">${esc(x.a)}</span>`:'';
  if(x.opts)return `<div class="ap"><span class="k">${LET[i]})</span><span>${x.p}</span></div><div class="opts">${x.opts.map(o=>`<span>${esc(o)}</span>`).join('')}</div>${S===1?`<div class="ansl">${esc(x.a)}</div>`:''}`;
@@ -201,40 +233,49 @@ function build(letter){const L=TX[st.lang];const r=rng(hash(st.seed+'|'+letter+'
  const slots=[];sel.forEach(t=>{for(let i=0;i<st.cnt[t.key];i++)slots.push(t)});
  // comprensió lectora i expressió escrita: d'un tema triat que en tinga (si pot ser, de temes diferents)
  const pick=(arr)=>arr.length?arr[Math.floor(r()*arr.length)]:-1;
- let ri=pick(slots.map((t,i)=>t.reads.length?i:-1).filter(i=>i>=0));
- // si cap tema triat té lectura o redacció, se n'agafa una d'un altre tema del mateix curs i llengua
- const near=(f)=>{if(!slots.length)return null;const i0=T.indexOf(slots[0]);const c=T.filter(f).sort((a,b)=>Math.abs(T.indexOf(a)-i0)-Math.abs(T.indexOf(b)-i0));return c[0]||null};
+ const S0=STR[slots.length]||STR[10],ONLY=st.err;
+ const canRead=t=>t.reads.length&&(!ONLY||(ONLY[t.key]&&ONLY[t.key].has('R'))),canWrite=t=>t.essays.length&&!ONLY;
+ let ri=pick(slots.map((t,i)=>canRead(t)?i:-1).filter(i=>i>=0));
+ // si cap tema triat té lectura o redacció, se n'agafa una d'un altre tema del mateix curs i llengua (no a l'examen de les errades)
+ const near=(f)=>{if(!slots.length||ONLY)return null;const i0=T.indexOf(slots[0]);const c=T.filter(f).sort((a,b)=>Math.abs(T.indexOf(a)-i0)-Math.abs(T.indexOf(b)-i0));return c[0]||null};
  const rT=ri<0?near(t=>t.reads.length):null,wT=near(t=>t.essays.length);
- let wc=slots.map((t,i)=>i!==ri&&t.essays.length?i:-1).filter(i=>i>=0);const wd=wc.filter(i=>ri<0||slots[i]!==slots[ri]);if(wd.length)wc=wd;
+ let wc=slots.map((t,i)=>i!==ri&&canWrite(t)?i:-1).filter(i=>i>=0);const wd=wc.filter(i=>ri<0||slots[i]!==slots[ri]);if(wd.length)wc=wd;
  let wi=pick(wc);
- // si cap tema triat té lectura o redacció, eixa pregunta d'1,5 és d'exercicis (6 apartats)
+ // si cap tema triat té lectura o redacció, eixa pregunta és d'exercicis
  const rf=ri<0,wf=wi<0;
  if(rf)ri=pick(slots.map((t,i)=>i).filter(i=>i!==wi));
  if(wf)wi=pick(slots.map((t,i)=>i).filter(i=>i!==ri));
  const rest=slots.map((t,i)=>i).filter(i=>i!==ri&&i!==wi);
- const half=new Set(shuf(rest,r).slice(0,2));
+ const half=new Set(shuf(rest,r).slice(0,S0.h));
  const used=new Map(),order=new Map();
- const mk1=(t,n)=>{const exs=t.ex.filter(e=>e.it.length>=n);if(!exs.length)return null;
+ const mk1=(t,n)=>{let exs=t.ex.filter(e=>e.it.length>=n);if(ONLY&&ONLY[t.key]){const f=exs.filter(e=>ONLY[t.key].has(e.pn));if(f.length)exs=f}if(!exs.length)return null;
   const o=order.get(t)||shuf(exs,rng(hash(st.seed+letter+t.title)));order.set(t,o);
   const best=o.slice().sort((a,b)=>(used.get(a)||0)-(used.get(b)||0))[0];return shortQ(t,best,n,used,r,L)};
- const mk=(t,n)=>mk1(t,n)||sel.reduce((a,x)=>a||mk1(x,n),null)||T.reduce((a,x)=>a||mk1(x,n),null);
+ const mk=(t,n)=>mk1(t,n)||mk1(t,2)||sel.reduce((a,x)=>a||mk1(x,n),null)||T.reduce((a,x)=>a||mk1(x,n),null);
+ const lab=(q,pt)=>Object.assign(q,{pt,pts:PTS[st.lang](pt),ea:q.aps.length>1?EACH[st.lang](pt/q.aps.length):''});
  const Q=[];
- for(const i of rest.filter(i=>half.has(i))){const q=mk(slots[i],2);if(q)Q.push(Object.assign(q,{pts:L.p05,ea:L.ea}))}
- for(const i of rest.filter(i=>!half.has(i))){const q=mk(slots[i],4);if(q)Q.push(Object.assign(q,{pts:L.p1,ea:L.ea}))}
- if(!rf||rT){const t=rf?rT:slots[ri];const rd=t.reads[Math.floor(r()*t.reads.length)];const qs=shuf(rd.qs,r).slice(0,3);
-  Q.push({t,read:rd,ins:L.read,pts:L.p15,ea:L.ea5,aps:qs.map(q=>({p:esc(q[0]),a:q[1],long:1}))})}
- else if(ri>=0){const q=mk(slots[ri],6);if(q)Q.push(Object.assign(q,{pts:L.p15,ea:L.ea}))}
- if(!wf||wT){const t=wf?wT:slots[wi];const pr=t.essays[Math.floor(r()*t.essays.length)];Q.push({t,write:pr,ins:L.write,pts:L.p15,aps:[]})}
- else if(wi>=0){const q=mk(slots[wi],6);if(q)Q.push(Object.assign(q,{pts:L.p15,ea:L.ea}))}
+ for(const i of rest.filter(i=>half.has(i))){const q=mk(slots[i],2);if(q)Q.push(lab(q,.5))}
+ const qv=S0.q.slice();rest.filter(i=>!half.has(i)).forEach((i,j)=>{const pt=qv[Math.min(j,qv.length-1)];const q=mk(slots[i],apN(pt));if(q)Q.push(lab(q,pt))});
+ const PR=S0.pr,nr=PR>=2?4:3;
+ if(!rf||rT){const t=rf?rT:slots[ri];const rd=t.reads[Math.floor(r()*t.reads.length)];const qs=shuf(rd.qs,r).slice(0,nr);
+  Q.push(lab({t,read:rd,ins:L.read,aps:qs.map(q=>({p:esc(q[0]),a:q[1],long:1}))},PR))}
+ else if(ri>=0){const q=mk(slots[ri],apN(PR));if(q)Q.push(lab(q,PR))}
+ if(!wf||wT){const t=wf?wT:slots[wi];const pr=t.essays[Math.floor(r()*t.essays.length)];Q.push(lab({t,write:pr,ins:L.write,aps:[]},PR))}
+ else if(wi>=0){const q=mk(slots[wi],apN(PR));if(q)Q.push(lab(q,PR))}
  return Q}
 
 function render(){const L=TX[st.lang];document.body.dataset.l=st.lang;
  document.querySelector('meta[name=theme-color]').content={val:'#d23b2a',cas:'#7a3fd6',eng:'#2e8b3a'}[st.lang];
- renderMix();
- const n=total();
- if(n!==10){$('#out').innerHTML=`<div class="empty">${n<10?`Falten ${10-n} preguntes per arribar a 10.`:`Sobren ${n-10} preguntes: n'han de ser 10.`}</div>`;$('#info').textContent='';$('#mix').open=true;return}
+ if(st.rnd)st.cnt=spread(st.rnd.filter(k=>topics().some(t=>t.key===k)),st.N,st.seed);
+ if(st.err){const w={};for(const k in st.err)if(topics().some(t=>t.key===k))w[k]=st.err[k].size;st.cnt=Object.keys(w).length?spread(Object.keys(w),st.N,st.seed,w):{}}
+ renderMix();durSel();
+ if(st.corr==='list'){$('#mix').open=false;return corrList()}
+ const n=total(),NN=st.N;
+ if(st.err&&!n){$('#out').innerHTML=`<div class="empty">No hi ha errades pendents en ${{val:'valencià',cas:'castellà',eng:'anglés'}[st.lang]}. Molt bé!</div>`;$('#info').textContent='';return}
+ if(n!==NN){$('#out').innerHTML=`<div class="empty">${st.rnd?'Marca almenys un tema.':n<NN?`Falten ${NN-n} preguntes per arribar a ${NN}.`:`Sobren ${n-NN} preguntes: n'han de ser ${NN}.`}</div>`;$('#info').textContent='';$('#mix').open=true;return}
+ if(st.corr)return corrRender();
  const T=topics();const sel=T.filter(t=>st.cnt[t.key]>0);const mixed=sel.length>1;
- const ttl=mixed?L.mix:esc(sel[0].title);
+ const ttl=examTitle();
  const tpl=mixed?`<div class="tp">${sel.map(t=>`${esc(t.title.split(' · ')[0])} (${st.cnt[t.key]})`).join(' · ')}</div>`:'';
  let out='';
  for(let m=0;m<st.nm;m++){const letter='ABCD'[m];const Q=build(letter);const S=st.sol;let h='',sol=[];
@@ -246,19 +287,78 @@ function render(){const L=TX[st.lang];document.body.dataset.l=st.lang;
    h+=`<div class="q${q.read||q.write?' lg':''}"><h3><i>${n}</i><span><span class="pt">(${q.pts})</span> ${esc(q.ins)}${q.ea&&q.aps.length?` <span class="ea">· ${q.ea}</span>`:''}</span></h3>${body}${q.write&&S!==1?`<p class="crit">${L.crit}</p>`:''}</div>`;
    sol.push(`<div class="s"><b>${n}.</b> ${q.write?esc(L.free)+'<br>'+esc(L.crit):q.aps.map((x,j)=>`<b>${LET[j]})</b> ${esc(x.a)}`).join(' &nbsp; ')}</div>`)});
   const who=NOM||st.who;
-  const head=`<div class="hd"><div><div class="n">${L.ex} · ${LN[st.lang]} · ${L.model} ${letter}</div><h2>${ttl}</h2>${tpl}</div><div class="who">${esc(who)} · ${CURS[KID][st.lang]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div><div><span class="nota">${L.mark}: ______ / 10</span></div></div></div>`;
-  out+=`<section class="page notr">${head}${h}<div class="ft"><span>${L.foot} · ${esc(who)} · ${LN[st.lang]}</span><span>${L.model} ${letter}</span></div></section>`;
+  const head=`<div class="hd"><div><div class="n">${L.ex} · ${LN[st.lang]} · ${L.model} ${letter}</div><h2>${ttl}</h2>${tpl}</div><div class="who">${esc(who)} · ${CURS[KID][st.lang]}<div>${L.name}: <span class="fill"></span></div><div>${L.date}: <span class="fill" style="min-width:30mm"></span></div><div><span class="nota">${L.mark}: ______ / 10</span></div><div style="font-size:12px;color:var(--mute)">${TT[st.lang](mins(Q))}</div></div></div>`;
+  out+=`<section class="page notr">${head}${h}<div class="ft"><span>${L.foot} · ${esc(who)} · ${LN[st.lang]}</span><span>${L.model} ${letter} · ${CODE[st.lang]}: <b>${code()}</b></span></div></section>`;
   if(S===2)out+=`<section class="page sol notr"><h2>${L.sol} · ${L.model} ${letter}</h2><p style="color:var(--mute);margin:0 0 8px">${ttl} · ${esc(who)} · ${LN[st.lang]}</p>${sol.join('')}</section>`}
  $('#out').innerHTML=out;
- $('#info').textContent=`${st.nm>1?st.nm+' models':'1 model'} · ${['sense solucions','solucions dins de l\'examen','solucions en full a part'][st.sol]}. 6 preguntes d'1 punt, 2 de 0,5, comprensió lectora i expressió escrita (1,5 cada una).`;
+ $('#info').textContent=`${st.nm>1?st.nm+' models':'1 model'} · ${['sense solucions','solucions dins de l\'examen','solucions en full a part'][st.sol]} · durada ${durN(NN)}, ${NN} preguntes (10 punts) · temps aproximat: uns ${mins(build('A'))} minuts.`;
  saveUrl()}
 
 function renderMix(){const T=topics();const n=total();
- $('#rows').innerHTML=T.map(t=>{const c=st.cnt[t.key]||0;return `<div class="mrow${c?' on':''}"><span class="t notr">${t.plus?'<span class="pl">Plus</span> ':''}${esc(t.title)}</span><button data-d="${esc(t.key)}" aria-label="Una menys">−</button><b>${c}</b><button data-i="${esc(t.key)}" aria-label="Una més">+</button></div>`}).join('');
- $('#tot').className='tot'+(n===10?'':' ko');$('#tot').innerHTML=`<span>Total: ${n} / 10</span><button id="clr">Buida</button>`}
+ $('#mixP').innerHTML=st.err?`Examen de les errades: només els exercicis que ha fallat en ${{val:'valencià',cas:'castellà',eng:'anglés'}[st.lang]}. <button id="errOff">Torna a triar temes</button>`:`<span class="mm"><button id="mmN" class="${st.rnd?'':'on'}">Tria quantes de cada tema</button><button id="mmR" class="${st.rnd?'on':''}">🎲 Mescla a l'atzar els que tries</button></span> ${st.rnd?`Marca els temes: la web reparte les ${st.N} preguntes a l'atzar, i cada examen nou ix diferent.`:`Tria quantes preguntes vols de cada tema. En total han de ser ${st.N}.`}`;
+ $('#rows').innerHTML=st.err?'':T.map(t=>{const c=st.cnt[t.key]||0;const tag=t.plus?'<span class="pl">Plus</span> ':'';
+  if(st.rnd){const on=st.rnd.includes(t.key);return `<div class="mrow${on?' on':''}"><span class="t notr">${tag}${esc(t.title)}</span><button data-r="${esc(t.key)}" class="tg" aria-pressed="${on}">${on?'✓ '+(c||''):'Tria'}</button></div>`}
+  return `<div class="mrow${c?' on':''}"><span class="t notr">${tag}${esc(t.title)}</span><button data-d="${esc(t.key)}" aria-label="Una menys">−</button><b>${c}</b><button data-i="${esc(t.key)}" aria-label="Una més">+</button></div>`}).join('');
+ $('#tot').className='tot'+(n===st.N?'':' ko');$('#tot').innerHTML=st.err?'':`<span>${st.rnd?`${st.rnd.length} temes · ${st.N} preguntes`:`Total: ${n} / ${st.N}`}</span>${st.rnd?'<button id="rAll">Tots</button>':''}<button id="clr">Buida</button>`}
+function durSel(){$('#dur').innerHTML=DUR.map(([m,n])=>`<option value="${n}">${m} (${n} preguntes)</option>`).join('');$('#dur').value=String(st.N)}
+const durN=n=>{const d=DUR.find(x=>x[1]===n);return d?d[0].toLowerCase():n+' preguntes'};
+const TT={val:m=>`Temps aproximat: ${m} min`,cas:m=>`Tiempo aproximado: ${m} min`,eng:m=>`About ${m} minutes`};
+const CODE={val:'Codi',cas:'Código',eng:'Code'};
+// minuts aproximats segons el que ha eixit
+function mins(Q){let t=0;for(const q of Q){if(q.write)t+=q.pt>=2?12:10;else if(q.read)t+=3+q.aps.length*1.2;else t+=q.aps.reduce((a,x)=>a+(x.opts?.6:x.long?1.3:.8),0)+(q.head?1:0)}return Math.max(5,Math.round(t/5)*5)}
+function examTitle(){const L=TX[st.lang];if(st.err)return ERRT[st.lang];const sel=topics().filter(t=>st.cnt[t.key]>0);return sel.length>1?L.mix:esc(sel[0]?sel[0].title:'')}
+const code=()=>String(st.seed).toUpperCase();
 
-function saveUrl(){const t=Object.entries(st.cnt).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',');
- history.replaceState(null,'',`?n=${KID}${NOM?'&nom='+encodeURIComponent(NOM):''}&l=${st.lang}&t=${encodeURIComponent(t)}&m=${st.nm}&sol=${st.sol}&s=${st.seed}`)}
+/* ---------- registre d'exàmens impresos i correcció (Jordi, 13/12) ---------- */
+const REG='repas-llengues-impresos',SK='repas-llengues-v1';
+const regList=()=>{try{return JSON.parse(localStorage.getItem(REG))||[]}catch(e){return[]}};
+function specT(){return st.err?'E':st.rnd?'R:'+st.rnd.join('.'):Object.entries(st.cnt).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',')}
+function reg(extra){try{const L=regList();const o=L.find(x=>x.c===code())||{};const e=Object.assign(o,{c:code(),n:KID,nom:NOM,l:st.lang,t:specT(),x:errRefs(),d:st.N,m:st.nm,s:st.seed,ti:examTitle().replace(/<[^>]*>/g,''),w:o.w||Date.now()},extra||{});
+ localStorage.setItem(REG,JSON.stringify([e].concat(L.filter(x=>x.c!==e.c)).slice(0,40)))}catch(e){}}
+function loadReg(e){KID=e.n;NOM=e.nom||'';st.who=KID;$('#who').value=KID;st.lang=e.l;$('#lang').value=e.l;st.N=e.d||10;st.nm=e.m||1;$('#nm').value=st.nm;st.seed=e.s;st.cnt={};st.rnd=null;st.err=null;
+ if(e.t==='E'){st.err={};for(const x of (e.x||'').split(',').filter(Boolean)){const i=x.lastIndexOf('.');const k=x.slice(0,i),v=x.slice(i+1);(st.err[k]=st.err[k]||new Set()).add(v==='R'?'R':+v)}}
+ else if(/^R:/.test(e.t))st.rnd=e.t.slice(2).split('.');else for(const x of e.t.split(',')){const[k,v]=x.split(':');if(+v>0)st.cnt[k]=+v}
+ st.corr='ex';CM=0;render();window.scrollTo(0,0)}
+let CM=0,CA=null,CQ=null;
+const nrm=x=>String(x==null?'':x).replace(/<[^>]*>/g,'').toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?¡¿;:"«»()]/g,'').replace(/\s*,\s*/g,',').replace(/\s+/g,' ').trim();
+function okAns(x,g){const G=nrm(g);if(!G)return null;const a=String(x.a);if(nrm(a)===G)return true;
+ if(x.k==='f'||x.k==='K'){const P=a.split(/\s*[\/,]\s*/).map(nrm),Q=String(g).split(/\s*[\/,]\s*/).map(nrm);return P.length===Q.length&&P.every((y,i)=>y===Q[i])}
+ const alts=a.split(/\s+\/\s+/).map(nrm);const m=a.match(/^([^()]+?)\s*\((?:o\s+|or\s+)?([^()]+)\)$/);if(m)alts.push(nrm(m[1]),nrm(m[2]));return alts.includes(G)}
+function corrList(){const L=regList();$('#info').textContent='';
+ $('#out').innerHTML=`<section class="corr"><h2>Corregix un examen imprés</h2><p>Escriu el codi que hi ha al peu de l'examen o tria'l de la llista.</p>
+ <form id="cf" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="cin" id="cc" placeholder="CODI" autocomplete="off" aria-label="Codi de l'examen"><button class="mk">Obri'l</button><span id="cerr" style="color:#c62828;font-weight:800"></span></form>
+ <h3>Últims exàmens impresos en este aparell</h3><div class="clist">${L.length?L.slice(0,12).map(e=>{const d=new Date(e.w);return`<button data-c="${e.c}"><b>${e.c}</b> · ${esc(e.nom||e.n)} · ${LN[e.l]} · ${esc(e.ti)} · ${d.getDate()}/${d.getMonth()+1}${e.nota!=null?` · <b>nota ${String(e.nota).replace('.',',')}</b>`:''}</button>`}).join(''):'<p>Encara no n\'has imprés cap des d\'ací. Els exàmens es guarden ací quan els imprimixes.</p>'}</div></section>`;
+ $('#cf').onsubmit=ev=>{ev.preventDefault();const c=$('#cc').value.trim().toUpperCase();const e=regList().find(x=>x.c===c);if(e)loadReg(e);else $('#cerr').textContent='No trobe eixe codi en este aparell. Obri la correcció des de l\'ordinador on el vas imprimir.'};
+ $('#out').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>loadReg(regList().find(x=>x.c===b.dataset.c)))}
+function corrRender(){if(st.corr==='list')return corrList();const letter='ABCD'[Math.min(CM,st.nm-1)];const Q=build(letter);CQ=Q;
+ CA=Q.map(q=>q.write?[{pts:null}]:q.aps.map(()=>({g:'',auto:null,man:null})));
+ $('#info').textContent='Escriu el que ha contestat (o toca l\'opció que ha marcat). La web diu si està bé o malament i tu ho pots canviar amb ✓ i ✗. Les respostes en blanc compten com a malament. La redacció la puntues tu.';
+ $('#out').innerHTML=`<section class="corr notr"><h2>Correcció · ${examTitle()}</h2><p>${esc(NOM||KID)} · ${LN[st.lang]} · codi ${code()}</p>${st.nm>1?`<p>Model: ${'ABCD'.slice(0,st.nm).split('').map((l,i)=>`<button class="mk ${i===CM?'on g':''}" data-m="${i}">${l}</button>`).join(' ')}</p>`:''}
+ ${Q.map((q,qi)=>`<h3>${qi+1}. ${esc(q.ins)} <small style="color:var(--mute)">(${q.pts})</small></h3>${q.read?`<details><summary>Text: ${esc(q.read.title)}</summary><p>${esc(q.read.text)}</p></details>`:''}${q.head||''}`+
+  (q.write?`<div class="cq" id="cq${qi}_0"><p class="cp">${esc(q.write)}</p><label style="font-weight:800">Punts que li poses (de 0 a ${fnum(q.pt,st.lang)}): <input class="ci" style="width:110px" inputmode="decimal" data-wp="${qi}"></label><p style="font-size:13px;color:var(--mute)">${TX[st.lang].crit}</p></div>`
+  :q.aps.map((x,ai)=>`<div class="cq" id="cq${qi}_${ai}"><div class="cp"><b style="color:var(--c)">${LET[ai]})</b> ${x.p}</div>${x.opts?`<div class="co">${x.opts.map(o=>`<button data-o="${qi}_${ai}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:`<input class="ci" data-q="${qi}" data-a="${ai}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta">`}
+   <div class="cr"><span class="sl">✔ ${esc(x.a)}</span><span class="st" id="cs${qi}_${ai}">(en blanc)</span><button class="mk" data-ok="${qi}_${ai}_1">✓ Bé</button><button class="mk" data-ok="${qi}_${ai}_0">✗ Malament</button></div></div>`).join(''))).join('')}
+ <div class="ctot"><span id="cnota">Nota: 0 / 10</span><span id="cmsg" style="font-size:15px"></span><button id="csave">Guarda la nota</button><button id="cexit">Torna a l'examen</button></div></section>`;
+ const O=$('#out');
+ O.querySelectorAll('input[data-q]').forEach(i=>i.oninput=()=>{const qi=+i.dataset.q,ai=+i.dataset.a,c=CA[qi][ai];c.g=i.value;c.auto=okAns(CQ[qi].aps[ai],i.value);paint(qi,ai)});
+ O.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const[qi,ai]=b.dataset.o.split('_').map(Number),c=CA[qi][ai];O.querySelectorAll(`[data-o="${qi}_${ai}"]`).forEach(x=>x.classList.toggle('pick',x===b));c.g=b.dataset.v;c.auto=nrm(b.dataset.v)===nrm(CQ[qi].aps[ai].a);paint(qi,ai)});
+ O.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const[qi,ai,v]=b.dataset.ok.split('_').map(Number),c=CA[qi][ai];c.man=c.man===!!v?null:!!v;paint(qi,ai)});
+ O.querySelectorAll('[data-wp]').forEach(i=>i.oninput=()=>{const qi=+i.dataset.wp;let v=parseFloat(i.value.replace(',','.'));if(isNaN(v))v=null;else v=Math.max(0,Math.min(CQ[qi].pt,v));CA[qi][0].pts=v;nota()});
+ O.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{CM=+b.dataset.m;render()});
+ $('#csave').onclick=saveCorr;$('#cexit').onclick=()=>{st.corr='';render()};nota()}
+function paint(qi,ai){const c=CA[qi][ai],r=c.man!=null?c.man:c.auto,el=$('#cq'+qi+'_'+ai);el.classList.toggle('ok',r===true);el.classList.toggle('ko',r===false);
+ $('#cs'+qi+'_'+ai).textContent=c.man!=null?'(ho has marcat tu)':c.auto==null?'(en blanc)':'';
+ el.querySelectorAll('[data-ok]').forEach(b=>{const v=b.dataset.ok.endsWith('_1');b.classList.toggle('on',r===v);b.classList.toggle('g',v);b.classList.toggle('b',!v)});nota()}
+function nota(){let t=0;CQ.forEach((q,qi)=>{if(q.write){t+=CA[qi][0].pts||0;return}q.aps.forEach((x,ai)=>{const c=CA[qi][ai];if((c.man!=null?c.man:c.auto)===true)t+=q.pt/q.aps.length})});t=Math.round(t*100)/100;$('#cnota').textContent=`Nota: ${String(t).replace('.',',')} / 10`;return t}
+function saveCorr(){const who=NOM||KID;let S=null;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
+ if(!S||!S.p||!S.p[who]){$('#cmsg').textContent=`No trobe el progrés de ${who} en este aparell.`;return}
+ const p=S.p[who],n=nota(),d=new Date();const sel=topics().filter(t=>st.cnt[t.key]>0);const lv={Marc:['5','6'],Emma:['E1','E2']}[KID];
+ const tid=sel.length===1&&!st.err&&sel[0].id?st.lang+lv[sel[0].plus?1:0]+'-'+sel[0].id:'';
+ p.exams=p.exams||[];p.exams.push({id:Date.now(),t:tid,name:examTitle().replace(/<[^>]*>/g,'')+' (en paper)',n,d:`${d.getDate()}/${d.getMonth()+1}`,l:st.lang,paper:1});if(p.exams.length>80)p.exams.shift();
+ try{localStorage.setItem(SK,JSON.stringify(S));reg({nota:n});$('#cmsg').textContent=`Guardada als resultats de ${who}.`;$('#csave').disabled=true}catch(e){$('#cmsg').textContent='No s\'ha pogut guardar.'}}
+function saveUrl(){const t=st.err?'E':st.rnd?'R:'+st.rnd.join('.'):Object.entries(st.cnt).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',');
+ history.replaceState(null,'',`?n=${KID}${NOM?'&nom='+encodeURIComponent(NOM):''}&l=${st.lang}&t=${encodeURIComponent(t)}&m=${st.nm}&sol=${st.sol}&s=${st.seed}${st.N!==10?'&d='+st.N:''}${st.err?'&x='+encodeURIComponent(errRefs()):''}${st.corr?'&corr=1':''}`)}
+const errRefs=()=>Object.entries(st.err||{}).flatMap(([k,v])=>[...v].map(x=>k+'.'+x)).join(',');
 const newSeed=()=>Math.random().toString(36).slice(2,8);
 
 /* ---------- inici ---------- */
@@ -270,18 +370,28 @@ st.nm=Math.min(4,Math.max(1,+q.get('m')||1));$('#nm').value=st.nm;
 st.sol=[0,1,2].includes(+q.get('sol'))?+q.get('sol'):0;$('#sol').value=st.sol;
 st.seed=(q.get('s')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||newSeed();
 const keys=()=>new Set(topics().map(t=>t.key));
-if(q.get('t')){const K=keys();for(const x of q.get('t').split(',')){const [k,v]=x.split(':');if(K.has(k)&&+v>0)st.cnt[k]=Math.min(10,+v)}}
-else if(q.get('u')){if(keys().has(q.get('u')))st.cnt[q.get('u')]=10}
-if(!q.get('u'))$('#mix').open=true;
+st.N=STR[+q.get('d')]?+q.get('d'):10;
+if(q.get('t')==='E'){st.err={};for(const x of (q.get('x')||'').split(',').filter(Boolean)){const i=x.lastIndexOf('.');const k=x.slice(0,i),v=x.slice(i+1);(st.err[k]=st.err[k]||new Set()).add(v==='R'?'R':+v)}}
+else if(/^R:/.test(q.get('t')||'')){const K=keys();st.rnd=q.get('t').slice(2).split('.').filter(k=>K.has(k))}
+else if(q.get('t')){const K=keys();for(const x of q.get('t').split(',')){const [k,v]=x.split(':');if(K.has(k)&&+v>0)st.cnt[k]=Math.min(12,+v)}const tt=total();if(STR[tt]&&!q.get('d'))st.N=tt}
+else if(q.get('u')){if(keys().has(q.get('u')))st.cnt[q.get('u')]=st.N}
+if(!q.get('u')&&!st.err)$('#mix').open=true;
+if(q.get('corr')==='1')st.corr=q.get('t')?'ex':'list';
 
-$('#who').addEventListener('change',()=>{const v=$('#who').value;if(v!=='nom'){KID=v;NOM='';st.who=v;const o=$('#who').querySelector('option[value=nom]');if(o)o.remove()}st.cnt={};$('#mix').open=true;render()});
-$('#lang').addEventListener('change',()=>{st.lang=$('#lang').value;st.cnt={};$('#mix').open=true;render()});
+$('#who').addEventListener('change',()=>{const v=$('#who').value;if(v!=='nom'){KID=v;NOM='';st.who=v;const o=$('#who').querySelector('option[value=nom]');if(o)o.remove()}st.cnt={};st.err=null;st.rnd=null;st.corr='';$('#mix').open=true;render()});
+$('#lang').addEventListener('change',()=>{st.lang=$('#lang').value;st.cnt={};st.err=null;st.rnd=st.rnd?[]:null;st.corr='';$('#mix').open=true;render()});
+$('#dur').addEventListener('change',()=>{const N=+$('#dur').value;if(!st.rnd&&!st.err&&total()){const ks=Object.keys(st.cnt),tot=total(),ex=ks.map(k=>st.cnt[k]*N/tot),r=ex.map(Math.floor);let left=N-r.reduce((a,b)=>a+b,0);ex.map((x,i)=>[x-r[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([f,i])=>{if(left>0){r[i]++;left--}});st.cnt={};ks.forEach((k,i)=>{if(r[i])st.cnt[k]=r[i]})}st.N=N;render()});
+$('#corrB').addEventListener('click',()=>{if(total()!==st.N)return;reg();st.corr='ex';CM=0;render();window.scrollTo(0,0)});
+window.addEventListener('beforeprint',()=>{if(!st.corr&&total()===st.N)reg()});
 $('#nm').addEventListener('change',()=>{st.nm=+$('#nm').value;render()});
 $('#sol').addEventListener('change',()=>{st.sol=+$('#sol').value;render()});
-$('#again').addEventListener('click',()=>{st.seed=newSeed();render()});
+$('#again').addEventListener('click',()=>{st.seed=newSeed();st.corr='';render()});
 $('#mix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='clr'){st.cnt={};return render()}
- if(b.dataset.i){if(total()<10)st.cnt[b.dataset.i]=(st.cnt[b.dataset.i]||0)+1;return render()}
+ if(b.id==='clr'){st.cnt={};if(st.rnd)st.rnd=[];return render()}
+ if(b.id==='mmN'){st.rnd=null;st.cnt={};return render()}if(b.id==='mmR'){st.rnd=Object.keys(st.cnt).filter(k=>st.cnt[k]>0);return render()}
+ if(b.id==='rAll'){st.rnd=topics().map(t=>t.key);return render()}if(b.id==='errOff'){st.err=null;st.cnt={};$('#mix').open=true;return render()}
+ if(b.dataset.r){const k=b.dataset.r;st.rnd=st.rnd.includes(k)?st.rnd.filter(x=>x!==k):st.rnd.concat([k]);return render()}
+ if(b.dataset.i){if(total()<st.N)st.cnt[b.dataset.i]=(st.cnt[b.dataset.i]||0)+1;return render()}
  if(b.dataset.d){const k=b.dataset.d;st.cnt[k]=Math.max(0,(st.cnt[k]||0)-1);if(!st.cnt[k])delete st.cnt[k];return render()}});
 for(const id of ['#backF','#backT'])$(id).addEventListener('click',e=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}});
 $('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
