@@ -101,7 +101,7 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
 <body data-l="val">
 <div class="bar">
  <h1>Exàmens per imprimir</h1>
- <select id="who" aria-label="Alumne"><option>Marc</option><option>Emma</option></select>
+ <select id="who" aria-label="Alumne"><option>Marc</option><option>Emma</option><option value="6è">6è de primària</option></select>
  <select id="lang" aria-label="Llengua"><option value="val">Valencià</option><option value="cas">Castellano</option><option value="eng">English</option></select>
  <label>Models <select id="nm" aria-label="Models"><option value="1">Només A</option><option value="2">A i B</option><option value="3">A, B i C</option><option value="4">A-D</option></select></label>
  <label>Solucions <select id="sol" aria-label="Solucions"><option value="0">Sense</option><option value="1">Dins de l'examen</option><option value="2">En full a part</option></select></label>
@@ -121,7 +121,7 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
 <div id="out"></div>
 <a class="backf" href="./" id="backF" aria-label="Torna a la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Torna</a>
 
-<script src="i18n.js"></script><script src="i18n-eng.js"></script><script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script>
+<script src="i18n.js"></script><script src="i18n-eng.js"></script><script src="fitxes-data.js"></script><script src="fitxes-cur.js"></script><script src="fitxes-6e.js"></script>
 <script>
 {
 /* Exàmens per imprimir: 10 preguntes, 10 punts.
@@ -131,7 +131,7 @@ body{margin:0;background:#e9ebf2;color:var(--ink);font:15px/1.45 "Nunito",system
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LN={val:'Valencià',cas:'Castellano',eng:'English'};
-const CURS={Marc:{val:'5è de primària',cas:'5.º de primaria',eng:'Year 5'},Emma:{val:'1r d\'ESO',cas:'1.º de ESO',eng:'Year 7 (1st ESO)'}};
+const CURS={Marc:{val:'5è de primària',cas:'5.º de primaria',eng:'Year 5'},Emma:{val:'1r d\'ESO',cas:'1.º de ESO',eng:'Year 7 (1st ESO)'},'6è':{val:'6è de primària',cas:'6.º de primaria',eng:'Year 6'}};
 const TX={
  val:{ex:'Examen',mix:'Examen mesclat',model:'Model',name:'Nom',date:'Data',mark:'Nota',sol:'Solucionari',p1:'1 punt',p05:'0,5 punts',p15:'1,5 punts',ea:'0,25 cada apartat',ea5:'0,5 cada apartat',
   read:'Comprensió lectora. Llig el text i respon les preguntes.',write:'Expressió escrita',wlen:'Escriu un text d\'unes 8-10 línies.',
@@ -151,7 +151,7 @@ const clean=s=>s.replace(/~.*$/,'').replace(/\{[^}]*\}/g,'').replace(/#\w+$/,'')
 const qparse=s0=>(s0||'').split(';').filter(z=>z.trim()&&z.includes('=')).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();const ei=a.indexOf('~');if(ei>=0)a=a.slice(0,ei).trim();let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d]});
 const split=s=>(s||'').split(';').map(x=>x.trim()).filter(Boolean);
 function parse(){const G={};let g=null,t=null;
- for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+ for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')+'\n'+(window.FITXES_6E||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');g=G[n+'|'+l]=G[n+'|'+l]||[];t=null;continue}
   if(!g)continue;
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');const fl=(h[1]||'').split(',');t={title:h[0],id:(h[2]||'').trim(),plus:fl.includes('P'),ex:[],reads:[],essays:[]};t.key=t.id||('i'+g.length);g.push(t);continue}
@@ -352,7 +352,7 @@ function paint(qi,ai){const c=CA[qi][ai],r=c.man!=null?c.man:c.auto,el=$('#cq'+q
 function nota(){let t=0;CQ.forEach((q,qi)=>{if(q.write){t+=CA[qi][0].pts||0;return}q.aps.forEach((x,ai)=>{const c=CA[qi][ai];if((c.man!=null?c.man:c.auto)===true)t+=q.pt/q.aps.length})});t=Math.round(t*100)/100;$('#cnota').textContent=`Nota: ${String(t).replace('.',',')} / 10`;return t}
 function saveCorr(){const who=NOM||KID;let S=null;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
  if(!S||!S.p||!S.p[who]){$('#cmsg').textContent=`No trobe el progrés de ${who} en este aparell.`;return}
- const p=S.p[who],n=nota(),d=new Date();const sel=topics().filter(t=>st.cnt[t.key]>0);const lv={Marc:['5','6'],Emma:['E1','E2']}[KID];
+ const p=S.p[who],n=nota(),d=new Date();const sel=topics().filter(t=>st.cnt[t.key]>0);const lv={Marc:['5','6'],Emma:['E1','E2'],'6è':['6','E1']}[KID];
  const tid=sel.length===1&&!st.err&&sel[0].id?st.lang+lv[sel[0].plus?1:0]+'-'+sel[0].id:'';
  // les fallades passen a «errades» de la web: index.html les aplica en obrir-se (p.paperErr)
  const wid=t=>st.lang+lv[t.plus?1:0]+'-'+t.id;CQ.forEach((q,qi)=>{if(q.write||!q.t||!q.t.id)return;q.aps.forEach((x,ai)=>{const c=CA[qi][ai];if((c.man!=null?c.man:c.auto)===true)return;(p.paperErr=p.paperErr||[]).push({t:wid(q.t),pn:q.read?'R':q.pn,a:x.a,q:String(x.p).replace(/<[^>]*>/g,'')})})});if(p.paperErr&&p.paperErr.length>200)p.paperErr=p.paperErr.slice(-200);
@@ -365,7 +365,7 @@ const newSeed=()=>Math.random().toString(36).slice(2,8);
 
 /* ---------- inici ---------- */
 const q=new URLSearchParams(location.search);NOM=(q.get('nom')||'').slice(0,20);
-if(['Marc','Emma'].includes(q.get('n')))KID=q.get('n');st.who=KID;$('#who').value=KID;
+if(['Marc','Emma','6è'].includes(q.get('n')))KID=q.get('n');st.who=KID;$('#who').value=KID;
 if(NOM){const o=document.createElement('option');o.textContent=NOM;o.value='nom';$('#who').prepend(o);$('#who').value='nom'}
 if(LN[q.get('l')])st.lang=q.get('l');$('#lang').value=st.lang;
 st.nm=Math.min(4,Math.max(1,+q.get('m')||1));$('#nm').value=st.nm;
