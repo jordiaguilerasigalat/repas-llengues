@@ -28,6 +28,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#14162a;--ink:#eef0fa;--mute:#a7acc9;--line:#2c3050;--paper:#1c1f37;--soft:#22264a;--rule:#262b4a;--margin:#6b2c28;
  --ok:#5fd394;--okbg:#173a2a;--bad:#ff8b80;--badbg:#45201d;--val:#ff7a66;--cas:#b893ff;--eng:#7fd38a;--valb:#8e2318;--casb:#4b2393;--engb:#1d5a26}}
 body[data-l=cas]{--c:var(--cas);--band:var(--casb)}body[data-l=eng]{--c:var(--eng);--band:var(--engb)}
+body.pv{--c:#4a5072;--band:#3d4260}body.pv .plusrow,body.pv #tabs{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -286,7 +287,7 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
 <header>
  <div class="wrap">
   <div class="top">
-   <div><h1>Repàs de llengües</h1><p class="sub">Valencià · Castellano · English</p></div>
+   <div><h1>Repàs de llengües</h1><p class="sub notr" id="hSub">Valencià · Castellano · English</p></div>
    <div class="who" id="who"></div>
   </div>
   <div class="row plusrow" style="margin-top:10px"><label class="plus"><input type="checkbox" id="plus"> <span id="plusTxt">Nivell Plus</span></label></div>
@@ -354,6 +355,7 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
   </div>
  </section>
 
+ <section id="pare" class="notr" hidden><h2 class="sec">👨‍👧 Panell del pare</h2><div id="pareOut"></div><div id="pCursBox" hidden></div></section>
  <section id="report" class="notr" hidden>
   <div class="sheet rep">
    <div class="qtop"><span class="qlabel">Informe per a pares</span><span class="row" id="repBtns"><button class="btn alt" id="repPrint" style="min-height:44px;padding:6px 14px">Imprimix</button><button class="btn alt" id="repBack" style="min-height:44px;padding:6px 14px">Torna</button></span></div>
@@ -449,7 +451,7 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
 <div class="whoq notr" id="whoQ" hidden role="dialog" aria-modal="true" aria-labelledby="whoQT"><div class="in"><h2 id="whoQT">Qui eres?</h2><p>Tria el teu nom perquè el progrés es guarde al teu perfil.</p><div class="opts" id="whoQO"></div></div></div>
 <div class="upd" id="upd" hidden role="status"><span>Hi ha una versió nova de la web.</span><button class="btn" id="updGo">Actualitza</button></div>
 <dialog class="th" id="thDlg"><div class="in"><h3 id="thDT"></h3><ul class="th" id="thDL"></ul></div><div class="x"><button class="btn" id="thDX">Tanca</button></div></dialog>
-<footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span><br><span id="updTime" class="note"></span> · <button type="button" class="btn alt sm notr" onclick="window.SEG&&SEG.panell()">Pare</button></footer>
+<footer class="wrap">El progrés es guarda en este navegador (cada ordinador o tauleta porta el seu). Funciona sense connexió després de la primera visita. <span id="voiceNote"></span><br><span id="updTime" class="note"></span> · <button type="button" class="btn alt sm notr" onclick="window.obrePare&&obrePare()">Pare</button></footer>
 
 <script src="seguiment.js"></script>
 <script src="i18n.js"></script>
@@ -714,11 +716,19 @@ if(!PROF[S.who])S.who='Marc';
 for(const n in PROF)if(!S.p[n])S.p[n]={it:{},days:[],log:[],n:0,ok:0};
 let lastReal=S.who;
 /* «Visitant» no guarda res: el seu progrés només viu mentre la pestanya està oberta */
-const save=()=>{try{let o=S;if(S.who!=='Visitant')lastReal=S.who;if(S.p.Visitant||S.who==='Visitant'){o=Object.assign({},S,{p:Object.assign({},S.p),who:lastReal});delete o.p.Visitant}localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+/* mode pare: el que fa el pare dins de Marc o Emma és de prova. Es guarden els ajustos (curs, Plus, tema…), però el progrés (S.p) queda com estava.
+   save(true) sí que guarda el progrés: esborrar el progrés i esborrar registres de l'informe. */
+const esPare=()=>!!(window.SEG&&SEG.connectat&&SEG.esPare&&SEG.esPare());
+const stored=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const save=force=>{try{let o=S;if(S.who!=='Visitant')lastReal=S.who;if(S.p.Visitant||S.who==='Visitant'){o=Object.assign({},S,{p:Object.assign({},S.p),who:lastReal});delete o.p.Visitant}
+ if(force!==true&&esPare()){const sp=stored().p||{};o=Object.assign({},o,{p:Object.assign({},o.p)});for(const w in o.p)if(sp[w])o.p[w]=sp[w]}
+ localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+/* torna a llegir el progrés guardat (descarta les proves del pare) */
+function fromStore(){const sp=stored().p||{};for(const w of Object.keys(S.p))if(w!=='Visitant'&&sp[w])S.p[w]=Object.assign({it:{},days:[],log:[],n:0,ok:0},sp[w])}
 const triat=()=>{try{return sessionStorage.getItem('rl-who')==='1'}catch(e){return false}};
 if(window.SEG)SEG.qui(()=>triat()?S.who:'');
 /* canviar de perfil: Marc i Emma demanen el PIN (una vegada per pestanya) */
-function posaQui(n){const fes=()=>{S.who=n;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;renderHome();if(window.SEG)SEG.perfil(n)};if(window.SEG)SEG.porta(n,fes);else fes()}
+function posaQui(n){const fes=()=>{if(esPare())fromStore();S.who=n;save();try{sessionStorage.setItem('rl-who','1')}catch(x){}$('#whoQ').hidden=true;if(VIEW==='pare')show('home');renderHome();if(window.SEG)SEG.perfil(n)};if(window.SEG)SEG.porta(n,fes);else fes()}
 const P=()=>S.p[S.who];
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const levels=()=>{const f=PROF[S.who];return S.plus[S.who]&&f.plus?[f.base,f.plus]:[f.base]};
@@ -765,9 +775,10 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 const spoken=it=>{let t=it.blanks?it.blanks.reduce((q,b)=>q.replace('___',b),it.q):it.k==='m'&&it.q.includes('___')?it.q.replace(/_{2,}/,it.a):it.a;return t.replace(/\s*\([^)]*\)/g,'').replace(/\s+([.,!?])/g,'$1')};
 
 /* ---------- inici ---------- */
-function renderHead(){
- document.body.dataset.l=S.lang;
- $('#who').innerHTML=Object.keys(PROF).map(n=>`<button class="chip${n===S.who?' on':''}" data-p="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small></button>`).join('')+`<button class="chip" id="addWho" title="Entra com a visitant" aria-label="Entra com a visitant">+</button>`;
+function renderHead(){const PV=VIEW==='pare',PM=esPare();
+ document.body.dataset.l=S.lang;document.body.classList.toggle('pv',PV);
+ $('#who').innerHTML=(PM?`<button class="chip${PV?' on':''}" id="pareTab">👨‍👧 Panell del pare</button>`:'')+Object.keys(PROF).filter(n=>!(PM&&n==='Visitant')).map(n=>`<button class="chip${n===S.who&&!PV?' on':''}" data-p="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small></button>`).join('')+(PM?'':`<button class="chip" id="addWho" title="Entra com a visitant" aria-label="Entra com a visitant">+</button>`);
+ $('#hSub').textContent=PV?'Panell del pare':'Valencià · Castellano · English'+(PM?' · 👀 mode pare (de prova, no compta)':'');
  $('#plus').checked=!!S.plus[S.who];
  $('#plusTxt').textContent=PROF[S.who].plus?`Nivell Plus (afig ${LV[PROF[S.who].plus]})`:'';$('.plusrow').hidden=!PROF[S.who].plus;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
@@ -925,8 +936,8 @@ function start(kind,arg,kd){
  Q={kind,arg,list,i:0,ok:0,miss:[],label,done:false,t0:Date.now(),topic:kind==='topic'?T.find(x=>x.id===arg):null,exam:kind==='exam'||(kind==='custom'&&CFG&&CFG.mode==='exam'),kd:kd||'',snap:window.PREMIS?PREMIS.snap(P(),pctx()):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  show('quiz');renderQ()}
 let VIEW='home',HUB=null;
-function show(v,fromPop){const prev=VIEW;VIEW=v;if(!/^(quiz|write|dict)$/.test(v))scHide();else if(!$('#scratch').hidden)setTimeout(scOpen,0);for(const s of ['home','quiz','end','theory','report','write','unit','dict','cfg'])$('#'+s).hidden=s!==v;window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write'||v==='dict');
- $('#backF').hidden=v==='home';if(window.visita&&v!=='home'&&v!==prev)visita('llengues/'+v+'/'+(S.lang||'')+(v==='unit'&&HUB?'/'+HUB:''));if(v==='end')$('#home2').textContent=HUB?'Torna al tema':"Torna a l'inici";
+function show(v,fromPop){const prev=VIEW;VIEW=v;if(!/^(quiz|write|dict)$/.test(v))scHide();else if(!$('#scratch').hidden)setTimeout(scOpen,0);for(const s of ['home','quiz','end','theory','report','write','unit','dict','cfg','pare'])$('#'+s).hidden=s!==v;try{sessionStorage.setItem('rl-pv',v==='pare'?'1':'')}catch(e){}document.body.classList.toggle('pv',v==='pare');window.scrollTo(0,0);document.body.classList.toggle('qm',v==='quiz'||v==='write'||v==='dict');
+ $('#backF').hidden=v==='home'||v==='pare';if(window.visita&&v!=='home'&&v!==prev)visita('llengues/'+v+'/'+(S.lang||'')+(v==='unit'&&HUB?'/'+HUB:''));if(v==='end')$('#home2').textContent=HUB?'Torna al tema':"Torna a l'inici";
  if(!fromPop){try{if(v==='home'){if(history.state&&history.state.v)history.replaceState({v:'home'},'')}else if(prev==='home'||(prev==='unit'&&v!=='home'))history.pushState({v},'');else history.replaceState({v},'')}catch(e){}}}
 /* sessió a mitges: es guarda en local per a reprendre-la */
 const byId=id=>{if(id.startsWith('dic.')){const [,l,...r]=id.split('.');const a=r.join('.');return {id,k:'d',a,alts:[a],e:'',q:'',tp:{lang:l,sk:'dic',name:LANG[l].dic,rule:''},text:null}}
@@ -936,7 +947,7 @@ function pauseQ(){if(!Q||Q.i>=Q.list.length)return;const i=Q.i+(Q.done?1:0);if(i
 function resume(){const z=P().paused;if(!z)return;if(z.lang)S.lang=z.lang;let list=z.ids.map(byId).filter(Boolean);if(z.kind==='daily'||z.kind==='err'){list=list.filter(i=>i.tp.lang===S.lang)}if(!list.length){delete P().paused;save();return renderHome()}
  Q={kind:z.kind,arg:z.arg,list,i:Math.min(z.i,list.length-1),ok:z.ok,miss:z.miss.map(byId).filter(Boolean),label:z.label,done:false,topic:z.kind==='topic'?T.find(x=>x.id===z.arg):null,med0:new Set(T.filter(t=>t.items.length&&mastery(t)>=.8).map(t=>t.id))};
  delete P().paused;save();show('quiz');renderQ()}
-function goBack(){if(VIEW==='quiz'&&Q){if(!Q.exam)pauseQ();Q=null}if(VIEW!=='unit'&&VIEW!=='home'&&HUB&&T.find(x=>x.id===HUB))return openUnit(HUB,true);HUB=null;show('home',true);renderHome()}
+function goBack(){if(VIEW==='report'&&REPP&&esPare())return openPare();if(VIEW==='quiz'&&Q){if(!Q.exam)pauseQ();Q=null}if(VIEW!=='unit'&&VIEW!=='home'&&HUB&&T.find(x=>x.id===HUB))return openUnit(HUB,true);HUB=null;show('home',true);renderHome()}
 function markRow(){const it=Q.list[Q.i];const r=it.pairs.findIndex((x,j)=>Q.sel[j]===undefined);document.querySelectorAll('.clrow').forEach((x,j)=>x.classList.toggle('curk',j===r))}
 function renderQ(){if(!$('#scratch').hidden)setTimeout(scOpen,0);
  const it=Q.list[Q.i],l=it.tp.lang,L=LANG[l];Q.done=false;Q.built=[];
@@ -1043,7 +1054,7 @@ function openWrite(id,j){const t=T.find(x=>x.id===id);if(!t||!t.wr)return;j=j||0
  $('#wChk').innerHTML=CHK[t.lang].map((x,k)=>`<li><input type="checkbox" id="ck${k}"><label for="ck${k}">${esc(x)}</label></li>`).join('');
  $('#wOut').innerHTML='';$('#wModel').hidden=!(t.model&&j===0);wCount();show('write')}
 function wCount(){const n=($('#wTxt').value.match(/\S+/g)||[]).length;$('#wCount').textContent=`${n} paraules${n<40?' · intenta arribar almenys a 40':''}`}
-function renderReport(){const cur=S.who;let h='';const wk=weekNo();
+function renderReport(){if(esPare())fromStore();const cur=S.who;let h='';const wk=weekNo();
  for(const who of Object.keys(PROF)){S.who=who;const p=P(),st=p.it;
   h+=`<h2>${who} · ${PROF[who].curs}</h2><p>${p.n} respostes, ${p.n?Math.round(p.ok/p.n*100):0}% d'encerts · ${streak()} dies seguits · ${weekN(p)} de ${GOAL} sessions esta setmana.</p>`;
   for(const l of Object.keys(LANG)){const ts=myTopics(l).filter(t=>t.items.some(i=>st[i.id])||t.id===curUnit(l));
@@ -1225,14 +1236,14 @@ $('#cfg').addEventListener('click',e=>{if(!CFG)return;let b;
 /* ---------- esdeveniments ---------- */
 $('#goRep').addEventListener('click',renderReport);
 /* «Curs actual (pare)»: amb la clau del pare si el seguiment està connectat */
-function cursUI(){const b=$('#cursBox');b.hidden=false;b.innerHTML=`<div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">🎓 Curs actual</h3><p class="meta">Tria el curs que fa cada un. Canvia'l a mà quan acabe el curs.</p>${Object.keys(CURS_DEF).map(w=>`<p><label for="curs_${w}" style="font-weight:800;display:inline-block;min-width:70px">${esc(w)}</label> <select id="curs_${w}" style="padding:10px;border-radius:10px;font:inherit">${NIV.map(L=>`<option value="${L}"${L===PROF[w].base?' selected':''}>${LV[L]}</option>`).join('')}</select></p>`).join('')}<p class="meta">No es perd res: el que ha fet en altres cursos queda guardat. Els temes del curs passat ixen a «Repàs del curs passat» i els del curs següent al nivell Plus. La unitat «a classe» es torna a triar.</p><div class="row"><button class="btn" id="cursOk">Guarda</button><button class="btn alt" id="cursNo">Torna</button></div></div>`;
+function cursUI(){const P2=VIEW==='pare',b=$(P2?'#pCursBox':'#cursBox');$(P2?'#cursBox':'#pCursBox').innerHTML='';b.hidden=false;b.innerHTML=`<div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">🎓 Curs actual</h3><p class="meta">Tria el curs que fa cada un. Canvia'l a mà quan acabe el curs.</p>${Object.keys(CURS_DEF).map(w=>`<p><label for="curs_${w}" style="font-weight:800;display:inline-block;min-width:70px">${esc(w)}</label> <select id="curs_${w}" style="padding:10px;border-radius:10px;font:inherit">${NIV.map(L=>`<option value="${L}"${L===PROF[w].base?' selected':''}>${LV[L]}</option>`).join('')}</select></p>`).join('')}<p class="meta">No es perd res: el que ha fet en altres cursos queda guardat. Els temes del curs passat ixen a «Repàs del curs passat» i els del curs següent al nivell Plus. La unitat «a classe» es torna a triar.</p><div class="row"><button class="btn" id="cursOk">Guarda</button><button class="btn alt" id="cursNo">Torna</button></div></div>`;
  $('#cursOk').onclick=()=>{let ch=false;for(const w in CURS_DEF){const L=$('#curs_'+w).value;if(L!==PROF[w].base){S.curs[w]=L;for(const l of ['val','cas','eng'])delete S.unit[w+'|'+l];ch=true}}save();b.hidden=true;if(ch)location.reload()};
  $('#cursNo').onclick=()=>{b.hidden=true}}
 $('#goCurs').addEventListener('click',()=>{if(window.SEG&&SEG.connectat)SEG.pare(cursUI);else cursUI()});
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('prevBox')){S.prevOpen=S.prevOpen||{};S.prevOpen[S.who]=t.open;save()}},true);
 $('#repOut').addEventListener('click',e=>{const t=e.target.closest('[data-rdel]');if(!t)return;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Esborra?';return}
  const fes=()=>{const[w,k,i]=t.dataset.rdel.split('|'),p=S.p[w];if(!p)return;const L={log:p.log,exams:p.exams||[]},it=L[k][+i];if(!it)return;L[k].splice(+i,1);
- if(it.id)for(const x in L){const j=L[x].findIndex(e=>e.id===it.id);if(j>=0)L[x].splice(j,1)}save();const y=scrollY;renderReport();scrollTo(0,y)};if(window.SEG&&SEG.connectat)SEG.pare(fes);else fes()});
+ if(it.id)for(const x in L){const j=L[x].findIndex(e=>e.id===it.id);if(j>=0)L[x].splice(j,1)}save(true);const y=scrollY;renderReport();scrollTo(0,y)};if(window.SEG&&SEG.connectat)SEG.pare(fes);else fes()});
 $('#wTxt').addEventListener('input',()=>{wCount();try{localStorage.setItem(WR.key,$('#wTxt').value)}catch(e){}});
 $('#wPick').addEventListener('click',e=>{const b=e.target.closest('[data-wj]');if(b)openWrite(WR.t.id,+b.dataset.wj)});
 $('#wModel').addEventListener('click',()=>{$('#wOut').innerHTML=`<h3 style="margin:0 0 6px">Un model possible</h3><div class="model">${esc(WR.t.model)}</div><p class="note">No cal que el teu siga igual: compara'l i mira què pots millorar.</p>`});
@@ -1263,7 +1274,22 @@ $('#updGo').addEventListener('click',()=>recarrega());
 $('#thBack').addEventListener('click',()=>$('#backF').click());
 $('#thGo').addEventListener('click',e=>start('topic',e.target.dataset.t));
 $('#thPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
-$('#who').addEventListener('click',e=>{if(e.target.closest('#addWho'))return whoQ(true);const b=e.target.closest('[data-p]');if(!b||b.dataset.p===S.who)return;posaQui(b.dataset.p)});
+$('#who').addEventListener('click',e=>{if(e.target.closest('#addWho'))return whoQ(true);if(e.target.closest('#pareTab'))return openPare();const b=e.target.closest('[data-p]');if(!b||(b.dataset.p===S.who&&VIEW!=='pare'))return;posaQui(b.dataset.p)});
+/* panell del pare: pestanya de dalt en mode pare, amb tots els ajustos */
+let REPP=false;
+function openPare(){REPP=false;$('#whoQ').hidden=true;fromStore();show('pare');renderHead();renderPare()}
+window.obrePare=()=>{if(window.SEG&&SEG.connectat)SEG.pare(openPare);else if(window.SEG)SEG.panell()};
+function renderPare(){const K=Object.keys(CURS_DEF);$('#pCursBox').hidden=true;
+ $('#pareOut').innerHTML=`<div class="card"><p style="margin-top:0">Toca <b>${K.map(esc).join('</b> o <b>')}</b> a les pestanyes de dalt per a veure la web tal com la veuen. No et demanarà el PIN mentre esta pestanya estiga oberta.</p><p class="meta" style="margin-bottom:0">El que faces dins dels seus perfils és de prova: no canvia el seu progrés i el seguiment el marca com a teu. Els ajustos (curs, nivell Plus, tema de classe) sí que es guarden.</p></div>
+ <h2 class="sec">Seguiment</h2><div class="card"><div class="row"><button class="btn" id="pRep">📋 Informe per a pares</button><button class="btn alt" id="pVis">📊 Visites i activitat</button></div></div>
+ <h2 class="sec">Curs i nivell</h2><div class="card"><div class="row"><button class="btn alt" id="pCurs">🎓 Curs actual</button></div>${K.filter(w=>PROF[w].plus).map(w=>`<p style="margin:10px 0 0"><label><input type="checkbox" data-pplus="${esc(w)}"${S.plus[w]?' checked':''}> ${esc(w)}: nivell Plus (afig ${LV[PROF[w].plus]})</label></p>`).join('')}</div>
+ <h2 class="sec">Progrés</h2><div class="card"><div class="row">${K.map(w=>`<button class="btn alt" data-preset="${esc(w)}">Esborra el progrés de ${esc(w)}</button>`).join('')}</div></div>
+ <div class="row" style="margin-top:16px"><button class="btn alt" id="pareSurt">Surt del mode pare</button></div>`;}
+$('#pareOut').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='pRep'){REPP=true;return renderReport()}if(t.id==='pVis')return window.SEG&&SEG.panell();if(t.id==='pCurs')return cursUI();
+ if(t.id==='pareSurt'){if(window.SEG&&SEG.surtPare)SEG.surtPare();fromStore();try{sessionStorage.removeItem('rl-who')}catch(x){}show('home');renderHome();return whoQ()}
+ if(t.dataset.preset){const w=t.dataset.preset;if(!t.dataset.sure){t.dataset.sure='1';t.textContent=`Segur? Esborra tot el de ${w}`;t.classList.remove('alt');return}S.p[w]={it:{},days:[],log:[],n:0,ok:0};save(true);renderPare()}});
+$('#pareOut').addEventListener('change',e=>{const w=e.target.dataset&&e.target.dataset.pplus;if(w){S.plus[w]=e.target.checked;save()}});
 $('#plus').addEventListener('change',e=>{S.plus[S.who]=e.target.checked;save();renderHome()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();show('home');renderHome()});
 $('#goDaily').addEventListener('click',()=>start('daily'));
@@ -1277,7 +1303,7 @@ $('#thDX').addEventListener('click',()=>{try{$('#thDlg').close()}catch(e){$('#th
 $('#topics').addEventListener('click',e=>{if(e.target.closest('[data-dbank]'))return openDict('bank:'+S.lang,'s','f',0);const h=e.target.closest('[data-th]');if(h)return showTheory(h.dataset.th);if(e.target.closest('[data-t],[data-dic]')){}else{const u=e.target.closest('[data-u]');if(u)return openUnit(u.dataset.u)}
  const ex=e.target.closest('[data-ex]');if(ex)return start('exam',ex.dataset.ex);const rd=e.target.closest('[data-rd]');if(rd)return start('read',rd.dataset.rd);const wr=e.target.closest('[data-wr]');if(wr)return openWrite(wr.dataset.wr);const b=e.target.closest('[data-t]');if(b)return start('topic',b.dataset.t);const d=e.target.closest('[data-dic]');if(d)start('dic',d.dataset.dic)});
 $('#unitRow').addEventListener('change',e=>{if(e.target.id==='kindSel'){S.kind=e.target.value;save();return renderHome()}if(e.target.id==='unitSel'){S.unit[S.who+'|'+S.lang]=e.target.value;save();renderHome()}});
-$('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='profBtn')resetUI('prof');else if(id==='profYes'){const n=S.who;delete S.extra[n];delete S.p[n];delete PROF[n];S.who='Marc';save();renderHome()}else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save();renderHome()}});
+$('#resetRow').addEventListener('click',e=>{const id=e.target.id;if(id==='resetBtn')resetUI(true);else if(id==='resetNo')resetUI(false);else if(id==='profBtn')resetUI('prof');else if(id==='profYes'){const n=S.who;delete S.extra[n];delete S.p[n];delete PROF[n];S.who='Marc';save();renderHome()}else if(id==='resetYes'){S.p[S.who]={it:{},days:[],log:[],n:0,ok:0};save(true);renderHome()}});
 $('#qA').addEventListener('click',e=>{if(!Q||Q.done)return;const it=Q.list[Q.i];setTimeout(()=>{if(it.k==='cl'&&!Q.done)markRow()},0);
  const o=e.target.closest('.opt');if(o){const j=+o.dataset.o,ok=Q.opts[j]===it.a;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(Q.opts[k]===it.a)b.classList.add('ok')});if(!ok)o.classList.add('ko');return answer(ok)}
  if(e.target.closest('#sayBtn'))return say(it.a,it.tp.lang);
@@ -1341,11 +1367,11 @@ function whoQ(add){const ns=Object.keys(PROF).filter(n=>n!=='Visitant');
   :ns.map(n=>`<button data-wq="${esc(n)}">${esc(n)}<small>${PROF[n].curs}</small>${n===S.who?'<span class="last">últim que l\'ha usat</span>':''}</button>`).join('')+`<button data-wq="" class="other">Visitant<small>Prova-la sense guardar res</small></button><p style="text-align:center;margin:10px 0 0"><button type="button" class="btn alt sm" id="segPare">Sóc el pare</button></p>`;
  $('#whoQ').hidden=false;setTimeout(()=>{const b=add?$('#whoQO [name=wc]'):$('#whoQO button');if(b)b.focus()},50)}
 /* qui eres? en obrir la web es tria el perfil (una vegada per pestanya) */
-(function(){let asked=false;try{asked=sessionStorage.getItem('rl-who')==='1'}catch(e){}if(asked||location.hash==='#prova')return;
+(function(){let asked=false,pv=false;try{asked=sessionStorage.getItem('rl-who')==='1';pv=sessionStorage.getItem('rl-pv')==='1'}catch(e){}if(esPare()&&(pv||!asked))return openPare();if(asked||location.hash==='#prova')return;
   whoQ();setTimeout(()=>{const b=$('#whoQO button');if(b)b.focus()},50)})();
 $('#whoQO').addEventListener('submit',e=>{e.preventDefault();const c=(document.querySelector('[name=wc]:checked')||{}).value||'5';
  PROF.Visitant=Object.assign({visit:1},perfilDe(c),{curs:LV[c]+' · visitant',prev:''});S.p.Visitant={it:{},days:[],log:[],n:0,ok:0};posaQui('Visitant')});
-$('#whoQO').addEventListener('click',e=>{if(e.target.id==='wnBack')return whoQ();if(e.target.id==='segPare'){if(window.SEG)SEG.panell();return}const b=e.target.closest('[data-wq]');if(!b)return;if(!b.dataset.wq)return whoQ(true);posaQui(b.dataset.wq)});
+$('#whoQO').addEventListener('click',e=>{if(e.target.id==='wnBack')return whoQ();if(e.target.id==='segPare'){if(window.obrePare)obrePare();return}const b=e.target.closest('[data-wq]');if(!b)return;if(!b.dataset.wq)return whoQ(true);posaQui(b.dataset.wq)});
 /* pissarra */
 /* paper de borrador: dibuixar amb el ratolí, el dit o el llapis */
 const SC={tool:'pen',col:'#1d2033',ctx:null,key:null,w:0,h:0,g:(()=>{try{return JSON.parse(localStorage.getItem('llengues-scg'))}catch(_){return null}})()};
