@@ -678,3 +678,58 @@ Object.assign(I.back,{
 "The Sagrada Família is a church, so his «client» was God, who is never in a hurry.": "La Sagrada Família és una església, així que el seu «client» era Déu, que mai no té pressa."
 });
 })();
+
+/* 3r d'ESO (fitxes-3eso.js) */
+(function(){const I=window.I18N;if(!I)return;
+Object.assign(I.eng,
+{"Past simple: accions acabades (We arrived at ten). Past continuous: acció en curs en un moment del passat o interrompuda (I was sleeping when the phone rang). Past perfect: had + participi, una acció anterior a una altra del passat (When we got to the station, the train had left). Connectors: when, while, as soon as, after, before, by the time.":"Past simple: finished actions (We arrived at ten). Past continuous: an action in progress at a moment in the past or interrupted (I was sleeping when the phone rang). Past perfect: had + past participle, an action before another past action (When we got to the station, the train had left). Connectors: when, while, as soon as, after, before, by the time.",
+"Present perfect simple: experiències i resultats (I have visited Paris. She has broken her arm). Present perfect continuous: have/has been + -ing, una acció que començà en el passat i continua o acaba de parar, posant l'èmfasi en la durada (I have been waiting for an hour. It has been raining). Amb for, since i How long...? Els verbs d'estat (know, like, have = posseir) van en simple: I have known her for years.":"Present perfect simple: experiences and results (I have visited Paris. She has broken her arm). Present perfect continuous: have/has been + -ing, an action that started in the past and continues or has just stopped, focusing on duration (I have been waiting for an hour. It has been raining). With for, since and How long...? Stative verbs (know, like, have = possess) use the simple form: I have known her for years.",
+"Will: prediccions, decisions del moment, promeses (I'll call you). Going to: plans i prediccions amb evidència (It's going to rain). Present continuous: plans fixats (I'm meeting Ana at six). Present simple: horaris (The train leaves at 8). Future continuous: will be + -ing, una acció en curs en un moment del futur (This time tomorrow I'll be flying to London). Might/may: possibilitat (It might snow).":"Will: predictions, decisions made at the moment, promises (I'll call you). Going to: plans and predictions with evidence (It's going to rain). Present continuous: fixed arrangements (I'm meeting Ana at six). Present simple: timetables (The train leaves at 8). Future continuous: will be + -ing, an action in progress at a moment in the future (This time tomorrow I'll be flying to London). Might/may: possibility (It might snow).",
+"Habilitat: can, could, be able to. Obligació: must, have to; prohibició: mustn't; no cal: don't have to, needn't. Consell: should, ought to. Deducció en present: must (segur que sí: He must be tired), might/may/could (potser: She might be ill), can't (segur que no: It can't be true). Després del modal, infinitiu sense «to», excepte have to, ought to i be able to.":"Ability: can, could, be able to. Obligation: must, have to; prohibition: mustn't; no obligation: don't have to, needn't. Advice: should, ought to. Deduction in the present: must (I'm sure it's true: He must be tired), might/may/could (perhaps: She might be ill), can't (I'm sure it isn't true: It can't be true). After a modal, use the infinitive without «to», except have to, ought to and be able to.",
+"Condicional zero: veritats generals (If you heat ice, it melts). Primer: situacions possibles (If it rains, we'll stay in). Segon: situacions imaginàries en present o futur (If I won the lottery, I would travel). Tercer: situacions imaginàries en el passat, ja impossibles: If + past perfect, would have + participi (If I had studied, I would have passed). Unless = if... not. «If I were you» per a donar consells.":"Zero conditional: general truths (If you heat ice, it melts). First: possible situations (If it rains, we'll stay in). Second: imaginary situations in the present or future (If I won the lottery, I would travel). Third: imaginary situations in the past, now impossible: If + past perfect, would have + past participle (If I had studied, I would have passed). Unless = if... not. «If I were you» to give advice.",
+"Passiva: be (en el temps que toque) + participi. Present: is made; passat: was made; present perfect: has been made; futur: will be made; amb modals: can be made. Qui fa l'acció va amb by. Have something done: algú fa una cosa per tu (I had my hair cut. We're having the house painted).":"Passive: be (in the right tense) + past participle. Present: is made; past: was made; present perfect: has been made; future: will be made; with modals: can be made. The person who does the action goes with by. Have something done: someone does something for you (I had my hair cut. We're having the house painted).",
+"Estil indirecte: els temps verbals fan un pas enrere: present → past (She said she was tired), present perfect / past → past perfect (He said he had seen it), will → would, can → could. També canvien pronoms i expressions de temps: today → that day, tomorrow → the next day, here → there. Say vs tell: say (something), tell somebody (something). Preguntes: asked if/whether o asked + wh- (sense inversió: She asked where I lived). Ordres: told/asked + somebody + to + verb (He told me to sit down).":"Reported speech: verb tenses go one step back: present → past (She said she was tired), present perfect / past → past perfect (He said he had seen it), will → would, can → could. Pronouns and time expressions also change: today → that day, tomorrow → the next day, here → there. Say vs tell: say (something), tell somebody (something). Questions: asked if/whether or asked + wh- (no inversion: She asked where I lived). Commands: told/asked + somebody + to + verb (He told me to sit down).",
+"Oracions de relatiu especificatives (defining): donen informació necessària, sense comes: who (persones), which/that (coses), where (llocs), whose (possessió), when (temps). Explicatives (non-defining): informació extra, entre comes, sense that (My sister, who lives in Paris, is a painter). Gerundi (-ing): com a subjecte (Swimming is fun), després de preposició (good at drawing) i de verbs com enjoy, mind, avoid, finish. Infinitiu (to + verb): després de want, decide, hope, learn, need, would like i d'adjectius (easy to learn).":"Defining relative clauses give necessary information, without commas: who (people), which/that (things), where (places), whose (possession), when (time). Non-defining clauses give extra information, between commas, without that (My sister, who lives in Paris, is a painter). Gerund (-ing): as a subject (Swimming is fun), after prepositions (good at drawing) and after verbs like enjoy, mind, avoid, finish. Infinitive (to + verb): after want, decide, hope, learn, need, would like and after adjectives (easy to learn)."});
+Object.assign(I.back,{
+"Complete with the past simple, past continuous or past perfect.": "Completa amb el past simple, el past continuous o el past perfect.",
+"Which tense is it?": "Quin temps verbal és?",
+"Join the sentences with the past perfect.": "Uneix les oracions amb el past perfect.",
+"Present perfect simple or continuous? Complete.": "Present perfect simple o continuous? Completa.",
+"Result or duration?": "Resultat o durada?",
+"Write a question with «How long».": "Escriu una pregunta amb «How long» (Quant de temps).",
+"Match the sentence halves.": "Uneix les dues meitats de cada oració.",
+"Complete with the correct future form.": "Completa amb la forma de futur correcta.",
+"Which use is it?": "Quin ús té?",
+"Rewrite with «might».": "Torna-ho a escriure amb «might» (potser).",
+"Match the prediction with the evidence.": "Uneix cada predicció amb la prova.",
+"What will you be doing at these times tomorrow?": "Què estaràs fent demà a estes hores?",
+"Certain, possible or impossible?": "Segur, possible o impossible?",
+"Complete with must, might or can't.": "Completa amb must, might o can't.",
+"Rewrite using a modal of deduction.": "Torna-ho a escriure amb un modal de deducció.",
+"Match the situation with the deduction.": "Uneix cada situació amb la deducció.",
+"Which conditional is it?": "Quin condicional és?",
+"Complete the third conditional.": "Completa el tercer condicional.",
+"Complete the first or second conditional.": "Completa el primer o el segon condicional.",
+"Rewrite as a third conditional.": "Torna-ho a escriure com un tercer condicional.",
+"Complete with the passive.": "Completa amb la passiva.",
+"Rewrite with «have something done».": "Torna-ho a escriure amb «have something done» (fer-se fer alguna cosa).",
+"Match the invention with the passive sentence.": "Uneix cada invent amb l'oració en passiva.",
+"Report the statements.": "Passa les afirmacions a estil indirecte.",
+"Report the questions.": "Passa les preguntes a estil indirecte.",
+"Report the commands.": "Passa les ordres a estil indirecte.",
+"Complete with said or told.": "Completa amb said o told.",
+"Match the direct and reported time expressions.": "Uneix les expressions de temps de l'estil directe i de l'indirecte.",
+"Complete with who, which, where, whose or when.": "Completa amb who, which, where, whose o when.",
+"Gerund or infinitive?": "Gerundi o infinitiu?",
+"Defining or non-defining?": "Especificativa o explicativa?",
+"Join the sentences with a relative pronoun.": "Uneix les oracions amb un pronom relatiu.",
+"After such a terrible experience, most people would never go back.": "Després d'una experiència tan terrible, la majoria de la gent no hi tornaria mai.",
+"The organiser means people now realise how important it is to reduce plastic.": "L'organitzador vol dir que ara la gent s'adona de com és d'important reduir el plàstic.",
+"He says cities must be greener and smarter, «or they won't be good places to live».": "Diu que les ciutats han de ser més verdes i intel·ligents, «o no seran bons llocs per a viure».",
+"The text says the gases could have caused an explosion, so they left in a hurry.": "El text diu que els gasos podien haver causat una explosió, així que se'n van anar corrents.",
+"They say tensions were very high, so the war would probably have started, maybe later.": "Diuen que la tensió era molt alta, així que la guerra probablement hauria començat igualment, potser més tard.",
+"The Post-it came from a failed experiment: a mistake became a successful product.": "El Post-it va nàixer d'un experiment fallit: un error es va convertir en un producte d'èxit.",
+"In reported speech, «couldn't» goes one step back: «hadn't been able to».": "En estil indirecte, «couldn't» fa un pas enrere: «hadn't been able to».",
+"Street art is on the walls of the city, so anyone can enjoy it without buying a ticket.": "L'art urbà és a les parets de la ciutat, així que qualsevol el pot gaudir sense pagar entrada."
+});
+})();

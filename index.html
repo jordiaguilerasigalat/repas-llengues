@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612131601">
+<meta name="app-version" content="202612131618">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -459,7 +459,7 @@ body.sc-db .backf{bottom:calc(var(--sch) + 4px)}
 <script src="data.js"></script>
 <script src="teoria.js"></script>
 <script src="fitxes-data.js"></script>
-<script src="fitxes-cur.js"></script><script src="fitxes-6e.js"></script><script src="fitxes-2eso.js"></script>
+<script src="fitxes-cur.js"></script><script src="fitxes-6e.js"></script><script src="fitxes-2eso.js"></script><script src="fitxes-3eso.js"></script>
 <script src="dictats.js"></script>
 <script src="premis.js"></script>
 <script src="calendari.js"></script>
@@ -474,7 +474,7 @@ const LANG={val:{n:'Valencià',tts:'ca-ES',v:'ca',ort:'Tria la paraula ben escri
  cas:{n:'Castellano',tts:'es-ES',v:'es',ort:'Elige la palabra bien escrita',esc:'Escribe en castellano:',dic:'Escucha y escribe'},
  eng:{n:'English',tts:'en-GB',v:'en',ort:'Choose the correct spelling',esc:'Write in English:',dic:'Listen and write'}};
 const SK={uni:'Unitats',bas:'Repàs bàsic',ort:'Ortografia',gra:'Gramàtica',voc:'Vocabulari',esc:'Escriure',lec:'Lectura i literatura'};
-const LV={'5':'5è de primària','6':'6è de primària','E1':"1r d'ESO",'E2':"2n d'ESO"};
+const LV={'5':'5è de primària','6':'6è de primària','E1':"1r d'ESO",'E2':"2n d'ESO",'E3':"3r d'ESO"};
 const PROF={Marc:{curs:'5è de primària',base:'5',plus:'6'},Emma:{curs:"1r d'ESO",base:'E1',plus:'E2'}};
 const T=[];const TH=window.TEORIA||{};
 const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -492,7 +492,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   cur.items.push(it)}}
 /* temes per unitats: es deriven de fitxes-data.js (temes marcats amb "web"). Tipus variats:
    w = escriure (emplenar, lletres, accents, corregir), m = test, o = ordenar, mt = relacionar, cl = classificar */
-{const KID={Marc:'5',Emma:'E1','6è':'6','2n ESO':'E2'};let lv=null,lang=null;
+{const KID={Marc:'5',Emma:'E1','6è':'6','2n ESO':'E2','3r ESO':'E3'};let lv=null,lang=null;
  const accVar=w=>{const V=lang==='cas'?{a:['á'],e:['é'],i:['í'],o:['ó'],u:['ú']}:{a:['à'],e:['è','é'],i:['í'],o:['ò','ó'],u:['ú']};
   const plain={à:'a',è:'e',é:'e',í:'i',ò:'o',ó:'o',ú:'u',á:'a'};const base=w.replace(/[àèéíòóúá]/g,c=>plain[c]);const out=new Set();
   if(base!==w)out.add(base);const acc=[...w].findIndex(c=>plain[c]);
@@ -519,7 +519,7 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const INF={val:'Pensa i dedueix: la resposta no està escrita tal qual en el text.',cas:'Piensa y deduce: la respuesta no está escrita tal cual en el texto.',eng:'Think: the answer is not written word for word in the text.'};
  const qparse=s0=>s0.split(';').filter(z=>z.trim()).map(x=>{const i=x.indexOf('=');let a=x.slice(i+1).trim();let ex='';const ei=a.indexOf('~');if(ei>=0){ex=a.slice(ei+1).trim();a=a.slice(0,ei).trim()}let d=null;const mm=a.match(/^(.*?)\{([^}]*)\}$/);if(mm){a=mm[1].trim();d=mm[2].split('^').map(z=>z.trim()).filter(Boolean)}return [x.slice(0,i).trim(),a,d,ex]});
  let cur=null;
- for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')+'\n'+(window.FITXES_6E||'')+'\n'+(window.FITXES_2ESO||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
+ for(const raw of ((window.FITXES||'')+'\n'+(window.FITXES_CUR||'')+'\n'+(window.FITXES_6E||'')+'\n'+(window.FITXES_2ESO||'')+'\n'+(window.FITXES_3ESO||'')).split('\n')){const ln=raw.trim();if(!ln||ln.startsWith('//'))continue;
   if(ln.startsWith('# ')){const [n,l]=ln.slice(2).split('|');lv=KID[n];lang=l;cur=null;continue}
   if(ln.startsWith('## ')){const h=ln.slice(3).split('|');cur=null;
    const fl=(h[1]||'').split(',');if(lv&&fl.includes('web')){const L2=fl.includes('P')?{'5':'6','E1':'E2'}[lv]:lv;cur={lang,lv:L2,sk:fl.includes('B')?'bas':'uni',id:lang+L2+'-'+h[2],name:h[0],rule:'',items:[],text:null,book:1,pn:0};T.push(cur)}continue}
@@ -706,7 +706,7 @@ const KIDP={'5':{curs:'5è de primària',base:'5',plus:'6',kid:'Marc'},'E1':{cur
 PROF.Marc.kid='Marc';PROF.Emma.kid='Emma';
 /* curs actual de cada xiquet: el tria el pare a mà a final de curs (S.curs). Els temes es guarden per nivell, així que no es perd el progrés.
    base = el curs, plus = el següent (Plus), prev = l'anterior (Repàs del curs passat). kid = de qui són les fitxes, els exàmens i els dictats d'eixe nivell. */
-const NIV=['5','6','E1','E2'],CURS_DEF={Marc:'5',Emma:'E1'},LVKID={'5':'Marc','6':'6è','E1':'Emma','E2':'2n ESO'};
+const NIV=['5','6','E1','E2','E3'],CURS_DEF={Marc:'5',Emma:'E1'},LVKID={'5':'Marc','6':'6è','E1':'Emma','E2':'2n ESO','E3':'3r ESO'};
 S.curs=S.curs||{};
 const perfilDe=L=>{const i=NIV.indexOf(L);return{curs:LV[L],base:L,plus:NIV[i+1]||'',prev:NIV[i-1]||'',kid:LVKID[L]}};
 for(const w in CURS_DEF){const L=NIV.includes(S.curs[w])?S.curs[w]:CURS_DEF[w];Object.assign(PROF[w],perfilDe(L))}
@@ -1157,7 +1157,7 @@ function dSegs(text){const out=[];for(const sen of text.match(/[^.!?…]+[.!?…
 const DFN={f:'Fàcil',m:'Mitjana',d:'Difícil'};
 const DB=(window.DICTATS||'').split('\n').filter(x=>x&&!x.startsWith('//')).map(x=>x.split('|')).filter(x=>x.length===5);
 /* dictats del xiquet del nivell; si el curs encara no en té, els del curs anterior (DICT_ALT) */
-const DICT_ALT={'6è':'Marc','2n ESO':'Emma'};const bankList=(l,df,z)=>{const f=k=>DB.filter(x=>x[0]===k&&x[1]===l&&x[2]===df&&x[3]===z).map(x=>x[4]);const k=PROF[S.who].kid||'Marc';const r=f(k);return r.length||!DICT_ALT[k]?r:f(DICT_ALT[k])};
+const DICT_ALT={'6è':'Marc','2n ESO':'Emma','3r ESO':'Emma'};const bankList=(l,df,z)=>{const f=k=>DB.filter(x=>x[0]===k&&x[1]===l&&x[2]===df&&x[3]===z).map(x=>x[4]);const k=PROF[S.who].kid||'Marc';const r=f(k);return r.length||!DICT_ALT[k]?r:f(DICT_ALT[k])};
 function openDict(id,z,df,k){const bank=id.startsWith('bank:');let t,text;
  if(bank){const l=id.slice(5);df=df||'f';k=k||0;const ls=bankList(l,df,z);if(!ls.length)return;t={id,lang:l,name:`Dictat ${DFN[df].toLowerCase()}`};text=ls[k%ls.length]}
  else{t=T.find(x=>x.id===id);text=dictText(t,z);if(!text)return;HUB=id}
