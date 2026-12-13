@@ -220,7 +220,7 @@ function shortQ(t,ex,nAp,used,r,L){
  else if(ex.k==='o')aps=pool.map(x=>{const w=x.o.replace(/[.?!]$/,'').split(' ');let s=shuf(w,r);if(s.join(' ')===w.join(' '))s.reverse();return{p:esc(s.join(' / ')),a:x.o,ln:1,long:1}});
  else if(ex.k==='M')aps=pool.map(x=>({p:x.p,a:x.a,opts:shuf(x.opts,r)}));
  else aps=pool.map(x=>Object.assign({},x));
- aps.forEach(a=>a.k=ex.k);return {t,ins,hint,head,aps}}
+ aps.forEach(a=>a.k=ex.k);return {t,ins,hint,head,aps,pn:ex.pn}}
 
 function apHTML(x,i,S){const ans=S===1?`<span class="ans">${esc(x.a)}</span>`:'';
  if(x.opts)return `<div class="ap"><span class="k">${LET[i]})</span><span>${x.p}</span></div><div class="opts">${x.opts.map(o=>`<span>${esc(o)}</span>`).join('')}</div>${S===1?`<div class="ansl">${esc(x.a)}</div>`:''}`;
@@ -354,8 +354,10 @@ function saveCorr(){const who=NOM||KID;let S=null;try{S=JSON.parse(localStorage.
  if(!S||!S.p||!S.p[who]){$('#cmsg').textContent=`No trobe el progrés de ${who} en este aparell.`;return}
  const p=S.p[who],n=nota(),d=new Date();const sel=topics().filter(t=>st.cnt[t.key]>0);const lv={Marc:['5','6'],Emma:['E1','E2']}[KID];
  const tid=sel.length===1&&!st.err&&sel[0].id?st.lang+lv[sel[0].plus?1:0]+'-'+sel[0].id:'';
+ // les fallades passen a «errades» de la web: index.html les aplica en obrir-se (p.paperErr)
+ const wid=t=>st.lang+lv[t.plus?1:0]+'-'+t.id;CQ.forEach((q,qi)=>{if(q.write||!q.t||!q.t.id)return;q.aps.forEach((x,ai)=>{const c=CA[qi][ai];if((c.man!=null?c.man:c.auto)===true)return;(p.paperErr=p.paperErr||[]).push({t:wid(q.t),pn:q.read?'R':q.pn,a:x.a,q:String(x.p).replace(/<[^>]*>/g,'')})})});if(p.paperErr&&p.paperErr.length>200)p.paperErr=p.paperErr.slice(-200);
  p.exams=p.exams||[];p.exams.push({id:Date.now(),t:tid,name:examTitle().replace(/<[^>]*>/g,'')+' (en paper)',n,d:`${d.getDate()}/${d.getMonth()+1}`,l:st.lang,paper:1});if(p.exams.length>80)p.exams.shift();
- try{localStorage.setItem(SK,JSON.stringify(S));reg({nota:n});$('#cmsg').textContent=`Guardada als resultats de ${who}.`;$('#csave').disabled=true}catch(e){$('#cmsg').textContent='No s\'ha pogut guardar.'}}
+ try{localStorage.setItem(SK,JSON.stringify(S));reg({nota:n});$('#cmsg').textContent=`Guardada als resultats de ${who}. Les fallades van a «Les meues errades».`;$('#csave').disabled=true}catch(e){$('#cmsg').textContent='No s\'ha pogut guardar.'}}
 function saveUrl(){const t=st.err?'E':st.rnd?'R:'+st.rnd.join('.'):Object.entries(st.cnt).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',');
  history.replaceState(null,'',`?n=${KID}${NOM?'&nom='+encodeURIComponent(NOM):''}&l=${st.lang}&t=${encodeURIComponent(t)}&m=${st.nm}&sol=${st.sol}&s=${st.seed}${st.N!==10?'&d='+st.N:''}${st.err?'&x='+encodeURIComponent(errRefs()):''}${st.corr?'&corr=1':''}`)}
 const errRefs=()=>Object.entries(st.err||{}).flatMap(([k,v])=>[...v].map(x=>k+'.'+x)).join(',');
