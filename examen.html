@@ -217,7 +217,7 @@ function shortQ(t,ex,nAp,used,r,L){
  if(ex.k==='c')hint=`(${ex.cats.map(esc).join(' / ')})`;
  if(ex.k==='m'){const rs=shuf(pool.map((x,i)=>i),r);head=`<div class="mlist">${rs.map((j,n)=>`<span>${n+1}. ${esc(pool[j].r)}</span>`).join('')}</div>`;
   aps=pool.map((x,i)=>({p:esc(x.l)+' →',a:String(rs.indexOf(i)+1),ln:1,short:1}))}
- else if(ex.k==='o')aps=pool.map(x=>{const w=x.o.replace(/[.?!]$/,'').split(' ');let s=shuf(w,r);if(s.join(' ')===w.join(' '))s.reverse();return{p:esc(s.join(' / ')),a:x.o,ln:1,long:1}});
+ else if(ex.k==='o')aps=pool.map(x=>{const w=x.o.replace(/[.?!]$/,'').split(' ');let s=shuf(w,r);if(s.join(' ')===w.join(' '))s.reverse();const e=(x.o.match(/[?!]$/)||[''])[0];return{p:esc(s.join(' / '))+(e?' <b>( '+e+' )</b>':''),a:x.o,ln:1,long:1}});
  else if(ex.k==='M')aps=pool.map(x=>({p:x.p,a:x.a,opts:shuf(x.opts,r)}));
  else aps=pool.map(x=>Object.assign({},x));
  aps.forEach(a=>a.k=ex.k);return {t,ins,hint,head,aps,pn:ex.pn}}

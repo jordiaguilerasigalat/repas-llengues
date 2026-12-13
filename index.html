@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612131632">
+<meta name="app-version" content="202612131931">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -575,14 +575,14 @@ const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   else if(k==='f'){for(const x of list){const b=x.match(/\[(.+?)\]/g)||[];if(!b.length)continue;const as=b.map(y=>y.slice(1,-1));
     add('w',x.replace(/\[.+?\]/g,'___'),as.join(' … '),null,{alts:[as.join(' … ')],blanks:as});
     const full=x.replace(/\[(.+?)\]/g,'$1').replace(/\s*\([^)]*\)\s*$/,'').trim();const nw=full.split(' ').length;
-    if(!/[()→=]/.test(full)&&nw>=4&&nw<=10&&/[.?!]$/.test(full))add('o',LS[lang].ord,full.replace(/[.?!]$/,''))}}
+    if(!/[()→=]/.test(full)&&nw>=4&&nw<=10&&/[.?!]$/.test(full))add('o',LS[lang].ord,full.replace(/[.?!]$/,''),null,/[?!]$/.test(full)?{end:full.slice(-1)}:null)}}
   else if(k==='l'){const ans=list.map(x=>(x.match(/\[(.+?)\]/)||[])[1]);list.forEach((x,j)=>{const b=x.match(/\[(.+?)\]/g)||[];if(b.length!==1)return;const a=b[0].slice(1,-1);
     const word=x.replace(/\[(.+?)\]/,'$1');const q=x.replace(/\[.+?\]/,'___');
     const nOpt=new Set(ans.filter(Boolean)).size;if(j%2===0||nOpt<=2)add('w',q,word.replace(/\s*\(.*\)$/,''),null,{alts:[word.replace(/\s*\(.*\)$/,''),a],ins:ins+' '+LS[lang].whole});else{const w=pick(ans,a,3);if(w.length)add('m',q,a,w)}})}
   else if(k==='a'){list.forEach((x,j)=>{if(j%2===0)add('w',plainW(x),x,null,{alts:[x],acc:1,ins:ins.split('(')[0].trim()+' '+LS[lang].well});else{const w=accVar(x);if(w.length)add('m','',x,w)}})}
   else if(k==='x'){for(const x of list){const i=x.indexOf('=');const bad=x.slice(0,i).trim();let good=x.slice(i+1).trim();if(good.startsWith('('))continue;if(bad===good)continue;
     if(nrm(bad)!==nrm(good)&&good.length<=60)add('w',bad,good,null,{alts:[good],ins:ins+' '+LS[lang].corr});else{const vs=new Set([bad]);if(/,/.test(good))vs.add(good.replace(/,/g,''));if(lang==='cas'&&/[¿¡]/.test(good))vs.add(good.replace(/[¿¡]/g,''));if(lang!=='cas'&&/[?!]$/.test(good))vs.add((/\?$/.test(good)?'¿':'¡')+good);vs.add(good.charAt(0).toLowerCase()+good.slice(1));if(/:/.test(good))vs.add(good.replace(':',','));if(/[.?!]$/.test(good))vs.add(good.replace(/[.?!]+$/,''));vs.delete(good);const ws=[bad,...shuf([...vs].filter(z=>z!==bad))].slice(0,3);add('m',LS[lang].which,good,ws)}}}
-  else if(k==='o'){for(const x of list)add('o',ins,x.replace(/[.?!]$/,''))}
+  else if(k==='o'){for(const x of list)add('o',ins,x.replace(/[.?!]$/,''),null,/[?!]$/.test(x)?{end:x.slice(-1)}:null)}
  }}
 
 /* ---------- explicació pròpia per a cada pregunta (quan el banc no en porta) ---------- */
@@ -985,7 +985,7 @@ function renderQ(){if(!$('#scratch').hidden)setTimeout(scOpen,0);
    const ms=2500+it.a.length*70;Q.tm=setTimeout(()=>{if(Q&&Q.list[Q.i]===it&&!Q.done){$('#qQ').textContent='· · ·';$('#qIns').textContent='Ara escriu-ho';wi.disabled=false;wi.focus()}},ms)}
   else setTimeout(()=>{const i=$('#wi');if(i)i.focus()},50)}
  else if(it.k==='o'){Q.words=shuf(it.a.split(' '));if(Q.words.join(' ')===it.a&&Q.words.length>2)Q.words.reverse();
-  A.innerHTML=`<div class="chips built" id="built" aria-label="La teua frase"></div><div class="chips" id="pool">${Q.words.map((w,j)=>`<button class="wd notr" data-w="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" id="oCheck">Comprova</button><button class="btn alt" id="oClear">Esborra</button></div>`}
+  A.innerHTML=`<div class="orow" style="display:flex;align-items:center;gap:6px"><div class="chips built" id="built" aria-label="La teua frase" style="flex:1"></div>${it.end?`<b class="oend" style="font-size:28px;color:var(--c)" title="${it.end==='?'?'És una pregunta':'És una exclamació'}">${it.end}</b>`:''}</div><div class="chips" id="pool">${Q.words.map((w,j)=>`<button class="wd notr" data-w="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" id="oCheck">Comprova</button><button class="btn alt" id="oClear">Esborra</button></div>`}
  if(it.listen&&hasV(l))A.insertAdjacentHTML('afterbegin',`<p class="row" style="margin:0 0 12px"><button class="listen big-listen" id="sayL">${SPK} Escolta</button><button class="listen" id="sayLs">Més a poc a poc</button></p>`);
  const KH={m:'Teclat: 1-4 per a triar, Intro per a continuar.',cl:'Teclat: 1-'+((it.cats||[]).length)+' classifica la paraula marcada, Retrocés desfà, Intro comprova.',o:'Teclat: els números trien les paraules en l\'ordre en què apareixen, Retrocés desfà, Intro comprova.',mt:'Teclat: Tab per a passar d\'una a altra, fletxes per a triar, Intro comprova.',w:'Teclat: escriu i prem Intro.'};
  if(KH[it.k])A.insertAdjacentHTML('beforeend',`<p class="kbd">${KH[it.k]}</p>`);if(it.k==='cl')markRow();
@@ -1012,7 +1012,7 @@ function answer(ok,near){
  const fb=$('#fb');
  if(Q.exam){fb.className='fb show';fb.innerHTML='<strong class="t">Resposta guardada.</strong>';if(it.k==='w'||it.k==='d'){const i=$('#wi');if(i)i.disabled=true}const n=$('#next');n.hidden=false;n.textContent=Q.i+1<Q.list.length?'Següent':'Acaba i mira la nota';n.focus();return}
  fb.className='fb show '+(ok?'good':'bad');
- const sol=it.k==='m'?it.a:it.a;
+ const sol=it.k==='o'&&it.end?it.a+it.end:it.a;
  fb.innerHTML=`<strong class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:near?'Quasi! Revisa els accents.':'No és correcte.'}</strong>
  ${ok?'':`<p>La resposta és: <b>${esc(sol)}</b></p>`}${it.e?`<p>${esc(it.e)}</p>`:''}
  ${hasV(l)&&it.tp.sk!=='lec'&&!it.vf&&!it.inf&&!['cl','mt','tp','gb'].includes(it.k)?`<p><button class="listen" id="sayAns">${SPK} Escolta-ho</button></p>`:''}`;
@@ -1332,7 +1332,9 @@ $('#qA').addEventListener('submit',e=>{e.preventDefault();if(!Q||Q.done)return;c
  if(it.blanks){const ins=[...document.querySelectorAll('.bl')];if(ins.some(x=>!x.value.trim())){const f=ins.find(x=>!x.value.trim());f.focus();return}
   let ok=true,near=true;ins.forEach((x,j)=>{const a=it.blanks[j];const g=norm(x.value)===norm(a);const n=deacc(norm(x.value))===deacc(norm(a));ok=ok&&g;near=near&&n;x.classList.add(g?'ok':'ko');x.disabled=true});return answer(ok,!ok&&near)}
  const v=$('#wi').value;if(!v.trim())return;
- const al=it.alts||[it.a];const keep=al.some(a=>/^(el|la|els|les|l') ?/i.test(a));const f=keep?norm:strip;const x=f(v);const ok=al.some(a=>f(a)===x);const near=!ok&&al.some(a=>deacc(f(a))===deacc(x));answer(ok,near)});
+ const al=it.alts||[it.a];const keep=al.some(a=>/^(el|la|els|les|l') ?/i.test(a));const f0=keep?norm:strip;
+ /* si l'exercici és justament posar els signes (¿?, ¡!), estos sí que compten */
+ const pn=s=>String(s).toLowerCase().replace(/[’´`]/g,"'").replace(/\s+/g,' ').replace(/\s*([¿?¡!])\s*/g,'$1').replace(/[.]+$/,'').trim();const f=it.tr&&al.every(a=>norm(a)===norm(it.q))?pn:f0;const x=f(v);const ok=al.some(a=>f(a)===x);const near=!ok&&al.some(a=>deacc(f(a))===deacc(x));answer(ok,near)});
 $('#sayText').addEventListener('click',()=>{const it=Q&&Q.list[Q.i];if(it&&it.text)say(it.text.title+'. '+it.text.body,it.tp.lang)});
 $('#fb').addEventListener('click',e=>{if(e.target.closest('#sayAns')){const it=Q.list[Q.i];say(spoken(it),it.tp.lang)}});
 $('#next').addEventListener('click',()=>{clearTimeout(Q.tm);try{speechSynthesis.cancel()}catch(e){}Q.i++;if(Q.i<Q.list.length)renderQ();else finish()});
