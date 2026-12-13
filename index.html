@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="202612131104">
+<meta name="app-version" content="202612131117">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repàs de llengües</title>
 <meta name="claude:search" content="Web d'estudi per a repassar valencià, castellà i anglés de primària i ESO. Té perfils per a dos alumnes, sessió diària amb repetició espaiada, temes amb regla, lectures, dictat amb la veu del navegador i mode errades. Aspecte de quadern escolar amb capçalera de color per llengua.">
@@ -824,7 +824,16 @@ function qSay(keep){const box=$('#qSay');if(!box)return;const it=Q&&Q.list[Q.i];
  $('#sayAuto').onchange=e=>{S.autoEng=e.target.checked;save();if(S.autoEng)say(qSpeech(it),'eng')};
  if(S.autoEng&&!keep)setTimeout(()=>{if(Q&&Q.list[Q.i]===it&&!Q.done)say(qSpeech(it),'eng')},350)}
 {const _rq=renderQ;renderQ=function(){_rq.apply(this,arguments);qSay()}}
-function renderHome(){HUB=null;
+/* fallades dels exàmens corregits en paper (examen.html deixa p.paperErr): passen a «errades» */
+function applyPaper(){let ch=false;const nr=x=>String(x||'').replace(/<[^>]*>/g,'').toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?¡¿;:"«»()_→]/g,'').replace(/\s+/g,' ').trim();
+ for(const who in S.p){const p=S.p[who];if(!p||!p.paperErr||!p.paperErr.length)continue;
+  for(const e of p.paperErr){const t=T.find(x=>x.id===e.t);if(!t)continue;const pre=e.pn==='R'?[t.id+'.R.',t.id+'.I.',t.id+'.V.']:[t.id+'.'+e.pn+'.'];
+   const c=t.items.filter(i=>pre.some(x=>i.id.startsWith(x)));const A=nr(e.a),Qq=nr(e.q);
+   const it=c.find(i=>nr(i.a)===A&&(!Qq||!i.q||Qq.includes(nr(i.q))||nr(i.q).includes(Qq)))||c.find(i=>nr(i.a)===A)||c.find(i=>i.pairs&&i.pairs.some(x=>nr(x[0])===Qq.replace(/\s*→$/,'').trim()))||c.find(i=>A&&(nr(i.a).includes(A)||A.includes(nr(i.a))));
+   if(!it)continue;const s=p.it[it.id]||(p.it[it.id]={b:0,d:0,ok:0,ko:0,last:0});s.b=0;s.ko++;s.last=0;s.d=today()+1}
+  delete p.paperErr;ch=true}
+ if(ch)save()}
+function renderHome(){HUB=null;try{applyPaper()}catch(e){}
  renderHead();
  {const z=P().paused;const rc=$('#resume');rc.hidden=!z;if(z){const d=new Date(z.when);rc.innerHTML=`<p>Tens una sessió a mitges: <b>${esc(z.label)}</b>, pregunta ${z.i+1} de ${z.ids.length} (guardada el ${d.getDate()}/${d.getMonth()+1} a les ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}).</p><button class="btn" id="resGo">Continua</button><button class="btn alt" id="resDel">Descarta-la</button>`}}
  const p=P(),due=dueItems().length,errs=errItems().length;
